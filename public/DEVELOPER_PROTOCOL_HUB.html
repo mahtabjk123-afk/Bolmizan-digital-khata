@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolMizan Open Universal Protocol — Global Developer &amp; Enterprise SDK</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #050811; color: #e2e8f0; margin: 0; padding: 24px; line-height: 1.6; }
+    .wrap { max-width: 860px; margin: auto; }
+    .badge { display: inline-block; background: #064e3b; color: #34d399; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+    h1 { color: #ffffff; font-size: 28px; margin: 12px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+    .box { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; }
+    .box h3 { color: #10b981; margin-top: 0; font-size: 16px; }
+    pre { background: #020617; border: 1px solid #1e293b; padding: 16px; border-radius: 10px; overflow-x: auto; color: #38bdf8; font-size: 13px; }
+    .cta { display: inline-block; background: #10b981; color: #000; font-weight: bold; padding: 12px 20px; border-radius: 8px; text-decoration: none; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">OPEN UNIVERSAL PROTOCOL • ZERO-COST • SOVEREIGN</span>
+    <h1>BolMizan Global Trust, Settlement &amp; Offline Mesh Protocol</h1>
+    <p>Integrate any startup, AI agent, currency, government relief system, or scientific dataset with BolMizan in 3 lines of code. Runs 100% client-side with Post-Quantum &amp; Zero-Knowledge guarantees.</p>
+
+    <div class="grid">
+      <div class="box">
+        <h3>1. Startups &amp; Currencies</h3>
+        <p>Settle PKR, USD, Gold, Barter, and AI Compute Credits with a 0.01% cryptographic proof toll-booth.</p>
+      </div>
+      <div class="box">
+        <h3>2. AI Agents &amp; Robotics</h3>
+        <p>Autonomous M2M wallets via <code>/api/v2/m2m/register</code> without traditional banking friction.</p>
+      </div>
+      <div class="box">
+        <h3>3. Governments &amp; Science</h3>
+        <p>Tamper-proof relief vouchers, offline BLE mesh sync, and SHA-256/ML-DSA research timestamping.</p>
+      </div>
+    </div>
+
+    <h3>3-Line Universal Integration (Any App, AI Agent, or Research Lab)</h3>
+    <pre>import { BolMizanUniversalSDK } from './sdk/bolmizan-protocol-sdk';
+
+const bolmizan = new BolMizanUniversalSDK();
+const proof = await bolmizan.stampUniversalTruth({
+  domain: 'AI_AGENT',
+  entityId: 'agent-001',
+  unit: 'COMPUTE_CREDITS',
+  value: 5000
+});
+console.log(proof.verifyUrl); // Instant Global Verification Link</pre>
+
+    <a class="cta" href="/">Open Live BolMizan Sovereign OS →</a>
+  </div>
+</body>
+</html>
