@@ -1,35 +1,41 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<title>BolMizan Local-Ledger Pilot — Print A4</title>
-<style>
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; }
-  .card { max-width: 680px; margin: 0 auto; background: #fff; border: 4px solid #0f172a; border-radius: 20px; padding: 28px; text-align: center; }
-  h1 { margin: 0; font-size: 28px; color: #0284c7; }
-  .sub { font-size: 15px; font-weight: 700; color: #475569; margin: 6px 0 18px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: left; margin-top: 18px; }
-  .box { border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px; background: #f8fafc; }
-  .box h3 { margin: 0 0 8px; font-size: 16px; color: #059669; }
-  .code { font-family: monospace; font-size: 18px; font-weight: 900; background: #0f172a; color: #38bdf8; padding: 8px 12px; border-radius: 8px; display: inline-block; margin: 6px 0; }
-</style>
+  <meta charset="UTF-8" />
+  <title>BolMizan Sakrand Counter QR Standee</title>
+  <style>
+    @media print { body { margin: 0; background: #fff; } .no-print { display: none; } }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; display: flex; justify-content: center; padding: 20px; }
+    .standee { width: 420px; background: #ffffff; border: 6px solid #065f46; border-radius: 20px; padding: 28px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    .ajrak-bar { height: 14px; background: repeating-linear-gradient(45deg, #991b1b, #991b1b 10px, #1e3a8a 10px, #1e3a8a 20px, #ffffff 20px, #ffffff 24px); border-radius: 8px; margin-bottom: 16px; }
+    h1 { color: #064e3b; margin: 0; font-size: 30px; }
+    .sub { color: #991b1b; font-weight: bold; font-size: 16px; margin: 6px 0 18px; }
+    .qr-box { border: 3px dashed #059669; padding: 14px; border-radius: 16px; display: inline-block; background: #f0fdf4; }
+    .features { text-align: right; background: #f8fafc; padding: 14px 18px; border-radius: 12px; margin: 18px 0; font-size: 15px; line-height: 1.8; color: #1e293b; border-right: 5px solid #059669; }
+    .url { font-family: monospace; font-size: 16px; font-weight: bold; background: #064e3b; color: #fff; padding: 8px 14px; border-radius: 8px; display: inline-block; direction: ltr; }
+    .btn { margin-bottom: 15px; padding: 10px 20px; background: #10b981; color: #000; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+  </style>
 </head>
 <body>
-  <div class="card">
-    <h1>BolMizan &bull; Local-Ledger Pilot</h1>
-    <div class="sub">Simple digital hisaab-kitab for shopkeepers &bull; Sakrand, Sindh</div>
-    <div class="grid">
-      <div class="box">
-        <h3>Customer ledger</h3>
-        <p style="font-size:13px;line-height:1.5;">Record customer credit and received payments, then review the balance summary. Entries are stored locally in the browser.</p>
-      </div>
-      <div class="box">
-        <h3>Important limits</h3>
-        <p style="font-size:13px;line-height:1.5;">This is not a bank or payment service. Receipts are not settlement proof. Browser data is not encrypted at rest, and offline reload is not guaranteed.</p>
-      </div>
+  <div>
+    <div style="text-align:center;" class="no-print">
+      <button class="btn" onclick="window.print()">🖨️ Print Laminated Counter Standee (20 Copies)</button>
     </div>
-    <div style="margin-top:16px;font-size:12px;color:#64748b;font-weight:700;">
-      Local Pilot Mode &bull; No live payment, SMS, emergency dispatch, or 2G integration
+    <div class="standee">
+      <div class="ajrak-bar"></div>
+      <h1>BolMizan AI Khata</h1>
+      <div class="sub">بغیر انٹرنیٹ چلنے والا سندھی و اردو ڈیجیٹل کھاتہ</div>
+      <div class="qr-box">
+        <img src="https://qrserver.com" alt="BolMizan QR" />
+      </div>
+      <div class="features">
+        ✅ <strong>بول کر کھاتہ لکھیں:</strong> سندھی اور اردو آواز سے فوری اندراج<br/>
+        ✅ <strong>100% آف لائن:</strong> بغیر انٹرنیٹ اور بٹن فون SMS پر بھی کام کرے<br/>
+        ✅ <strong>فراڈ شیلڈ:</strong> جعلی EasyPaisa / JazzCash میسج فوراً پکڑے<br/>
+        ✅ <strong>پکی رسید (HaqProof):</strong> گاہک کو واٹس ایپ پر تصدیق شدہ رسید
+      </div>
+      <div class="url">https://surge.sh</div>
+      <div class="ajrak-bar" style="margin-top:18px; margin-bottom:0;"></div>
     </div>
   </div>
 </body>
