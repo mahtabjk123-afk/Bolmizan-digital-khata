@@ -1,19 +1,17 @@
-services:
+﻿services:
   - type: web
-    name: bolmizan-khata-production
+    name: bolmizan-sovereign-mcp
     runtime: node
-    plan: starter
-    buildCommand: rm -f bun.lock && npm install && npm run build
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
     startCommand: npm start
-    healthCheckPath: /api/health
-    disk:
-      name: bolmizan-sqlite-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
+    healthCheckPath: /mcp
     envVars:
-      - key: NODE_VERSION
-        value: "22"
       - key: NODE_ENV
-        value: "production"
-      - key: TRUST_PROXY_HOPS
-        value: "1"
+        value: production
+      - key: AUTH_SESSION_SECRET
+        generateValue: true
+      - key: PILOT_CONTROL_PIN
+        value: "786026"
+      - key: PUBLIC_APP_URL
+        value: https://surge.sh
