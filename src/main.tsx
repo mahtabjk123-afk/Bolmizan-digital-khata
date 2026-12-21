@@ -1,3 +1,5 @@
+﻿import { SindhiAjrakMascot } from './components/SindhiAjrakMascot';
+import { saveToPermanentLocalVault, triggerPermanentFileDownload } from './utils/permanentDataVault';
 import { BusinessWorkflows, type BusinessEntryDraft, type RestockMessageDraft } from './BusinessWorkflows';
 import { parseKhataEntry } from './utils/khataEntry';
 import { parseLedgerBackup } from './utils/ledgerBackup';
@@ -45,7 +47,7 @@ const ROLES: Record<string, any> = {
   TAILOR: { label: 'Darzi / Boutique', tag: 'TAILOR', title: 'DARZI ORDER & NAAP', sub: 'CUSTOMER ORDER, ADVANCE & BAQI', theme: 'linear-gradient(145deg,#831843,#BE185D 65%,#DB2777)', def: 'Mizan Tailors & Boutique', inL: 'Order Wasool', outL: 'Order Baqi', pL: 'CUSTOMER', eL: 'Kapray / Order Tafseel', ePh: 'e.g. Eid suit, blue fabric', ph: 'e.g. Ayesha 8000 udhaar', pre: ['Eid suit order', 'Wedding dress advance', 'Alteration order', 'School uniform order'] },
   TRANSPORT: { label: 'Transport / Bilty', tag: 'BILTY', title: 'GOODS ADDA BILTY', sub: 'FREIGHT, DRIVER & DIESEL HISAB', theme: 'linear-gradient(145deg,#1E3A8A,#1D4ED8 65%,#3B82F6)', def: 'Mizan Goods Transport Adda', inL: 'Freight Wasool', outL: 'Freight Baqi', pL: 'CUSTOMER / DRIVER', eL: 'Bilty / Route', ePh: 'e.g. Sakrand to Karachi', ph: 'e.g. Ahmed 32000 udhaar', pre: ['Truck 102 Karachi Route', 'Mazda 45 Hyderabad', 'Goods Bilty 1', 'Driver Advance'] },
   PROPERTY: { label: 'Property / Qist', tag: 'PROPERTY', title: 'PROPERTY QIST & COMMISSION', sub: 'INSTALLMENT & DEALER HISAB', theme: 'linear-gradient(145deg,#312E81,#4338CA 65%,#6366F1)', def: 'Mizan Property Desk', inL: 'Commission Wasool', outL: 'Commission Baqi', pL: 'BUYER / DEALER', eL: 'Plot / Qist Tafseel', ePh: 'e.g. Plot 42, installment 1', ph: 'e.g. Ali 20000 udhaar', pre: ['Plot installment received', 'Booking advance', 'Dealer commission due', 'File transfer fee'] },
-  BARTER: { label: 'Maal ke badlay maal', tag: 'BARTER', title: 'NON-CASH BARTER RECORD', sub: 'GOODS EXCHANGE • LOCAL REFERENCE VALUES', theme: 'linear-gradient(145deg,#78350F,#A16207 65%,#CA8A04)', def: 'Mizan Barter Ledger', inL: 'Cash Wasool', outL: 'Udhaar (Due)', pL: 'DOOSRI PARTY', eL: 'Exchange details', ePh: 'Maal, quantity aur manually agreed values', ph: 'e.g. Amina barter draft', pre: ['Gandum for fertilizer', 'Cotton for seed', 'Repair service for produce', 'Goods exchange reference'] }
+  BARTER: { label: 'Maal ke badlay maal', tag: 'BARTER', title: 'NON-CASH BARTER RECORD', sub: 'GOODS EXCHANGE â€¢ LOCAL REFERENCE VALUES', theme: 'linear-gradient(145deg,#78350F,#A16207 65%,#CA8A04)', def: 'Mizan Barter Ledger', inL: 'Cash Wasool', outL: 'Udhaar (Due)', pL: 'DOOSRI PARTY', eL: 'Exchange details', ePh: 'Maal, quantity aur manually agreed values', ph: 'e.g. Amina barter draft', pre: ['Gandum for fertilizer', 'Cotton for seed', 'Repair service for produce', 'Goods exchange reference'] }
 };
 
 const getPlatformRole = (workspaceRole: string): PlatformRole => {
@@ -150,13 +152,13 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
     }
     if (line) lines.push(line);
     lines.slice(0, maxLines).forEach((text, index) => {
-      const clipped = index === maxLines - 1 && lines.length > maxLines ? `${text.slice(0, 48)}…` : text;
+      const clipped = index === maxLines - 1 && lines.length > maxLines ? `${text.slice(0, 48)}â€¦` : text;
       ctx.fillText(clipped, x, y + index * lineHeight, maxWidth);
     });
   };
   const receiptId = String(b.id || '').replace(/-/g, '').slice(-8).toUpperCase() || 'LOCAL';
   const timestamp = new Date(b.createdAt || Date.now()).toLocaleString('en-PK');
-  const statusLabel = isBarter ? 'BARTER • NON-CASH REFERENCE' : isPaid ? 'PAID • JAMA (WASOOL)' : 'DUE • UDHAAR (BAQI)';
+  const statusLabel = isBarter ? 'BARTER â€¢ NON-CASH REFERENCE' : isPaid ? 'PAID â€¢ JAMA (WASOOL)' : 'DUE â€¢ UDHAAR (BAQI)';
   const accent = isBarter ? '#B7791F' : isPaid ? '#087857' : '#A7333F';
   const amountText = `PKR ${Number(b.amount).toLocaleString()}`;
 
@@ -177,7 +179,7 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
   ctx.fillStyle = '#E8D791';
   ctx.font = '700 18px monospace';
   ctx.textAlign = 'left';
-  ctx.fillText(`#BMZ-${receiptId}  •  ${timestamp}`, 112, 126, 744);
+  ctx.fillText(`#BMZ-${receiptId}  â€¢  ${timestamp}`, 112, 126, 744);
 
   ctx.beginPath();
   ctx.arc(155, 236, 58, 0, Math.PI * 2);
@@ -214,12 +216,12 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
   ctx.fillText(rCfg.title || 'Merchant ledger', 242, 365, 610);
   ctx.fillStyle = '#E8D791';
   ctx.font = '800 15px sans-serif';
-  ctx.fillText(`WORKSPACE: ${String(rCfg.label || 'MERCHANT').toUpperCase()} • SELF-ISSUED`, 242, 408, 610);
+  ctx.fillText(`WORKSPACE: ${String(rCfg.label || 'MERCHANT').toUpperCase()} â€¢ SELF-ISSUED`, 242, 408, 610);
 
   roundBox(92, 490, 784, 132, 20, '#FFFEFA', '#D6C995');
   ctx.fillStyle = '#9B8443';
   ctx.font = '800 16px sans-serif';
-  ctx.fillText('COUNTERPARTY • MERCHANT-ENTERED', 122, 526);
+  ctx.fillText('COUNTERPARTY â€¢ MERCHANT-ENTERED', 122, 526);
   ctx.fillStyle = '#1C2933';
   ctx.font = '900 30px sans-serif';
   wrapText(b.customerName || 'Customer', 122, 568, 714, 38, 1);
@@ -254,11 +256,11 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
   ctx.fillText(amountText, 484, 900, 720);
   ctx.fillStyle = '#4F5C62';
   ctx.font = '19px sans-serif';
-  ctx.fillText(isBarter ? 'Reference value only • no cash payment recorded' : isPaid ? 'Recorded as received by the merchant' : 'Recorded as amount due to the merchant', 484, 948, 710);
+  ctx.fillText(isBarter ? 'Reference value only â€¢ no cash payment recorded' : isPaid ? 'Recorded as received by the merchant' : 'Recorded as amount due to the merchant', 484, 948, 710);
   ctx.textAlign = 'left';
   ctx.fillStyle = '#56636A';
   ctx.font = '17px sans-serif';
-  wrapText((b.extra ? `${b.extra} • ` : '') + (b.details || 'Ledger entry'), 124, 1010, 718, 26, 2);
+  wrapText((b.extra ? `${b.extra} â€¢ ` : '') + (b.details || 'Ledger entry'), 124, 1010, 718, 26, 2);
 
   roundBox(92, 1108, 784, 332, 22, '#FFFEFA', '#D6C995');
   roundBox(120, 1140, 174, 174, 12, '#FFFFFF', '#E4D9B6');
@@ -271,14 +273,14 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
   ctx.fillText(recordRef, 326, 1206, 520);
   ctx.fillStyle = '#9B8443';
   ctx.font = '800 15px sans-serif';
-  ctx.fillText('LOCAL CHECK CODE • NOT A BANK OTP', 326, 1248);
+  ctx.fillText('LOCAL CHECK CODE â€¢ NOT A BANK OTP', 326, 1248);
   ctx.fillStyle = '#172B34';
   ctx.font = '900 27px monospace';
   ctx.fillText(checkCode, 326, 1285);
   ctx.fillStyle = '#51616A';
   ctx.font = '800 14px sans-serif';
   ctx.fillText('CHAIN SHA-256', 326, 1324);
-  const chainFingerprint = b.chainHash?.startsWith('sha256:') ? b.chainHash.slice(7) : 'LEGACY • NO SHA-256 CHAIN';
+  const chainFingerprint = b.chainHash?.startsWith('sha256:') ? b.chainHash.slice(7) : 'LEGACY â€¢ NO SHA-256 CHAIN';
   ctx.fillStyle = '#172B34';
   ctx.font = '13px monospace';
   ctx.fillText(chainFingerprint, 326, 1348, 520);
@@ -320,7 +322,7 @@ const makeParchiPNG = async (b: any, shop: string, rCfg: any, lCfg: any) => {
   ctx.fillStyle = '#E8D791';
   ctx.font = '800 17px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('BOLMIZAN LOCAL LEDGER • RECORD-KEEPING ONLY', 485, 1490, 780);
+  ctx.fillText('BOLMIZAN LOCAL LEDGER â€¢ RECORD-KEEPING ONLY', 485, 1490, 780);
   ctx.fillStyle = '#E6E2D6';
   ctx.font = '14px sans-serif';
   ctx.fillText('This user-entered record is not a legal certificate or proof of bank settlement.', 485, 1514, 780);
@@ -609,7 +611,7 @@ const shareWhatsApp = async () => {
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
 
-  flash('Image Save + Copy Ho Gayi! WhatsApp Web khul raha hai — Ctrl+V se Image bhejein!');
+  flash('Image Save + Copy Ho Gayi! WhatsApp Web khul raha hai â€” Ctrl+V se Image bhejein!');
   openWaLink(fp, waText);
 };
 
@@ -621,8 +623,8 @@ const shareHisabWA = (customerName: string) => {
   const phoneNum = custBills.find((x) => x.customerPhone)?.customerPhone || '';
   const p = String(phoneNum).replace(/\D/g, '');
   const fp = p.startsWith('03') ? '92' + p.slice(1) : p;
-  const lines = custBills.slice(0, 10).map((x) => `• ${x.type === 'BARTER' ? 'NON-CASH BARTER (reference only)' : x.type}: Rs. ${Number(x.amount).toLocaleString()} (${x.details})`);
-  const txt = `*${shop.toUpperCase()} — MUKAMMAL HISAB*\nCustomer: *${customerName}*\nTotal Wasool: Rs. ${paidTotal.toLocaleString()}\nTotal Baqi (Udhaar): *Rs. ${dueTotal.toLocaleString()}*\nBarter reference only (not cash): Rs. ${barterReferenceTotal.toLocaleString()}\n\nRecent Entries:\n${lines.join("\n")}\n\nBolMizan local ledger; not a payment verification: ${LIVE_URL}`;
+  const lines = custBills.slice(0, 10).map((x) => `â€¢ ${x.type === 'BARTER' ? 'NON-CASH BARTER (reference only)' : x.type}: Rs. ${Number(x.amount).toLocaleString()} (${x.details})`);
+  const txt = `*${shop.toUpperCase()} â€” MUKAMMAL HISAB*\nCustomer: *${customerName}*\nTotal Wasool: Rs. ${paidTotal.toLocaleString()}\nTotal Baqi (Udhaar): *Rs. ${dueTotal.toLocaleString()}*\nBarter reference only (not cash): Rs. ${barterReferenceTotal.toLocaleString()}\n\nRecent Entries:\n${lines.join("\n")}\n\nBolMizan local ledger; not a payment verification: ${LIVE_URL}`;
   if (!window.confirm(`WhatsApp will receive ${customerName}'s name, recorded totals, and up to 10 recent entry details. Continue only with consent.`)) return;
   openWaLink(fp, txt);
 };
@@ -898,10 +900,10 @@ preview && preview.amount > 0 ? E('div', { style: { background: '#ECFDF5', paddi
 E('div', { className: 'g4' }, CHIPS.map((a) => E('button', { key: a, type: 'button', onClick: () => addChip(a), className: 'chip' }, '+' + a))),
 E('input', { type: 'tel', value: phone, onChange: (e: any) => setPhone(e.target.value), placeholder: 'Mobile / WhatsApp Number (0300...)' }),
 role === 'BARTER'
-  ? E('button', { onClick: () => saveRecord('BARTER'), className: 'btn-in', style: { background: '#A16207', borderColor: '#A16207' }, 'aria-label': 'Save as non-cash barter reference record' }, 'Save NON-CASH BARTER • reference only')
+  ? E('button', { onClick: () => saveRecord('BARTER'), className: 'btn-in', style: { background: '#A16207', borderColor: '#A16207' }, 'aria-label': 'Save as non-cash barter reference record' }, 'Save NON-CASH BARTER â€¢ reference only')
   : E('div', { className: 'g2' },
-      E('button', { onClick: () => saveRecord('PAID'), className: 'btn-in', 'aria-label': 'Record money received' }, E('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px' } }, E(ArrowDownCircle, { size: 18, 'aria-hidden': true }), E('span', null, rCfg.inL.toUpperCase() + ' • AJRAK PARCHI'))),
-      E('button', { onClick: () => saveRecord('UDHAAR'), className: 'btn-out', 'aria-label': 'Record money due or given on credit' }, E('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px' } }, E(ArrowUpCircle, { size: 18, 'aria-hidden': true }), E('span', null, rCfg.outL.toUpperCase() + ' • AJRAK PARCHI')))
+      E('button', { onClick: () => saveRecord('PAID'), className: 'btn-in', 'aria-label': 'Record money received' }, E('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px' } }, E(ArrowDownCircle, { size: 18, 'aria-hidden': true }), E('span', null, rCfg.inL.toUpperCase() + ' â€¢ AJRAK PARCHI'))),
+      E('button', { onClick: () => saveRecord('UDHAAR'), className: 'btn-out', 'aria-label': 'Record money due or given on credit' }, E('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px' } }, E(ArrowUpCircle, { size: 18, 'aria-hidden': true }), E('span', null, rCfg.outL.toUpperCase() + ' â€¢ AJRAK PARCHI')))
     )
 );
 return E('div', { className: 'wrap' },
@@ -920,7 +922,7 @@ modal ? E('div', { className: 'modal-bg', onClick: () => setModal(null) },
 E('div', { className: 'modal-box', onClick: (e: any) => e.stopPropagation() },
 E('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' } },
 E('div', { style: { fontSize: '13px', fontWeight: 900, color: '#0B1F33' } }, 'PARCHI PREVIEW'),
-E('div', { style: { fontSize: '10px', fontWeight: 800, color: '#64748B', letterSpacing: '0.08em' } }, 'LOCAL RECORD • NO BANK CLAIM')
+E('div', { style: { fontSize: '10px', fontWeight: 800, color: '#64748B', letterSpacing: '0.08em' } }, 'LOCAL RECORD â€¢ NO BANK CLAIM')
 ),
 E('img', { src: modal.dataUrl, alt: 'BolMizan Parchi', style: { width: '100%', maxHeight: '58vh', objectFit: 'contain', borderRadius: '18px', border: '1px solid #E2E8F0', background: '#F7F8F5', boxShadow: '0 18px 40px rgba(15,23,42,.14)' } }),
 E('div', { className: 'g2', style: { marginTop: '12px' } },
@@ -949,14 +951,14 @@ E('button', { onClick: downloadRecoveryCard, className: 'btn-out' }, 'Download p
 E('div', { className: 'culture-strip' }),
 E('div', { className: 'hdr', style: { background: rCfg.theme } },
 E('div', { className: 'box' },
-E('div', { className: 'bismillah' }, lCfg.welcome + ' • BOLMIZAN x ' + ini),
+E('div', { className: 'bismillah' }, lCfg.welcome + ' â€¢ BOLMIZAN x ' + ini),
 E('div', { className: 'row' },
 E('div', { style: { width: '36px', height: '36px', borderRadius: '50%', background: '#F59E0B', color: '#022C22', fontWeight: 900, fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 } }, 'BM'),
 E('input', { className: 'shop-in', value: shop, onChange: (e: any) => { setShop(e.target.value); localStorage.setItem('bm_shop_name', e.target.value); writeWorkspaceProfileSetting(localStorage, role, 'name', e.target.value); } }),
 E('div', { style: { width: '36px', height: '36px', borderRadius: '50%', background: '#881337', color: '#FDE68A', border: '2px solid #FDE68A', fontWeight: 900, fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 } }, ini)
 ),
 E('div', { className: 'row', style: { marginTop: '10px' } },
-E('span', { style: { color: '#FDE68A', fontSize: '11px', fontWeight: 800 } }, simpleMode ? 'ASAN MODE • 3 QUICK ACTIONS' : 'FULL TOOLS'),
+E('span', { style: { color: '#FDE68A', fontSize: '11px', fontWeight: 800 } }, simpleMode ? 'ASAN MODE â€¢ 3 QUICK ACTIONS' : 'FULL TOOLS'),
 E('button', { onClick: toggleSimpleMode, className: 'pill-gold' }, simpleMode ? 'Mukammal tools' : 'Asaan mode')
 ),
 simpleMode ? E('div', { className: 'g3', style: { marginTop: '8px' } },
@@ -978,7 +980,7 @@ ledgerLoadFailed
   ? 'Local khata read nahin hua. Data bachane ke liye auto-save rok diya hai; sahi JSON backup restore karein.'
   : 'Khata browser mein save nahin hua. Abhi JSON backup download karein; browser storage band ya full ho sakti hai.'
 ) : null,
-!ledgerIntegrityChecked && !ledgerLoadFailed ? E('div', { className: 'card', role: 'status', style: { border: '1px solid #CBD5E1', color: '#475569' } }, 'Local ledger hash chain check ho raha hai…') : null,
+!ledgerIntegrityChecked && !ledgerLoadFailed ? E('div', { className: 'card', role: 'status', style: { border: '1px solid #CBD5E1', color: '#475569' } }, 'Local ledger hash chain check ho raha haiâ€¦') : null,
 E('div', { className: 'card daily-summary' },
 E('div', { className: 'row' },
 E('strong', { style: { color: '#064E3B', fontSize: '14px' } }, 'Aaj ka local hisaab'),
@@ -988,7 +990,7 @@ E('div', { className: 'summary-total' }, `${todaySummary.entryCount} entries`),
 E('div', { className: 'g3' },
 E('div', null, E('span', { className: 'lbl' }, `Wasool (${todaySummary.paidCount})`), E('strong', null, `Rs. ${todaySummary.paidAmount.toLocaleString()}`)),
 E('div', null, E('span', { className: 'lbl' }, `Baqi (${todaySummary.dueCount})`), E('strong', null, `Rs. ${todaySummary.dueAmount.toLocaleString()}`)),
-E('div', null, E('span', { className: 'lbl' }, `Barter (${todaySummary.barterCount}) • non-cash reference`), E('strong', null, `Rs. ${todaySummary.barterReferenceAmount.toLocaleString()}`))
+E('div', null, E('span', { className: 'lbl' }, `Barter (${todaySummary.barterCount}) â€¢ non-cash reference`), E('strong', null, `Rs. ${todaySummary.barterReferenceAmount.toLocaleString()}`))
 ),
 E('div', { className: 'summary-note' }, 'Sirf aaj ki local entries ka jama hisaab. Audio sirf button dabane par device par chalta hai; WhatsApp ya server ko nahin bheja jata.')
 ),
@@ -998,7 +1000,7 @@ E('strong', { style: { color: '#064E3B', fontSize: '13px' } }, 'LOCAL PARCHI SEA
 E('button', { onClick: () => setVerifyOpen(false), className: 'chip' }, 'Close')
 ),
 urlProof ? E('div', { style: { padding: '10px', borderRadius: '12px', marginBottom: '8px', background: urlProof.valid ? '#ECFDF5' : '#FFF1F2', color: urlProof.valid ? '#065F46' : '#9F1239', fontSize: '12px', fontWeight: 800 } },
-urlProof.valid ? ('LOCAL LINK CHECK: ' + urlProof.shop + ' -> ' + urlProof.name + ' (Rs. ' + urlProof.amount.toLocaleString() + ' • ' + urlProof.type + '). Online verification still requires server registration.') : 'INVALID LOCAL PROOF LINK!'
+urlProof.valid ? ('LOCAL LINK CHECK: ' + urlProof.shop + ' -> ' + urlProof.name + ' (Rs. ' + urlProof.amount.toLocaleString() + ' â€¢ ' + urlProof.type + '). Online verification still requires server registration.') : 'INVALID LOCAL PROOF LINK!'
 ) : null,
 E('div', { className: 'g2', style: { marginBottom: '8px' } },
 E('input', { value: vReceiptId, onChange: (e: any) => setVReceiptId(e.target.value), placeholder: 'Receipt ID (e.g. 179620677...)' }),
@@ -1010,7 +1012,7 @@ E('button', { onClick: verifyPublicReceipt, className: 'btn-in', style: { width:
 if (!vSeal.trim() || !vOtp.trim()) return E('div', { style: { fontSize: '11px', color: '#475569' } }, 'Parchi par likha Seal aur 6-Digit OTP daal kar tasdeeq karein.');
 const found = bills.find((x) => makeSeal(x.id + '|' + x.customerName + '|' + x.amount) === vSeal.trim() && makeOtp(vSeal.trim(), Number(x.amount)) === vOtp.trim());
 return found
-? E('div', { style: { padding: '10px', borderRadius: '12px', background: '#ECFDF5', color: '#065F46', fontSize: '12px', fontWeight: 800 } }, 'LOCAL RECEIPT SEAL MATCH: ' + found.customerName + ' — Rs. ' + Number(found.amount).toLocaleString() + ' (' + found.type + ')')
+? E('div', { style: { padding: '10px', borderRadius: '12px', background: '#ECFDF5', color: '#065F46', fontSize: '12px', fontWeight: 800 } }, 'LOCAL RECEIPT SEAL MATCH: ' + found.customerName + ' â€” Rs. ' + Number(found.amount).toLocaleString() + ' (' + found.type + ')')
 : E('div', { style: { padding: '10px', borderRadius: '12px', background: '#FFF1F2', color: '#9F1239', fontSize: '12px', fontWeight: 800 } }, 'UNVERIFIED: Local ledger mein yeh Seal/OTP nahi mila (WhatsApp Proof Link se check karein).');
 })()
 ) : null,
@@ -1027,7 +1029,7 @@ E('a', { href: '/field-pilot-checklist.html', target: '_blank', rel: 'noreferrer
 !simpleMode ? E('div', { className: 'strip' }, Object.keys(LANGS).map((lk) => E('button', { key: lk, onClick: () => { setLang(lk); localStorage.setItem('bm_lang', lk); writeWorkspaceProfileSetting(localStorage, role, 'language', lk); flash(LANGS[lk].welcome); }, className: 'tab-btn ' + (lang === lk ? 'tab-act' : '') }, LANGS[lk].name))) : null,
 !simpleMode ? E('div', { className: 'strip' }, Object.keys(ROLES).map((rk) => E('button', { key: rk, onClick: () => changeRole(rk), className: 'tab-btn ' + (role === rk ? 'tab-act' : '') }, ROLES[rk].label))) : null,
 scamOpen ? E('div', { className: 'card', style: { border: '2px solid #E11D48' } },
-E('div', { className: 'row', style: { marginBottom: '8px' } }, E('strong', { style: { color: '#BE123C', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' } }, E(ShieldCheck, { size: 17, 'aria-hidden': true }), 'SMS TEXT RISK CHECK • PAYMENT VERIFY NAHIN KARTA'), E('button', { onClick: () => setScamOpen(false), className: 'chip' }, 'Close')),
+E('div', { className: 'row', style: { marginBottom: '8px' } }, E('strong', { style: { color: '#BE123C', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' } }, E(ShieldCheck, { size: 17, 'aria-hidden': true }), 'SMS TEXT RISK CHECK â€¢ PAYMENT VERIFY NAHIN KARTA'), E('button', { onClick: () => setScamOpen(false), className: 'chip' }, 'Close')),
 E('div', { className: 'g3', style: { marginBottom: '8px' } },
 E('button', { onClick: () => setScamIn('03001234567: Rs 5000 Easypaisa received TID 998811 ghalti se aa gaye wapas bhej dein'), className: 'chip' }, 'Test Fake SMS'),
 E('button', { onClick: () => setScamIn('Mubarak ho Benazir 8171 inaam Rs 25000 apna OTP pin batayein'), className: 'chip' }, 'Test OTP Fraud'),
@@ -1039,7 +1041,7 @@ scamRes ? E('div', { style: { marginTop: '8px', padding: '10px', borderRadius: '
 E('div', { className: 'g3' },
 E('div', { className: 'card' }, E('div', { style: { fontSize: '11px', fontWeight: 800, color: '#047857' } }, rCfg.inL.toUpperCase()), E('div', { style: { fontSize: '21px', fontWeight: 900, color: '#047857', marginTop: '4px' } }, 'Rs. ' + paid.toLocaleString())),
 E('div', { className: 'card' }, E('div', { style: { fontSize: '11px', fontWeight: 800, color: '#E11D48' } }, rCfg.outL.toUpperCase()), E('div', { style: { fontSize: '21px', fontWeight: 900, color: '#E11D48', marginTop: '4px' } }, 'Rs. ' + udhaar.toLocaleString())),
-E('div', { className: 'card' }, E('div', { style: { fontSize: '11px', fontWeight: 800, color: '#92400E' } }, 'BARTER • NON-CASH REFERENCE'), E('div', { style: { fontSize: '21px', fontWeight: 900, color: '#92400E', marginTop: '4px' } }, 'Rs. ' + barterReference.toLocaleString()))
+E('div', { className: 'card' }, E('div', { style: { fontSize: '11px', fontWeight: 800, color: '#92400E' } }, 'BARTER â€¢ NON-CASH REFERENCE'), E('div', { style: { fontSize: '21px', fontWeight: 900, color: '#92400E', marginTop: '4px' } }, 'Rs. ' + barterReference.toLocaleString()))
 ),
 renderLedgerEntryForm(),
 E('button', { onClick: runMic, className: 'voice-btn ' + (mic ? 'voice-on' : ''), style: { background: rCfg.theme } }, mic ? 'SUN RAHA HOON...' : lCfg.mic),
@@ -1047,11 +1049,11 @@ E('div', { className: 'card', style: { display: 'flex', flexDirection: 'column',
 E('div', { style: { background: rCfg.theme, border: '2px solid #F59E0B', borderRadius: '16px', padding: '10px 14px', color: '#FFF' } },
 E('div', { style: { fontWeight: 900, fontSize: '14px', color: '#FDE68A' } }, rCfg.title),
 E('div', { style: { fontSize: '11px', color: '#E2E8F0', fontWeight: 700 } }, rCfg.sub),
-E('div', { style: { fontSize: '10px', color: '#FDE68A', marginTop: '4px' } }, platformProfile.title + ' • ' + platformProfile.complexity + ' profile • ' + platformProfile.enabledModules.join(' / '))
+E('div', { style: { fontSize: '10px', color: '#FDE68A', marginTop: '4px' } }, platformProfile.title + ' â€¢ ' + platformProfile.complexity + ' profile â€¢ ' + platformProfile.enabledModules.join(' / '))
 ),
 E(BusinessWorkflows, { key: role, role: role === 'TEACHER' ? 'ACADEMY' : role, hidden: simpleMode, onCreateDraft: useBusinessDraft, onShareRestockDraft: shareRestockDraft }),
 !simpleMode && role === 'KISAN' && E('div', { style: { border: '1px solid #86EFAC', background: '#F0FDF4', borderRadius: '14px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' } },
-E('div', { style: { fontWeight: 900, fontSize: '13px', color: '#14532D' } }, 'MANDI BEEJAK • HISAB PREVIEW'),
+E('div', { style: { fontWeight: 900, fontSize: '13px', color: '#14532D' } }, 'MANDI BEEJAK â€¢ HISAB PREVIEW'),
 E('div', { style: { fontSize: '11px', color: '#475569' } }, 'Wazan aur rate khud tasdeeq karein. Yeh live mandi rate, rasmi receipt ya payment confirmation nahin hai.'),
 E('input', { value: mandiFarmer, onChange: (e: any) => setMandiFarmer(e.target.value), placeholder: 'Kisan ka naam' }),
 E('input', { value: mandiCrop, onChange: (e: any) => setMandiCrop(e.target.value), placeholder: 'Fasal (misal: gandum)' }),
@@ -1067,7 +1069,7 @@ mandiSettlement
     ? E('div', { style: { background: '#DCFCE7', borderRadius: '10px', padding: '10px', fontSize: '12px', color: '#14532D', lineHeight: 1.7 } },
       E('div', null, `Kul qeemat: Rs. ${mandiSettlement.settlement.grossPkr.toLocaleString()}`),
       E('div', null, `Commission: Rs. ${mandiSettlement.settlement.commissionPkr.toLocaleString()}`),
-      E('div', null, `Katoti: Rs. ${mandiSettlement.settlement.deductionsPkr.toLocaleString()} • Advance: Rs. ${mandiSettlement.settlement.advancePkr.toLocaleString()}`),
+      E('div', null, `Katoti: Rs. ${mandiSettlement.settlement.deductionsPkr.toLocaleString()} â€¢ Advance: Rs. ${mandiSettlement.settlement.advancePkr.toLocaleString()}`),
       E('strong', null, `Kisan ko baqi: Rs. ${mandiSettlement.settlement.netPayablePkr.toLocaleString()}`)
     )
     : E('div', { role: 'alert', style: { color: '#9F1239', fontSize: '12px' } }, mandiSettlement.ok === false ? mandiSettlement.error : '')
@@ -1080,7 +1082,7 @@ E('input', { value: search, onChange: (e: any) => setSearch(e.target.value), pla
 search && shown.length > 0 ? E('button', { onClick: () => shareHisabWA(shown[0].customerName), className: 'pill-gold', style: { whiteSpace: 'nowrap' } }, 'Hisab WA') : null,
 search ? E('button', { onClick: () => setSearch(''), className: 'pill-red' }, 'Clear') : null
 ),
-E('div', { ref: ledgerListRef, className: 'g4' }, ['ALL', 'UDHAAR', 'PAID', 'BARTER', 'REVERSAL'].map((t) => E('button', { key: t, onClick: () => setTab(t), style: { padding: '10px', fontSize: '12px', background: tab === t ? '#064E3B' : '#FFF', color: tab === t ? '#FFF' : '#475569', border: '1px solid #E2E8F0' } }, t === 'ALL' ? 'Sab (' + bills.length + ')' : t === 'PAID' ? rCfg.inL : t === 'UDHAAR' ? rCfg.outL : t === 'REVERSAL' ? 'Corrections' : 'Barter • non-cash'))),
+E('div', { ref: ledgerListRef, className: 'g4' }, ['ALL', 'UDHAAR', 'PAID', 'BARTER', 'REVERSAL'].map((t) => E('button', { key: t, onClick: () => setTab(t), style: { padding: '10px', fontSize: '12px', background: tab === t ? '#064E3B' : '#FFF', color: tab === t ? '#FFF' : '#475569', border: '1px solid #E2E8F0' } }, t === 'ALL' ? 'Sab (' + bills.length + ')' : t === 'PAID' ? rCfg.inL : t === 'UDHAAR' ? rCfg.outL : t === 'REVERSAL' ? 'Corrections' : 'Barter â€¢ non-cash'))),
 shown.slice(0, 30).map((b) => {
 const isPaid = b.type === 'PAID';
 const isDue = b.type === 'UDHAAR';
@@ -1093,9 +1095,9 @@ return E('div', { key: b.id, className: 'card', style: { display: 'flex', flexDi
 E('div', { className: 'row' },
 E('div', { style: { flex: 1, minWidth: 0, cursor: 'pointer' }, onClick: () => setSearch(b.customerName) },
 E('div', { style: { fontWeight: 900, fontSize: '16px' } }, b.customerName),
-E('div', { style: { fontSize: '12px', color: '#64748B', marginTop: '2px' } }, (isReversal ? 'REVERSAL OF ' + b.reversalOfId + ' • ' : '') + (b.extra ? b.extra + ' | ' : '') + b.details),
+E('div', { style: { fontSize: '12px', color: '#64748B', marginTop: '2px' } }, (isReversal ? 'REVERSAL OF ' + b.reversalOfId + ' â€¢ ' : '') + (b.extra ? b.extra + ' | ' : '') + b.details),
 E('div', { style: { fontSize: '10px', fontWeight: 800, color: isReversal || isReversed ? '#9A3412' : '#065F46', marginTop: '3px' } },
-isReversal ? 'APPEND-ONLY REVERSAL EVENT' : isReversed ? 'REVERSED • ORIGINAL KEPT IN HISTORY' : 'Seal: ' + bSeal + ' • OTP: ' + bOtp + (b.chainHash ? ' • Chain: ' + b.chainHash : '')
+isReversal ? 'APPEND-ONLY REVERSAL EVENT' : isReversed ? 'REVERSED â€¢ ORIGINAL KEPT IN HISTORY' : 'Seal: ' + bSeal + ' â€¢ OTP: ' + bOtp + (b.chainHash ? ' â€¢ Chain: ' + b.chainHash : '')
 )
 ),
 E('div', { style: { textAlign: 'right' } },
@@ -1103,7 +1105,7 @@ E('div', { style: { fontWeight: 900, fontSize: '18px', color: isReversal ? '#9A3
 !isReversal && !isReversed ? E('button', { onClick: () => appendReversal(b), className: 'chip', style: { padding: '2px 8px', fontSize: '10px', marginTop: '4px' } }, 'Reverse (keep history)') : null
 )
 ),
-isReversal ? E('div', { className: 'act-done', style: { background: '#FFF7ED', color: '#9A3412' } }, 'Audit event only • excluded from balances')
+isReversal ? E('div', { className: 'act-done', style: { background: '#FFF7ED', color: '#9A3412' } }, 'Audit event only â€¢ excluded from balances')
   : E('div', { className: isBarter ? 'g2' : 'g3' },
       E('button', { onClick: () => openReceipt(b), className: 'act-img' }, isReversed ? 'Original receipt (reversed)' : 'Ajrak IMG Parchi'),
       !isBarter ? E('button', { onClick: () => { if (!window.confirm('SMS app mein customer ka naam, raqam aur receipt text khulega. Bhejne se pehle review karein. Continue?')) return; shareSMS(b); }, className: 'act-sms' }, 'Review SMS draft') : E('div', { className: 'act-done', style: { background: '#FFFBEB', color: '#92400E' } }, 'NON-CASH BARTER'),
@@ -1116,6 +1118,7 @@ isDue && !isReversed ? E('button', { onClick: () => settle(b), className: 'btn-i
 ));
 };
 ReactDOM.createRoot(document.getElementById('root')!).render(E(App, null));
+
 
 
 
