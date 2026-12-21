@@ -1,0 +1,41 @@
+﻿name: Publish BolMizan Sovereign Release v3.0
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --legacy-peer-deps
+      - run: npm run build
+      - name: Package Sovereign Web & SDK Bundle
+        run: zip -r bolmizan-sovereign-v3.0.0-bundle.zip dist sdk PROTOCOL_SPEC.md UPGRADE_ROADMAP_2100.md public/BOLMIZAN_TABLE_STANDEE.html public/SAKRAND_FIELD_LOGGER.html
+      - name: Create Official GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v3.0.0-sovereign
+          name: "BolMizan Sovereign Protocol v3.0.0 (Offline BLE Mesh + Post-Quantum + Sindhi AI)"
+          body: |
+            ## 🚀 BolMizan Sovereign Digital Khata & Global Protocol (v3.0.0)
+            - **Live Global Web App:** https://surge.sh
+            - **Printable Ajrak QR Standee:** https://surge.sh
+            - **Sakrand Field Logger:** https://surge.sh
+            - **Developer Protocol Hub:** https://surge.sh
+            
+            ### Key Breakthroughs Included:
+            1. **100% Offline-First & BLE Mesh Sync** (`src/utils/offlineMeshSync.ts`)
+            2. **NIST ML-KEM-768 Post-Quantum Vault & Triple-Mirror Data Auto-Heal** (`src/utils/postQuantumVault.ts`, `src/utils/permanentDataVault.ts`)
+            3. **Custom Sakrand Sindhi ASR ML Corpus** (`ml/train_sakrand_sindhi_asr.py`)
+            4. **Autonomous M2M AI Agent & Robot Wallet API** (`server/m2mAutonomousProtocol.ts`)
+            5. **Button-Phone 2-Way SMS & Trojan Digital Receipts** (`server/trojanGrowthEngine.ts`)
+          files: bolmizan-sovereign-v3.0.0-bundle.zip
