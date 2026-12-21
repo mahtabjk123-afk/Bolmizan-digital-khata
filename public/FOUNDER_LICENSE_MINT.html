@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolMizan Founder License Mint (Secret Control)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #050811; color: #f8fafc; padding: 20px; max-width: 480px; margin: auto; }
+    .card { background: #0f172a; border: 1.5px solid #10b981; border-radius: 16px; padding: 22px; }
+    h1 { color: #10b981; font-size: 20px; margin-top: 0; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-top: 12px; }
+    input, select { width: 100%; padding: 12px; margin-top: 4px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 16px; box-sizing: border-box; }
+    button { width: 100%; padding: 14px; margin-top: 16px; border: none; border-radius: 8px; background: #10b981; color: #000; font-weight: bold; font-size: 16px; cursor: pointer; }
+    .wa { background: #22c55e; color: #000; margin-top: 10px; }
+    .out { background: #020617; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 13px; color: #34d399; word-break: break-all; margin-top: 14px; border: 1px dashed #10b981; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔐 BolMizan Founder License Mint</h1>
+    <p style="font-size:13px; color:#cbd5e1;">Payment mosool hone ke baad customer ki Shop ID daal kar 1 click mein Pro Key banayein.</p>
+
+    <label>Customer / Shop ID (e.g., SKD-001 ya Phone Number)</label>
+    <input id="merchantId" placeholder="SKD-001" />
+
+    <label>Subscription Plan (Validity Days)</label>
+    <select id="days">
+      <option value="30">30 Days — Monthly Pro (PKR 499)</option>
+      <option value="90">90 Days — Sakrand Launch Trial (Free / Promo)</option>
+      <option value="365">365 Days — Annual Enterprise (PKR 4,999)</option>
+    </select>
+
+    <label>Customer WhatsApp Number (Optional — Direct Send Ke Liye)</label>
+    <input id="custPhone" placeholder="923001234567" />
+
+    <button onclick="mintKey()">⚡ Generate Signed Pro License Key</button>
+    <div id="keyBox" class="out" style="display:none;"></div>
+    <button id="waBtn" class="wa" style="display:none;" onclick="sendWhatsApp()">📲 Send Key on Customer WhatsApp</button>
+  </div>
+
+  <script>
+    let latestKey = '';
+    async function mintKey() {
+      const mId = document.getElementById('merchantId').value.trim().toUpperCase();
+      if (!mId) return alert('Shop ID likhein!');
+      const days = Number(document.getElementById('days').value);
+      const expiryMs = Date.now() + days * 24 * 60 * 60 * 1000;
+      const payload = `${mId}:${expiryMs}`;
+      const secret = 'BOLMIZAN-SAKRAND-MASTER-2026';
+
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${payload}:${secret}`));
+      const sig = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16).toUpperCase();
+      latestKey = `BMPRO-${btoa(payload)}-${sig}`;
+
+      const box = document.getElementById('keyBox');
+      box.style.display = 'block';
+      box.innerText = latestKey;
+      document.getElementById('waBtn').style.display = 'block';
+    }
+
+    function sendWhatsApp() {
+      const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+      const mId = document.getElementById('merchantId').value.trim().toUpperCase();
+      const msg = `✅ *BolMizan Pro License Activated!*\n🏪 *Shop ID:* ${mId}\n🔑 *License Key:*\n${latestKey}\n\nApni BolMizan app mein ja kar yeh key paste karein. Shukriya!`;
+      window.open(`https://wa.me{phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
