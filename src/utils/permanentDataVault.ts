@@ -79,7 +79,7 @@ export function getVaultStatus(entries: unknown[]): VaultBackupStatus {
     localMirrored: true,
     entryCount: entries.length,
     lastBackupAt: meta.lastBackupAt,
-    whatsappBackupUri: `https://wa.me{encodeURIComponent(waText)}`,
+    whatsappBackupUri: `https://wa.me${encodeURIComponent(waText)}`,
     recoveryFileName: `bolmizan-vault-${new Date().toISOString().slice(0, 10)}.json`
   };
 }
