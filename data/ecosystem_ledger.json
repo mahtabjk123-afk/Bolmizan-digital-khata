@@ -1253,5 +1253,59 @@
     "amountPkr": 20,
     "timestamp": "2026-12-21T06:35:52.113Z",
     "hash": "5C2CB6E5E0D2"
+  },
+  {
+    "id": "USSD-1797839783741",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-21T07:56:23.741Z",
+    "hash": "94a09dffc3eb35333ef0dde8a254e534611a1252082fa10b692f93787f66fe88"
+  },
+  {
+    "id": "MZN-DEEN-1797839783876",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-21T07:56:23.881Z",
+    "hash": "fcbb192ef2cdf7eb7b0b23b134c7611efbac8fd35e02dd267b1bdbf3ef15c28e"
+  },
+  {
+    "id": "INS-AUTO-1797839783938",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-21T07:56:23.941Z",
+    "hash": "2efe0971d7c1a3b3dc724d049568efa52b94edee338d025f193abe0eac68ca73"
+  },
+  {
+    "id": "REMIT-1797839789811",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-21T07:56:29.814Z",
+    "hash": "4145067a469db19e70b3eb5c3a90c518430485b2e7b8ce1c0aae3ad36670a54c"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-21T07:56:30.009Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797839794500",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-21T07:56:34.500Z",
+    "hash": "112747E252C0"
   }
 ]

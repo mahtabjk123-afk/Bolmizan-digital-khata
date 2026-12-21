@@ -388,5 +388,20 @@
     "zeroMiddlemanLeakage": true,
     "timestamp": "2026-12-21T06:33:24.698Z",
     "hash": "1e8d2a6a1ac18a3dc80b425f384dbe9372f7c84c5ad625e7bb8b002bab847cb8"
+  },
+  {
+    "voucherCode": "RELIEF-2E5514",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-21T07:56:23.887Z",
+    "hash": "7401e0df04ee72d7d7860c5592fa231797394d787d1674de1bf8e64e33ff70b9"
   }
 ]

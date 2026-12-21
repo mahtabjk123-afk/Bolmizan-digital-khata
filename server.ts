@@ -1,3 +1,5 @@
+﻿import { registerM2MAutonomousRoutes } from './server/m2mAutonomousProtocol';
+import { registerBolMizan2100HorizonRoutes } from './server/bolmizan2100HorizonProtocol';
 import { ecosystemRouter } from './server/bolmizanEcosystemCore';
 import { unifiedBridgeRouter } from './server/unifiedBridgeRoutes';
 import { authenticateMerchantAccount } from './server/merchantAccounts';
@@ -916,10 +918,13 @@ function shutdown() {
 }
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+registerM2MAutonomousRoutes(app);
+registerBolMizan2100HorizonRoutes(app);
 app.listen(PORT, HOST, () => {
   const protocol = NODE_ENV === 'production' ? 'https' : 'http';
   console.log(`BolMizan Sovereign Server running at ${protocol}://${HOST}:${PORT} (${NODE_ENV})`);
 });
+
 
 
 
