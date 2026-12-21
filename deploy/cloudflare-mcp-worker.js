@@ -1,5 +1,5 @@
 ﻿export default {
-  async fetch(request) {
+  async fetch(request, env) { const url = new URL(request.url); if (!url.pathname.startsWith('/mcp') && env?.ASSETS) { return env.ASSETS.fetch(request); }
     const cors = {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -82,3 +82,4 @@
     return new Response(JSON.stringify({ jsonrpc, id, result: { ok: true } }), { headers: cors });
   }
 };
+
