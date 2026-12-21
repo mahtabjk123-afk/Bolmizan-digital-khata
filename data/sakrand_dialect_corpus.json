@@ -1,0 +1,156 @@
+[
+  {
+    "id": "DIALECT-1",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-02T07:27:39.621Z"
+  },
+  {
+    "id": "DIALECT-2",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-02T08:01:54.442Z"
+  },
+  {
+    "id": "DIALECT-3",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-02T08:12:30.766Z"
+  },
+  {
+    "id": "DIALECT-4",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-02T08:26:02.619Z"
+  },
+  {
+    "id": "DIALECT-5",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-02T10:19:37.532Z"
+  },
+  {
+    "id": "DIALECT-6",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T10:25:48.444Z"
+  },
+  {
+    "id": "DIALECT-7",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T10:33:51.188Z"
+  },
+  {
+    "id": "DIALECT-8",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T10:40:37.205Z"
+  },
+  {
+    "id": "DIALECT-9",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T10:42:11.436Z"
+  },
+  {
+    "id": "DIALECT-10",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T10:53:33.091Z"
+  },
+  {
+    "id": "DIALECT-11",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T11:14:53.729Z"
+  },
+  {
+    "id": "DIALECT-12",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T11:37:20.547Z"
+  },
+  {
+    "id": "DIALECT-13",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-06T11:42:25.876Z"
+  },
+  {
+    "id": "DIALECT-14",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T10:08:32.963Z"
+  },
+  {
+    "id": "DIALECT-15",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T10:12:28.043Z"
+  },
+  {
+    "id": "DIALECT-16",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T10:30:06.407Z"
+  },
+  {
+    "id": "DIALECT-17",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T10:46:13.601Z"
+  },
+  {
+    "id": "DIALECT-18",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T11:00:33.853Z"
+  },
+  {
+    "id": "DIALECT-19",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-12T11:11:21.211Z"
+  },
+  {
+    "id": "DIALECT-20",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-14T07:35:20.838Z"
+  },
+  {
+    "id": "DIALECT-21",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-14T08:23:06.277Z"
+  },
+  {
+    "id": "DIALECT-22",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-14T08:39:28.782Z"
+  }
+]

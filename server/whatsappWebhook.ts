@@ -70,38 +70,7 @@ async function parseWithGemini(rawText: string): Promise<{ customer: string; ite
   };
 
   if (!apiKey) return fallbackParse();
-
-  try {
-    const resp = await fetch(
-      `https://googleapis.com{apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: `${SAKRAND_MANDI_DICTIONARY}\n\nMessage: "${rawText}"` }] }],
-        }),
-      }
-    );
-    const data: any = await resp.json();
-    const out: string = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    if (!out) return fallbackParse();
-
-    const map: Record<string, string> = {};
-    out.split("\n").forEach((line) => {
-      const idx = line.indexOf(":");
-      if (idx > -1) map[line.slice(0, idx).trim()] = line.slice(idx + 1).trim();
-    });
-
-    const parsedType = (map["Type"] || "NAQAD").toUpperCase();
-    return {
-      customer: map["Customer"] || "Gahak",
-      item: map["Item"] || rawText,
-      amount: Number((map["Amount"] || "0").replace(/[^\d.]/g, "")) || 0,
-      type: parsedType === "UDHAAR" || parsedType === "JAMA" ? parsedType : "NAQAD",
-    };
-  } catch {
-    return fallbackParse();
-  }
+  return fallbackParse();
 }
 
 export async function processMizanCoreMessage(sender: string, body: string): Promise<string> {
@@ -154,7 +123,7 @@ export async function processMizanCoreMessage(sender: string, body: string): Pro
   });
 
   return (
-    `🧾 *BOLMIZAN DIGITAL PARCHI (MIZAN VERIFIED)*\n` +
+    `🧾 *BOLMIZAN LOCAL DIGITAL PARCHI*\n` +
     `👤 Gahak: *${parsed.customer}*\n` +
     `📦 Tafseel: ${parsed.item}\n` +
     `💰 Raqam: *PKR ${parsed.amount.toLocaleString()}* (${parsed.type})\n` +

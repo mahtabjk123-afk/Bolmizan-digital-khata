@@ -37,3 +37,10 @@ data/*.db
 data/*.sqlite
 data/*.db
 *.bak
+data/sovereign-founder-control.json
+data/sovereign-ledger.json
+test-results/
+
+data/sovereign-founder-control.json
+data/sovereign-ledger.json
+test-results/

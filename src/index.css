@@ -57,6 +57,7 @@ button:active { transform: scale(0.96); }
 .pill { padding: 7px 9px; font-size: 11px; background: rgba(255,255,255,0.18); color: #FFF; }
 .pill-red { background: #E11D48; color: #FFF; padding: 7px 10px; font-size: 11px; }
 .pill-gold { background: #FBBF24; color: #0F172A; padding: 7px 10px; font-size: 11px; }
+.simple-action { min-height: 48px; padding: 8px; background: #FFF; color: #064E3B; border: 2px solid #FBBF24; font-size: 12px; }
 
 .main { max-width: 470px; margin: -42px auto 0; padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
 .card { background: #FFF; border-radius: 22px; padding: 15px; box-shadow: 0 6px 20px rgba(15,23,42,0.06); border: 1px solid #E2E8F0; }
@@ -83,5 +84,8 @@ input, textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 
 .act-done { background: #ECFDF5; color: #047857; padding: 10px 4px; font-size: 11px; text-align: center; }
 
 .toast { background: #0F172A; color: #FDE68A; padding: 11px; border-radius: 14px; text-align: center; font-size: 13px; font-weight: 800; border: 1px solid #F59E0B; }
+.daily-summary { display: flex; flex-direction: column; gap: 8px; }
+.summary-total { color: #064E3B; font-size: 22px; font-weight: 900; }
+.summary-note { color: #64748B; font-size: 10px; line-height: 1.5; }
 .modal-bg { position: fixed; inset: 0; background: rgba(2,6,23,0.88); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 200; }
 .modal-box { background: #FFF; border-radius: 24px; padding: 16px; max-width: 410px; width: 100%; text-align: center; }

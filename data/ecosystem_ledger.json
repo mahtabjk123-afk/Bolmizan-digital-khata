@@ -1,0 +1,1203 @@
+[
+  {
+    "id": "TXN-1796135643479",
+    "tenantId": "sakrand-merchant-001",
+    "transcript": "Aslam je khate mein 4500 rupiya likho",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-01T14:34:03.479Z",
+    "prevHash": "GENESIS_0000",
+    "hash": "596d06cd2e01e30132b6522d9bc34f2fa2c131e7de37823ce44738b0931d421f"
+  },
+  {
+    "id": "TXN-1796136106220",
+    "tenantId": "sakrand-merchant-001",
+    "transcript": "Aslam je khate mein 4500 rupiya likho",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-01T14:41:46.220Z",
+    "prevHash": "596d06cd2e01e30132b6522d9bc34f2fa2c131e7de37823ce44738b0931d421f",
+    "hash": "73c4377c1f578a2fddd78cf21d6acdeaab7769f0aa32396a355f32ba9c0a931c"
+  },
+  {
+    "id": "USSD-1796193021111",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T06:30:21.111Z",
+    "hash": "838a7bc0ebabb7e6ca7712f1c712565953f6e738e2a9fb9da716f6158ea77485"
+  },
+  {
+    "id": "USSD-1796193602735",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T06:40:02.735Z",
+    "hash": "d762c36d20c5057e22d5f6862bf805b96d1a0311ec3fbcc232fa1e9820896aac"
+  },
+  {
+    "id": "USSD-1796195589772",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T07:13:09.772Z",
+    "hash": "ced94c2a6f965fa796cc57acbb671d56d72d775d3b72fc76e48e27d1e9b9ebf5"
+  },
+  {
+    "id": "USSD-1796196456840",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T07:27:36.841Z",
+    "hash": "ca1fd9da98dc279962ab282c2f8b5ff07389fbd29473216ebf93a546b7788a33"
+  },
+  {
+    "id": "USSD-1796198511965",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T08:01:51.966Z",
+    "hash": "4612cd94b07fab0916a8c9d3d1ea9dbf0d667665c6dd7977d0e49ccb9ff294de"
+  },
+  {
+    "id": "REMIT-1796198517890",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-02T08:01:57.891Z",
+    "hash": "483067b5f1ebf5e93af06fad8d31e41f38bb3ee43f3b444119b4e86aafc3332f"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-02T08:01:58.004Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "USSD-1796199145451",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T08:12:25.451Z",
+    "hash": "6029a7e4870b115ef8e0bd6ba7a16d8fbb08e6e55e02653caa97e0b5e78dc614"
+  },
+  {
+    "id": "MZN-DEEN-1796199148298",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-02T08:12:28.300Z",
+    "hash": "7af337bc16f486a6a10949a267ee778e87cc3e6eaefd2902422e1bf208eb0b7c"
+  },
+  {
+    "id": "INS-AUTO-1796199148365",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-02T08:12:28.367Z",
+    "hash": "7dd9011d317eccdb33b2d2ed8a1cc9895390531d6c679a1af16cac3ee88a5b9e"
+  },
+  {
+    "id": "REMIT-1796199153927",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-02T08:12:33.929Z",
+    "hash": "9a09e98875ecb9996720855e6ae468130ac8709fc81bf9955603d135e026e406"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-02T08:12:34.077Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "USSD-1796199957029",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T08:25:57.030Z",
+    "hash": "5c74484262e2b5a9d7b0d3e9af4f18be4c70199a9bafba37b9f6fbe234097f7d"
+  },
+  {
+    "id": "MZN-DEEN-1796199959936",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-02T08:25:59.938Z",
+    "hash": "4c4f285981b75fbbd3f0df2ef8e744d30d7d160227652d2b84d6d4ceedc188f5"
+  },
+  {
+    "id": "INS-AUTO-1796199960012",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-02T08:26:00.013Z",
+    "hash": "eb5c737ab4c14f2cde292432761ada16db44c284953bde2a524e95694cbdae88"
+  },
+  {
+    "id": "REMIT-1796199966165",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-02T08:26:06.167Z",
+    "hash": "9f29e3e3d9ea6e7e9c69b9449aee253ff280153397dcd072e1f3a79d362a3f0b"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-02T08:26:06.287Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "USSD-1796206775822",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-02T10:19:35.822Z",
+    "hash": "2b18c3eb887175c4e7789be433546d266df8a95b4b647c1df696d9ebaed1a6e2"
+  },
+  {
+    "id": "MZN-DEEN-1796206776714",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-02T10:19:36.715Z",
+    "hash": "8b450a26c52a59811e7ff86b038fbb2041519dd40df0e59bf0539ba2a4e432d8"
+  },
+  {
+    "id": "INS-AUTO-1796206776738",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-02T10:19:36.740Z",
+    "hash": "28d717852a873fdb3e87a5f76e67457746f78232928d46f3fd7f6fdea1e62b6c"
+  },
+  {
+    "id": "REMIT-1796206778613",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-02T10:19:38.614Z",
+    "hash": "32512810b23b1effd9d9ca650413ca9a5d81582b2295bafecd26d40228c2ba9a"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-02T10:19:38.653Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796206840745",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-02T10:20:40.745Z",
+    "hash": "898403A96BA9"
+  },
+  {
+    "id": "USSD-1796552746071",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T10:25:46.074Z",
+    "hash": "a2ce1cbf272a16f1ee5434f7394ba58b041bd6cb118b8ab5870feb24eb3dc9b4"
+  },
+  {
+    "id": "MZN-DEEN-1796552749060",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T10:25:49.079Z",
+    "hash": "49119d856eebef6d36a422fab9a154e5bd2b332c0eb3a878dabc96fe0fec1bf5"
+  },
+  {
+    "id": "INS-AUTO-1796552749708",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T10:25:49.720Z",
+    "hash": "04093b2e8a78e9944edb74c1075868e2f7b26451d97694a1e50ecfeee8fa52c0"
+  },
+  {
+    "id": "REMIT-1796552762648",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T10:26:02.650Z",
+    "hash": "99871df13bea174f91cca01f2aa41f15e9b68fbdcf51b6b4ea129416f03797bf"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T10:26:03.107Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796552779959",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T10:26:19.959Z",
+    "hash": "E13BBEE93BB0"
+  },
+  {
+    "id": "USSD-1796553228720",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T10:33:48.722Z",
+    "hash": "560708e26b3a13ae4de086ce5f0c11faeb9c2bb62ccbdddd4ba0c56d13cce830"
+  },
+  {
+    "id": "MZN-DEEN-1796553230872",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T10:33:50.879Z",
+    "hash": "0518bdffccf56c0f3797327a5151786c23fcc23c261db9e86ef5b4b3bb7ee8e5"
+  },
+  {
+    "id": "INS-AUTO-1796553230953",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T10:33:50.954Z",
+    "hash": "c06d846a4e23e74fbc0eabb1a58d47d3cf36b4a553023a2b69868d78307650a3"
+  },
+  {
+    "id": "REMIT-1796553231502",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T10:33:51.504Z",
+    "hash": "27c25372bc3c4ad11b480d2e40cc368109611ff4a4b50c357e3f9e43c3ab59d4"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T10:33:51.585Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796553232047",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T10:33:52.047Z",
+    "hash": "22C7019517A0"
+  },
+  {
+    "id": "USSD-1796553635944",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T10:40:35.947Z",
+    "hash": "2ef5629ac66eb49a8544ebf3d2efb7a91f1af9cdbd2dc7ba86bfe295e672767c"
+  },
+  {
+    "id": "MZN-DEEN-1796553637361",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T10:40:37.362Z",
+    "hash": "d2cd67fd90c8fd51b65a4a038804f099c2514cb46fb9e339f2591812d877dc5a"
+  },
+  {
+    "id": "INS-AUTO-1796553637554",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T10:40:37.558Z",
+    "hash": "b984b5e69226bfd464f115f08ef0974fa26db1b6467748d282b8256e7b0d4489"
+  },
+  {
+    "id": "REMIT-1796553643522",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T10:40:43.524Z",
+    "hash": "8b91b4dd31765a79e219c818b35061259f66a15b66041eea53b3f3841295a256"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T10:40:43.922Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796553647446",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T10:40:47.446Z",
+    "hash": "5FA4CFA6DBB0"
+  },
+  {
+    "id": "USSD-1796553729422",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T10:42:09.422Z",
+    "hash": "6e0ca16e9c47eb312aa24a48ef6eeaa83d006a7acee640c9e5f25e0599039cce"
+  },
+  {
+    "id": "MZN-DEEN-1796553730760",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T10:42:10.820Z",
+    "hash": "a854e3969a200516bca1b57987c87c1e879d0254a6c43cf62cac8d75830999bf"
+  },
+  {
+    "id": "INS-AUTO-1796553730964",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T10:42:10.965Z",
+    "hash": "df40564b1df1e7471193afb0510a4a645595125a107aa853c090b31d2371d40a"
+  },
+  {
+    "id": "REMIT-1796553732043",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T10:42:12.047Z",
+    "hash": "2eea35d6a662a0a2cdb8c4bc83fd160af3abaa776d2d0c05eff4cf9ae3bc9fb6"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T10:42:12.424Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796553732929",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T10:42:12.929Z",
+    "hash": "45E6C4988E76"
+  },
+  {
+    "id": "MZN-DEEN-1796554413898",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T10:53:33.904Z",
+    "hash": "3fc3b9fbaf6424024dabc116409203a79dd37f9905038a60c7bf5976c3beb832"
+  },
+  {
+    "id": "USSD-1796554414007",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T10:53:34.009Z",
+    "hash": "1874bd81ad15b549e51224d86c8f065b58fd417d8108ae658977f55279c8bec3"
+  },
+  {
+    "id": "REMIT-1796554419436",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T10:53:39.444Z",
+    "hash": "6dbfc4c4f24757f657a916aee4bfb05bb8999ebc233a02b94c7c2492bf408217"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T10:53:39.746Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796554421899",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T10:53:41.899Z",
+    "hash": "8143712579BF"
+  },
+  {
+    "id": "MZN-DEEN-1796555692883",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T11:14:52.886Z",
+    "hash": "56372d5b127005e2a5e0ee990606b18719a895fb287e32e977e33f2931258b12"
+  },
+  {
+    "id": "INS-AUTO-1796555692990",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T11:14:52.992Z",
+    "hash": "153ef38e8ea2764c5caf5ac451824797ef9007ff7b24202769992bf73d6dabd9"
+  },
+  {
+    "id": "USSD-1796555693631",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T11:14:53.632Z",
+    "hash": "c6b65f99ac9e8c6b903ca0d6162b9d8e360d8775c04a7776564ee27fedf62da6"
+  },
+  {
+    "id": "REMIT-1796555698023",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T11:14:58.025Z",
+    "hash": "e15b7fd277d75983f8ddc0c431e15fe712f036abe389416ee5c81eabd0e2f8ec"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T11:14:58.216Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796555700864",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T11:15:00.864Z",
+    "hash": "661588642CCF"
+  },
+  {
+    "id": "TXN-1796555702891",
+    "tenantId": "sakrand-merchant-test",
+    "sourceChannel": "APP_MIC",
+    "transcript": "Aslam je khate mein 4500 rupiya likho",
+    "amountPkr": 4500,
+    "timeSavedSeconds": 42,
+    "timestamp": "2026-12-06T11:15:02.891Z",
+    "prevHash": "661588642CCF",
+    "hash": "d6f6d8dcf8f6373738d38e71829321de9cb76540cc65e837f05284adc8bc5829"
+  },
+  {
+    "id": "USSD-1796556739878",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T11:32:19.880Z",
+    "hash": "92b6c8c89ecb9d96fad4526f799b4294a54fb1ce968a1efcc8a83e77a4402072"
+  },
+  {
+    "id": "MZN-DEEN-1796556740838",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T11:32:20.841Z",
+    "hash": "6c2cb8af1352080c02386cd1a8df63db68be622dc064b70940382789fe42d089"
+  },
+  {
+    "id": "INS-AUTO-1796556740992",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T11:32:20.996Z",
+    "hash": "a982f982a10f94814c0a366f4c3074163b69902b20fb4ed722674e558ee6e10f"
+  },
+  {
+    "id": "REMIT-1796556743720",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T11:32:23.722Z",
+    "hash": "2880751a5cbfd4c6047e828240cbd1e34c83286bcfd14d5769c970a003d0eade"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T11:32:23.882Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796556747097",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T11:32:27.097Z",
+    "hash": "70189EA8699E"
+  },
+  {
+    "id": "USSD-1796557041036",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-06T11:37:21.037Z",
+    "hash": "dfed21724c2f21eed00f23e4927382bdf00e0f17347b5fed43045e2f1ad0c945"
+  },
+  {
+    "id": "MZN-DEEN-1796557041236",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T11:37:21.239Z",
+    "hash": "52cda8543a2de6e93b8fd3ebbc3b0833dd3d312f7fa016257d7f91867bc8b740"
+  },
+  {
+    "id": "INS-AUTO-1796557041448",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T11:37:21.450Z",
+    "hash": "ed2defb06f6aa570f2e8108b52ff41ddd6ffdaa6a11b4e006051f9049086a3b4"
+  },
+  {
+    "id": "REMIT-1796557046279",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T11:37:26.283Z",
+    "hash": "484fd75613233373e0e2c0b1d079ec1a7cf42e23339aedf6aa46d20b40b17f65"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T11:37:26.578Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796557049514",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T11:37:29.514Z",
+    "hash": "0FA31C18AED8"
+  },
+  {
+    "id": "MZN-DEEN-1796557346597",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-06T11:42:26.599Z",
+    "hash": "8c6ee9cc05f81a4c828d21e3bae550f00f6abfc725258956ae3c1fdd65cb22e4"
+  },
+  {
+    "id": "INS-AUTO-1796557346733",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-06T11:42:26.735Z",
+    "hash": "831c2a8b92eaaf6aba9b73d72745a57d21897afd27a8f5fe7160bce8b19c3d7b"
+  },
+  {
+    "id": "REMIT-1796557356807",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-06T11:42:36.808Z",
+    "hash": "ed9531032d529c0f2028d1abeabfb3cb04995a9c16ac2db371bfab7f61150ac8"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-06T11:42:37.126Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1796557366680",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-06T11:42:46.680Z",
+    "hash": "F222EE9E960C"
+  },
+  {
+    "id": "TXN-1796557495781",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "APP_LIVE_MIC",
+    "transcript": "Aslam je khate mein 4500 rupiya likho",
+    "amountPkr": 4500,
+    "timeSavedSeconds": 42,
+    "timestamp": "2026-12-06T11:44:55.781Z",
+    "prevHash": "F222EE9E960C",
+    "hash": "1210a0d8abac15f894be30ce3bacd0d0832dc1bd35fb4a625c66f49a48d118d5"
+  },
+  {
+    "id": "MZN-DEEN-1797070096535",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T10:08:16.565Z",
+    "hash": "9b210b6bde2a30a698cf22bfd97134a5d2b90109534566f02d8875bbdeb779f5"
+  },
+  {
+    "id": "INS-AUTO-1797070096951",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T10:08:16.954Z",
+    "hash": "f81b5885325a5702a1cc9469df907e2dac1c25f3ea18173fc6d896c902b354df"
+  },
+  {
+    "id": "USSD-1797070098516",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T10:08:18.516Z",
+    "hash": "1554f9013bb0e00a9d07a71e4c99ec15f51264b808295f982bc94d76b29361b7"
+  },
+  {
+    "id": "REMIT-1797070113738",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T10:08:33.741Z",
+    "hash": "cf6808cd3adfa11623c82813a1f49c63530f5106221998f55ae766537d10e964"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T10:08:34.181Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797070128027",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T10:08:48.028Z",
+    "hash": "01AA3B6F9976"
+  },
+  {
+    "id": "MZN-DEEN-1797070332172",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T10:12:12.183Z",
+    "hash": "8d55c55de326a7c7dcf006aa3f4155ae679b5fcd5cea3807d2591d0550cb40ec"
+  },
+  {
+    "id": "INS-AUTO-1797070332908",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T10:12:12.913Z",
+    "hash": "18ad12b5330acc31c1414cafc2144ace08185b3bfbcd8acefe33978df32d16ab"
+  },
+  {
+    "id": "USSD-1797070334782",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T10:12:14.782Z",
+    "hash": "57d5b3355221cd9f7cc3a5b204f5d8df8e2e7a165d685015e178a1b558e95907"
+  },
+  {
+    "id": "REMIT-1797070351901",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T10:12:31.903Z",
+    "hash": "b3c537631a56472f8270b80434a1d81327902223d7286ff1396aff4b1fe2c403"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T10:12:32.164Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797070366558",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T10:12:46.558Z",
+    "hash": "2E4A9BCE5D98"
+  },
+  {
+    "id": "USSD-1797071390489",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T10:29:50.491Z",
+    "hash": "d72462dd60882fcb940a38c8a808890025173fc05cd0aefcb78bbab00ad7d1d0"
+  },
+  {
+    "id": "MZN-DEEN-1797071393412",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T10:29:53.415Z",
+    "hash": "3ce084d2ac13cf64511095da4d973a44dc5ea3abaccbadfe58b1ea8e31111c5e"
+  },
+  {
+    "id": "INS-AUTO-1797071393954",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T10:29:54.233Z",
+    "hash": "538871ad931e5355982065f3d176c5e1c959ec98f85284f77b38e5fc83bc463d"
+  },
+  {
+    "id": "REMIT-1797071411310",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T10:30:11.320Z",
+    "hash": "1d30509a44142751e6e2df81ae258245fd8656149f5444f56e4d9cad3d2d3eeb"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T10:30:11.610Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797071423421",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T10:30:23.421Z",
+    "hash": "3B5C277FE9B3"
+  },
+  {
+    "id": "USSD-1797072368455",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T10:46:08.457Z",
+    "hash": "5dce2c3ef980c5dfe5090c769b01f3260e4493bd059b40c3a3c9b3a04789506a"
+  },
+  {
+    "id": "MZN-DEEN-1797072370301",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T10:46:10.303Z",
+    "hash": "bafd57500071a3f9fd96ba3877d4e04492309d96ddc9480baaed3405f8721867"
+  },
+  {
+    "id": "INS-AUTO-1797072370385",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T10:46:10.387Z",
+    "hash": "d2457b95540973209c119f252a377ccacce4c2917a214601de5bf6c9830df58c"
+  },
+  {
+    "id": "REMIT-1797072377286",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T10:46:17.288Z",
+    "hash": "837e37347542b48ccd0a6886c1e5b877c67e8b992c1521853bc987eac9726f5e"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T10:46:17.550Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797072384318",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T10:46:24.318Z",
+    "hash": "EB376E9B9C7B"
+  },
+  {
+    "id": "MZN-DEEN-1797073224592",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T11:00:24.608Z",
+    "hash": "062c8e037bbb35090f99668af119434df8a13a8030f7cfc99cdf6a28c6d1d1e0"
+  },
+  {
+    "id": "INS-AUTO-1797073224875",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T11:00:24.894Z",
+    "hash": "1b50d2aee408aa8dd6250f61a3965c89d8024d371a630cd5c4866f80d82feaa9"
+  },
+  {
+    "id": "USSD-1797073226821",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T11:00:26.822Z",
+    "hash": "3daecd8844c9b4adcf3bcf0f7f9493d7600a5ac3573f6768958757b8dadfe1ab"
+  },
+  {
+    "id": "REMIT-1797073236641",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T11:00:36.643Z",
+    "hash": "1dadc032adfab8d3f06f635e5b082c2b4c356eb931da6be4b03942981161f9aa"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T11:00:36.859Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797073242191",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T11:00:42.191Z",
+    "hash": "A8A5680E18BB"
+  },
+  {
+    "id": "USSD-1797073798799",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-12T11:09:58.801Z",
+    "hash": "26dda0e25b34278ca3590d1321f7bc5452ffa7d1a88259f4983e31bf3c6c87ac"
+  },
+  {
+    "id": "MZN-DEEN-1797073805211",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-12T11:10:05.214Z",
+    "hash": "06fa0af371f5d276f50e186a68396c1699244d38d1ad200e1a582d0dc9080a9c"
+  },
+  {
+    "id": "INS-AUTO-1797073806241",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-12T11:10:06.244Z",
+    "hash": "bcee60f65bfa54e3f95a9fdd053d7fb98332fdfa9b60f508174208d1ea553eac"
+  },
+  {
+    "id": "REMIT-1797073922471",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-12T11:12:02.487Z",
+    "hash": "646318c389c71f7e957a841792fe4c9bd8e07513519686f733cfc3cb819a68b2"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-12T11:12:04.138Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797073967065",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-12T11:12:47.065Z",
+    "hash": "A953124AB78A"
+  },
+  {
+    "id": "MZN-DEEN-1797233716676",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-14T07:35:16.682Z",
+    "hash": "d6496ee46e466ecf04c7acd8c0fb1a643004cf368198e0888685da8578da6803"
+  },
+  {
+    "id": "INS-AUTO-1797233716785",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-14T07:35:16.786Z",
+    "hash": "721bbc2383df1bf1f00ace49497692b3c4490c43d736016ed9e50cd660023ac0"
+  },
+  {
+    "id": "USSD-1797233716887",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-14T07:35:16.889Z",
+    "hash": "c40994a1a4bc20bba4a600251b4e43846c6cf8df364e084688a1383a82534d3f"
+  },
+  {
+    "id": "REMIT-1797233724229",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-14T07:35:24.232Z",
+    "hash": "9a28b99c8e6cdeb02754a0181d6b9ed39612631b87d65dfc684622519a48e1ed"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-14T07:35:24.460Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797233730958",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-14T07:35:30.958Z",
+    "hash": "7A7F0382C8ED"
+  },
+  {
+    "id": "USSD-1797236582929",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-14T08:23:02.934Z",
+    "hash": "75365c2cdcc23f89588c43a0bda9dddb5d1a4303020ea9a57287e75baae2ccfa"
+  },
+  {
+    "id": "MZN-DEEN-1797236583086",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-14T08:23:03.087Z",
+    "hash": "33029db6f312b0c3199baf725bd925522f8fa2dff933af7a0175f35f3390abff"
+  },
+  {
+    "id": "INS-AUTO-1797236583329",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-14T08:23:03.332Z",
+    "hash": "6bd497852cc26da0278ae4b472ae1bf2ce87c19d1fe753129bdbf4f7132a52df"
+  },
+  {
+    "id": "REMIT-1797236588358",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-14T08:23:08.360Z",
+    "hash": "c79247037143f17883ce10cd001374ceb3e44696a33d28d936e24220388edbec"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-14T08:23:08.425Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797236590162",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-14T08:23:10.162Z",
+    "hash": "FFA7CFE0105D"
+  },
+  {
+    "id": "USSD-1797237560768",
+    "tenantId": "sim-+923009998877",
+    "sourceChannel": "2G_SIM_USSD",
+    "transcript": "USSD Khata 4500",
+    "amountPkr": 4500,
+    "timestamp": "2026-12-14T08:39:20.770Z",
+    "hash": "2c183754c19186d8436119b05430443b73a0ac86321fa4756472a61c7591b0b8"
+  },
+  {
+    "id": "MZN-DEEN-1797237561598",
+    "tenantId": "sakrand-artisan-001",
+    "sourceChannel": "ISLAMIC_SOCIAL_FINANCE_QARD_E_HASANA",
+    "transcript": "QARD_E_HASANA disbursement of PKR 10000 (0% Riba)",
+    "amountPkr": 10000,
+    "timestamp": "2026-12-14T08:39:21.600Z",
+    "hash": "7080c1204f2c2549528542126a9bca8726d4280f90c36868aef1d8c93265030e"
+  },
+  {
+    "id": "INS-AUTO-1797237561867",
+    "tenantId": "sakrand-farmer-01",
+    "sourceChannel": "PARAMETRIC_CLIMATE_AUTO_TRIGGER",
+    "transcript": "Auto Climate Payout (47.5C) for 4 acres",
+    "amountPkr": 26000,
+    "timestamp": "2026-12-14T08:39:21.869Z",
+    "hash": "29458a43b8d2e620591d6e330f6d94d724a01f6f07091858a2bccb9d0db3307f"
+  },
+  {
+    "id": "REMIT-1797237571115",
+    "tenantId": "sakrand-merchant-001",
+    "sourceChannel": "CROSS_BORDER_UAE_TO_PK",
+    "transcript": "Remittance 500 AED -> 37900 PKR",
+    "amountPkr": 37900,
+    "timestamp": "2026-12-14T08:39:31.118Z",
+    "hash": "fe6826663acff6a425e3d7e148decd97960fbb68f0fb7f0aba3232a70fcfe636"
+  },
+  {
+    "id": "MESH-01",
+    "tenantId": "mesh-node-01",
+    "sourceChannel": "OFFLINE_BLUETOOTH_WIFI_MESH",
+    "transcript": "Offline Mesh P2P Transfer",
+    "amountPkr": 2000,
+    "timestamp": "2026-12-14T08:39:31.331Z",
+    "hash": "2a84d0ef87293c3e1bf723ade8f0bca819bb3ba8ba55f6fe89ff2d8709cdac57"
+  },
+  {
+    "id": "PAYG-1797237578743",
+    "tenantId": "sakrand-citizen-01",
+    "sourceChannel": "SOLAR_WATER_HARDWARE_BRIDGE",
+    "transcript": "Unlocked 50L clean water",
+    "amountPkr": 20,
+    "timestamp": "2026-12-14T08:39:38.743Z",
+    "hash": "E1112D3AEE42"
+  }
+]

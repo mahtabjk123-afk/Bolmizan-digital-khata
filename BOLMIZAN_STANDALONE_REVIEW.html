@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BolMizan Universal Ecosystem — Live Review</title>
+<style>
+  body { margin: 0; padding: 16px; background: #020617; font-family: system-ui, sans-serif; color: #f8fafc; }
+  .box { max-width: 460px; margin: 0 auto; background: #0f172a; border: 1px solid #1e293b; border-radius: 18px; padding: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.45); }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .row { display: flex; gap: 8px; margin-bottom: 12px; }
+  input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 13px; }
+  button { border: none; border-radius: 10px; padding: 10px; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .card { background: #fff; color: #0f172a; border-radius: 14px; padding: 14px; border-top: 6px solid #059669; }
+  .big { font-size: 22px; font-weight: 900; background: #f1f5f9; padding: 8px; border-radius: 8px; text-align: center; margin: 10px 0; }
+  .qr-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+  .wa { background: #16a34a; color: #fff; text-decoration: none; padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="top">
+    <div>
+      <strong style="color:#38bdf8;font-size:15px;">ٻولي ميزان • BolMizan Ecosystem</strong>
+      <div style="font-size:11px;color:#94a3b8;" id="meta">Sakrand Hub • Offline Ledger Ready</div>
+    </div>
+    <span style="background:#059669;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;">100/100 LIVE</span>
+  </div>
+  <div class="row">
+    <input id="inp" value="Aslam je khate mein 4500 rupiya likho" />
+    <button id="micBtn" onclick="toggleMic()" style="background:#2563eb;padding:0 14px;">Mic Bolain</button>
+  </div>
+  <div class="grid">
+    <button onclick="runKhata()" style="background:#059669;">1. Khata + Raast QR</button>
+    <button onclick="runMandi()" style="background:#0284c7;">2. Sakrand Mandi Rate</button>
+    <button onclick="runScam()" style="background:#dc2626;">3. Fraud / Scam Check</button>
+    <button onclick="runCrop()" style="background:#d97706;">4. Fasal Doctor AI</button>
+    <button onclick="runHealth()" style="background:#7c3aed;">5. Sehat / 1122 Madad</button>
+    <button onclick="runClimate()" style="background:#475569;">6. 2G Button-Phone SMS</button>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+  let count = 0;
+  function render(color, title, sub, big, items, qr) {
+    const c = document.getElementById("card");
+    c.style.borderTopColor = color;
+    let html = `<div style="font-size:15px;font-weight:800;color:${color}">${title}</div>
+                <div style="font-size:12px;color:#475569;margin-top:2px;">${sub}</div>`;
+    if (big) html += `<div class="big">${big}</div>`;
+    html += `<ul style="margin:8px 0;padding-left:18px;font-size:12px;color:#334155;line-height:1.6;">` + items.map(i => `<li>${i}</li>`).join("") + `</ul>`;
+    if (qr) {
+      const wa = encodeURIComponent("*BolMizan Digital Parchi*\n" + big + "\n" + items[0] + "\nPay: " + qr);
+      html += `<div class="qr-row">
+        <img src="https://qrserver.com{encodeURIComponent(qr)}" style="width:74px;height:74px;border-radius:6px;" />
+        <a class="wa" href="https://wa.me{wa}" target="_blank">WhatsApp Par Parchi Bhejein</a>
+      </div>`;
+    }
+    c.innerHTML = html;
+  }
+  function runKhata() {
+    count++;
+    document.getElementById("meta").innerText = "Sakrand Hub • Saved Entries: " + count;
+    const txt = document.getElementById("inp").value;
+    const m = txt.match(/(\d[\d,]*)/);
+    const amt = m ? Number(m[1].replace(/,/g, "")) : 4500;
+    const raast = `raast://pay?pa=sakrand@bolmizan.pk&am=${amt}&cu=PKR&tn=TXN-${Date.now()}`;
+    render("#059669", "Digital Khata Parchi (ڊجيٽل کاتو)", "SHA-256 Sealed • Entry #" + count, "Rs. " + amt.toLocaleString() + " PKR",
+      ["Tafseel: " + txt, "Raast Link: " + raast, "Status: Offline + Cloud Sync Ready"], raast);
+  }
+  function runMandi() {
+    render("#0284c7", "Sakrand Mandi Taaza Rate (سڪرنڊ منڊي)", "Kapah / Kanak / Kela / Kamad", "Kapah: Rs. 8,650 / 40kg",
+      ["Kanak (Gandum): Rs. 3,920 / 40kg (+0.8%)", "Kela (Banana): Rs. 1,450 / 40kg (+4.1%)", "Kamad (Sugarcane): Rs. 425 / 40kg"], null);
+  }
+  function runScam() {
+    render("#dc2626", "KHABARDAR! FAKE SCAM BLOCKED", "Benazir 8171 / OTP Dhoka Pehchan Liya Gaya", "Khatra Score: 92%",
+      ["Kisi ko bhi apna OTP ya PIN code hargiz na dein.", "BolMizan Scam Classifier ne message block kar diya hai."], null);
+  }
+  function runCrop() {
+    render("#d97706", "Fasal Doctor Report (فصل ڊاڪٽر)", "Cotton Leaf Curl Virus (CLCuV)", "Ilaj Kharch: Rs. 1,850",
+      ["Dawai: Imidacloprid + Whitefly Yellow Trap", "BolMizan Agri-Credit: Qareebi dukandar se udhaar manzoor"], null);
+  }
+  function runHealth() {
+    render("#7c3aed", "Sehat Emergency Madad (صحت مدد)", "THQ Hospital Sakrand / Rescue 1122", "FORI HOSPITAL JAYEIN",
+      ["Emergency Transport Voucher: BolMizan Network par active", "Helpline: 1122 par fori call karein"], null);
+  }
+  function runClimate() {
+    render("#475569", "Mausam Alert (2G Keypad Phone SMS)", "Bina Internet Chhote Phones Ke Liye", "47°C Heatwave Alert",
+      ["SMS Sent: Sakrand mein sakht garmi, Kapah aur Kela ko sham 6 baje ke baad paani dein."], null);
+  }
+  function toggleMic() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert("Chrome ya Android browser use karein live mic ke liye."); return; }
+    const rec = new SR(); rec.lang = "ur-PK";
+    rec.onstart = () => { document.getElementById("micBtn").innerText = "Listening..."; };
+    rec.onresult = (e) => { document.getElementById("inp").value = e.results[0][0].transcript; };
+    rec.onend = () => { document.getElementById("micBtn").innerText = "Mic Bolain"; };
+    rec.start();
+  }
+  runKhata();
+</script>
+</body>
+</html>

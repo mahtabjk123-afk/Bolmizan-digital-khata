@@ -10,13 +10,17 @@ import { getSovereignCopy, SOVEREIGN_COPY, type SupportedSovereignLanguage } fro
 import { shouldRegisterServiceWorker } from '../src/utils/serviceWorker.ts';
 import {
     createTenantSessionToken,
+    createMerchantSessionToken,
     isSameOriginRequest,
+    readMerchantSessionCookie,
     readTenantSessionCookie,
     isSovereignMutationDisabledInProduction,
     parseTrustedProxyHops,
     sanitizeSovereignStateForProduction,
     serializeTenantSessionCookie,
+    serializeMerchantSessionCookie,
     validateSessionSecret,
+    verifyMerchantSessionToken,
     verifyTenantSessionToken,
 } from '../server/tenantSession.ts';
 import { computeLedgerBlockHash, type LedgerBlockHashInput } from '../server/ledgerIntegrity.ts';
@@ -58,6 +62,24 @@ describe('sovereign core invariants', () => {
         assert.equal(verifyTenantSessionToken(token, secret, issuedAt + 8 * 60 * 60 * 1000), null);
         assert.throws(() => validateSessionSecret('weak', true), /at least 32 characters/);
         assert.equal(validateSessionSecret(secret, true), secret);
+    });
+
+    it('signs merchant sessions to a tenant, enforces role and expiry, and rejects forged cookies', () => {
+        const secret = 'merchant-session-test-secret-at-least-thirty-two-characters';
+        const now = 1_800_000_000_000;
+        const tenantId = 'shop-1234-abcd';
+        const token = createMerchantSessionToken(tenantId, secret, now);
+        assert.deepEqual(verifyMerchantSessionToken(token, secret, now), {
+            terminalId: tenantId,
+            role: 'MERCHANT',
+            exp: Math.floor(now / 1000) + 12 * 60 * 60,
+        });
+        assert.equal(verifyMerchantSessionToken(`${token.slice(0, -1)}x`, secret, now), null);
+        assert.equal(verifyMerchantSessionToken(token, secret, now + 12 * 60 * 60 * 1000), null);
+        assert.equal(verifyMerchantSessionToken('unsigned-cookie', secret, now), null);
+        assert.equal(readMerchantSessionCookie(`other=ok; bmz_session=${token}`), token);
+        assert.match(serializeMerchantSessionCookie(token, true), /HttpOnly; SameSite=Strict; Max-Age=43200; Secure/);
+        assert.throws(() => createMerchantSessionToken('victim;role=admin', secret, now), /Invalid merchant tenant ID/);
     });
 
     it('uses HttpOnly, SameSite=Strict, Secure production cookies and enforces same-origin writes', () => {

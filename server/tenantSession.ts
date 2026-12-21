@@ -10,6 +10,14 @@ export interface TenantSessionClaims {
   expiresAt: number;
 }
 
+export interface MerchantSessionClaims {
+  terminalId: string;
+  role: 'MERCHANT';
+  exp: number;
+}
+
+export const MERCHANT_SESSION_TTL_SECONDS = 12 * 60 * 60;
+
 export function parseTrustedProxyHops(value: string | undefined): number | false {
   if (value === undefined || value.trim() === '') return false;
   if (!/^\d+$/.test(value.trim())) return false;
@@ -125,6 +133,86 @@ export function verifyTenantSessionToken(
   } catch {
     return null;
   }
+}
+
+export function createMerchantSessionToken(
+  terminalId: string,
+  secret: string,
+  now = Date.now(),
+): string {
+  if (!/^[A-Za-z0-9][A-Za-z0-9_-]{1,63}$/.test(terminalId)) {
+    throw new Error('Invalid merchant tenant ID.');
+  }
+  const payload = encode(JSON.stringify({
+    version: 2,
+    terminalId,
+    role: 'MERCHANT',
+    exp: Math.floor(now / 1000) + MERCHANT_SESSION_TTL_SECONDS,
+  }));
+  const signedContent = `merchant.${payload}`;
+  return `${payload}.${signature(signedContent, secret).toString('base64url')}`;
+}
+
+export function verifyMerchantSessionToken(
+  token: string | null,
+  secret: string,
+  now = Date.now(),
+): MerchantSessionClaims | null {
+  if (!token || token.length > 2048) return null;
+  const [payload, suppliedSignature, extra] = token.split('.');
+  if (
+    !payload ||
+    !/^[A-Za-z0-9_-]+$/.test(payload) ||
+    !suppliedSignature ||
+    !/^[A-Za-z0-9_-]+$/.test(suppliedSignature) ||
+    extra !== undefined
+  ) return null;
+
+  const expectedSignature = signature(`merchant.${payload}`, secret);
+  const actualSignature = Buffer.from(suppliedSignature, 'base64url');
+  if (!constantTimeBufferEqual(actualSignature, expectedSignature)) return null;
+
+  try {
+    const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as Partial<MerchantSessionClaims> & { version?: number };
+    if (
+      claims.version !== 2 ||
+      typeof claims.terminalId !== 'string' ||
+      !/^[A-Za-z0-9][A-Za-z0-9_-]{1,63}$/.test(claims.terminalId) ||
+      claims.role !== 'MERCHANT' ||
+      !Number.isSafeInteger(claims.exp) ||
+      (claims.exp as number) <= Math.floor(now / 1000)
+    ) return null;
+    return { terminalId: claims.terminalId, role: 'MERCHANT', exp: claims.exp as number };
+  } catch {
+    return null;
+  }
+}
+
+export function readMerchantSessionCookie(cookieHeader: string | undefined): string | null {
+  if (!cookieHeader) return null;
+  for (const cookie of cookieHeader.split(';')) {
+    const [name, ...parts] = cookie.trim().split('=');
+    if (name === 'bmz_session') return parts.join('=') || null;
+  }
+  return null;
+}
+
+export function serializeMerchantSessionCookie(token: string, production: boolean): string {
+  const attributes = [
+    `bmz_session=${token}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Strict',
+    `Max-Age=${MERCHANT_SESSION_TTL_SECONDS}`,
+  ];
+  if (production) attributes.push('Secure');
+  return attributes.join('; ');
+}
+
+export function serializeClearedMerchantSessionCookie(production: boolean): string {
+  const attributes = ['bmz_session=', 'Path=/', 'HttpOnly', 'SameSite=Strict', 'Max-Age=0'];
+  if (production) attributes.push('Secure');
+  return attributes.join('; ');
 }
 
 export function serializeTenantSessionCookie(token: string, production: boolean): string {

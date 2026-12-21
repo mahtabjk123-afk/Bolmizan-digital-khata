@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolMizan 30-Day Merchant Pilot Checklist</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#142235;background:#f1f5f9}
+    body{max-width:1000px;margin:24px auto;padding:24px;background:white}
+    h1,h2{color:#0b1f33}p{line-height:1.55}.note{padding:12px;background:#eff6ff;border-left:4px solid #2563eb}
+    .actions{display:flex;gap:12px;margin:18px 0}.actions button{padding:10px 16px}
+    table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:13px}
+    th,td{border:1px solid #94a3b8;padding:8px;vertical-align:top;text-align:left}
+    th{background:#e2e8f0}.write{height:42px}
+    .weekly td{height:46px}
+    @media print{body{margin:0;padding:12px;max-width:none}.actions{display:none}*{print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <h1>30-Day Merchant Pilot Checklist</h1>
+  <p>Purpose: find the real daily ledger job before expanding features. Use anonymous IDs (M01–M10). Do not write customer names, phone numbers, balances, or copy ledger pages into this sheet.</p>
+  <p class="note"><strong>Consent:</strong> explain what you are observing, ask permission before viewing any register, and let the merchant skip questions. Do not promise tax exemption, payment verification, credit, or guaranteed recovery. This form is printed locally and has no submit/save service.</p>
+  <div class="actions"><button onclick="window.print()">Print / save as PDF</button></div>
+
+  <h2>Before the pilot</h2>
+  <ul>
+    <li>Ask permission to observe the last month of records; merchant keeps the original register.</li>
+    <li>Record only workflow counts and anonymized examples; no personal/customer data.</li>
+    <li>Ask which three entry types happen most often and measure how long each takes today.</li>
+    <li>Show offline mode and backup/restore honestly; do not imply an encrypted cloud backup exists unless tested.</li>
+  </ul>
+
+  <h2>Merchant interviews (10)</h2>
+  <table>
+    <thead><tr><th>ID / trade</th><th>Consent to observe?</th><th>Approx. entries/day</th><th>Top 3 entry tasks (no names/amounts)</th><th>Biggest paper-ledger pain</th><th>Entry time today</th><th>Would test daily?</th></tr></thead>
+    <tbody>
+      <tr><td class="write">M01 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M02 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M03 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M04 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M05 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M06 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M07 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M08 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M09 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+      <tr><td class="write">M10 /</td><td>Yes / No</td><td></td><td></td><td></td><td></td><td>Yes / No</td></tr>
+    </tbody>
+  </table>
+
+  <h2>30-day usage checks</h2>
+  <p>Count a merchant as active only if they independently enter real records on at least 4 days in the final week. Record counts, not customer data.</p>
+  <table class="weekly">
+    <thead><tr><th>Check-in</th><th>Active merchants / 10</th><th>Entries since last check-in</th><th>Offline/restart tested?</th><th>Backup restore tested?</th><th>Top blocker / change tried</th></tr></thead>
+    <tbody>
+      <tr><td>Day 1 baseline</td><td></td><td>—</td><td>—</td><td>—</td><td></td></tr>
+      <tr><td>Day 7</td><td></td><td></td><td>Yes / No</td><td>Yes / No</td><td></td></tr>
+      <tr><td>Day 14</td><td></td><td></td><td>Yes / No</td><td>Yes / No</td><td></td></tr>
+      <tr><td>Day 21</td><td></td><td></td><td>Yes / No</td><td>Yes / No</td><td></td></tr>
+      <tr><td>Day 30</td><td></td><td></td><td>Yes / No</td><td>Yes / No</td><td></td></tr>
+    </tbody>
+  </table>
+  <h2>Decision gate</h2>
+  <p>Continue the niche pilot only if at least 6 of 10 merchants still use the tool for daily entries at day 30, and restore tests succeed for every pilot device. If not, interview drop-offs and fix the main friction before adding features. This is a pilot target, not a result or guarantee.</p>
+</body>
+</html>

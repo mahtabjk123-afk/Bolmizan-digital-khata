@@ -1,10 +1,12 @@
 {
-  "generatedAt": "2026-11-19T05:41:41.202Z",
+  "generatedAt": "2026-12-06T10:54:22.528Z",
   "environment": "win32 (x64) | Node v26.13.1",
+  "evidenceMode": "LOCAL_SYNTHETIC_BENCHMARK",
+  "notAReplacementForFieldValidation": true,
   "metrics": {
-    "cryptographicThroughputTxPerSec": 11801,
+    "cryptographicThroughputTxPerSec": 9547,
     "totalTransactionsBenchmarked": 10000,
-    "totalCryptoTimeMs": 847.4,
+    "totalCryptoTimeMs": 1047.42,
     "whatsappCompressionStegoSurvivalPercent": 100,
     "floatingPointDriftPaisa": 0,
     "offlineCrdtConflictRatePercent": 0

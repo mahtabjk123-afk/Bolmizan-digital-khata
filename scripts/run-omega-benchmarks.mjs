@@ -42,6 +42,8 @@ const stegoSurvivalPercent = testWatermarkSurvival(1000);
 const report = {
   generatedAt: new Date().toISOString(),
   environment: `${process.platform} (${process.arch}) | Node ${process.version}`,
+  evidenceMode: 'LOCAL_SYNTHETIC_BENCHMARK',
+  notAReplacementForFieldValidation: true,
   metrics: {
     cryptographicThroughputTxPerSec: txPerSec,
     totalTransactionsBenchmarked: TX_COUNT,

@@ -1,4 +1,9 @@
+import { ecosystemRouter } from './server/bolmizanEcosystemCore';
 import { unifiedBridgeRouter } from './server/unifiedBridgeRoutes';
+import { authenticateMerchantAccount } from './server/merchantAccounts';
+import { sanitizeCsvCell } from './server/csvSanitization';
+import { merchantAuthLimiter } from './server/authRateLimit';
+import { computeLegacySqlLedgerEntryHash, computeSqlLedgerEntryHash } from './server/sqlLedgerIntegrity';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -10,15 +15,22 @@ import helmet from 'helmet';
 import { GoogleGenAI, Type } from '@google/genai';
 import { z } from 'zod';
 import { analyzeMessageForScam } from './server/scamClassifier';
+import {
+  createMerchantSessionToken,
+  readMerchantSessionCookie,
+  serializeClearedMerchantSessionCookie,
+  serializeMerchantSessionCookie,
+  validateSessionSecret,
+  verifyMerchantSessionToken,
+} from './server/tenantSession';
 
 dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const NODE_ENV = process.env.NODE_ENV || 'development';
-const AUTH_SESSION_SECRET = process.env.AUTH_SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const SOVEREIGN_CONTROL_PIN = process.env.SOVEREIGN_CONTROL_PIN;
-const ISEF_JUDGE_PIN = process.env.ISEF_JUDGE_PIN;
+const isProduction = NODE_ENV === 'production';
+const AUTH_SESSION_SECRET = validateSessionSecret(process.env.AUTH_SESSION_SECRET, isProduction);
 const DB_PATH = process.env.BOLMIZAN_TENANT_DB_FILE || path.join(process.cwd(), 'data', 'bolmizan_sovereign.sqlite');
 
 // 1. Initialize & Tune SQLite (WAL Mode + Foreign Keys + Immutability Triggers)
@@ -42,6 +54,7 @@ db.exec(`
     idempotency_key TEXT UNIQUE,
     prev_hash TEXT NOT NULL,
     entry_hash TEXT NOT NULL,
+    hash_version INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL
   );
 
@@ -101,54 +114,23 @@ db.exec(`
     unit_price_paisa INTEGER NOT NULL,
     updated_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS public_receipts (
+    id TEXT PRIMARY KEY,
+    terminal_id TEXT NOT NULL,
+    amount_paisa INTEGER NOT NULL CHECK(typeof(amount_paisa) = 'integer' AND amount_paisa > 0),
+    receipt_hash TEXT NOT NULL,
+    receipt_signature TEXT NOT NULL,
+    seal TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
 `);
+const ledgerColumns = db.prepare('PRAGMA table_info(ledger_entries)').all() as Array<{ name: string }>;
+if (!ledgerColumns.some((column) => column.name === 'hash_version')) {
+  db.exec('ALTER TABLE ledger_entries ADD COLUMN hash_version INTEGER NOT NULL DEFAULT 1');
+}
 
 // 2. Cryptographic Helpers
-function timingSafePinMatch(inputPin: string, expectedPin: string): boolean {
-  if (inputPin.length > 32 || expectedPin.length > 32) return false;
-  const a = Buffer.from(inputPin.padEnd(32, '\0'));
-  const b = Buffer.from(expectedPin.padEnd(32, '\0'));
-  return crypto.timingSafeEqual(a, b) && inputPin.length === expectedPin.length;
-}
-
-function signSessionToken(payload: { terminalId: string; role: string; exp: number }): string {
-  const encoded = Buffer.from(JSON.stringify(payload)).toString('base64url');
-  const sig = crypto.createHmac('sha256', AUTH_SESSION_SECRET).update(encoded).digest('base64url');
-  return `${encoded}.${sig}`;
-}
-
-function verifySessionToken(token?: string): { terminalId: string; role: string } | null {
-  if (!token || !token.includes('.')) return null;
-  const parts = token.split('.');
-  if (parts.length !== 2) return null;
-  const [encoded, sig] = parts;
-  if (!encoded || !sig) return null;
-  const expectedSig = crypto.createHmac('sha256', AUTH_SESSION_SECRET).update(encoded).digest('base64url');
-  const providedSignature = Buffer.from(sig);
-  const expectedSignature = Buffer.from(expectedSig);
-  if (providedSignature.length !== expectedSignature.length || !crypto.timingSafeEqual(providedSignature, expectedSignature)) return null;
-  try {
-    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
-    if (typeof parsed.terminalId !== 'string' || !['MERCHANT', 'ISEF_JUDGE'].includes(parsed.role) || !Number.isFinite(parsed.exp) || Date.now() > parsed.exp) return null;
-    return { terminalId: parsed.terminalId, role: parsed.role };
-  } catch {
-    return null;
-  }
-}
-
-function computeEntryHash(data: {
-  id: string;
-  terminalId: string;
-  customerName: string;
-  entryType: string;
-  amountPaisa: number;
-  prevHash: string;
-  createdAt: string;
-}): string {
-  const raw = `${data.prevHash}|${data.id}|${data.terminalId}|${data.customerName}|${data.entryType}|${data.amountPaisa}|${data.createdAt}`;
-  return crypto.createHash('sha256').update(raw).digest('hex');
-}
-
 // 3. Express App & Security Hardening
 const app = express();
 // [AUTO-HARDENED] Security Headers Middleware
@@ -158,17 +140,12 @@ app.use((req: any, res: any, next: any) => {
   res.setHeader('X-XSS-Protection', '1; mode=block');
   next();
 });
-app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+const trustedProxyHops = process.env.TRUST_PROXY_HOPS;
+if (trustedProxyHops !== undefined && /^\d+$/.test(trustedProxyHops)) {
+  app.set('trust proxy', Number(trustedProxyHops));
+}
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '5mb' }));
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { authenticated: false, message: 'Too many login attempts. Please wait 15 minutes.' },
-});
 
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
@@ -177,12 +154,11 @@ const apiLimiter = rateLimit({
 
 app.use('/api/', apiLimiter);
 
-type AuthenticatedRequest = Request & { session: { terminalId: string; role: string } };
+type AuthenticatedRequest = Request & { session: { terminalId: string; role: 'MERCHANT'; exp: number } };
 
 function requireAuth(req: Request, res: Response, next: NextFunction) {
-  const cookieHeader = req.headers.cookie || '';
-  const match = cookieHeader.match(/(?:^|;\s*)bmz_session=([^;]+)/);
-  const session = verifySessionToken(match?.[1]);
+  const token = readMerchantSessionCookie(req.headers.cookie);
+  const session = verifyMerchantSessionToken(token, AUTH_SESSION_SECRET);
   if (!session) {
     res.status(401).json({ error: 'Unauthorized: Please unlock Sovereign Vault first.' });
     return;
@@ -201,43 +177,37 @@ function requireMerchantAuth(req: Request, res: Response, next: NextFunction) {
   });
 }
 
-// 4. Auth Endpoints
-const LoginSchema = z.object({
-  terminalId: z.string().min(3).max(40),
-  pin: z.string().min(4).max(16),
-  role: z.enum(['MERCHANT', 'ISEF_JUDGE']).default('MERCHANT'),
+app.use('/api/v1/ecosystem', requireMerchantAuth, (req: Request, res: Response, next: NextFunction) => {
+  const { terminalId } = (req as AuthenticatedRequest).session;
+  req.headers['x-bolmizan-tenant'] = terminalId;
+  next();
+}, ecosystemRouter);
+app.use('/api/v1', requireMerchantAuth, (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'Legacy API route retired.' });
 });
 
-app.post('/api/auth/login', authLimiter, (req: Request, res: Response) => {
+// 4. Auth Endpoints
+const LoginSchema = z.object({
+  phoneNumber: z.string().trim().min(10).max(16).regex(/^[+0-9]+$/),
+  pin: z.string().min(4).max(12).regex(/^[0-9]+$/),
+});
+
+app.post('/api/auth/login', merchantAuthLimiter, (req: Request, res: Response) => {
   const parsed = LoginSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ authenticated: false, message: 'Invalid terminal ID or PIN format.' });
+    res.status(400).json({ authenticated: false, message: 'Invalid phone number or PIN format.' });
     return;
   }
 
-  const { terminalId, pin, role } = parsed.data;
-  const expectedPin = role === 'ISEF_JUDGE' ? ISEF_JUDGE_PIN : SOVEREIGN_CONTROL_PIN;
-  if (!expectedPin || expectedPin.length < 4 || expectedPin.length > 16) {
-    res.status(503).json({ authenticated: false, message: 'Server authentication is not configured.' });
-    return;
-  }
-  if (!timingSafePinMatch(pin, expectedPin)) {
-    res.status(401).json({ authenticated: false, message: 'Invalid Sovereign PIN.' });
+  const account = authenticateMerchantAccount(parsed.data.phoneNumber, parsed.data.pin);
+  if (!account) {
+    res.status(401).json({ authenticated: false, message: 'Invalid phone number or PIN.' });
     return;
   }
 
-  const token = signSessionToken({
-    terminalId: terminalId.toUpperCase(),
-    role,
-    exp: Date.now() + 12 * 60 * 60 * 1000,
-  });
-
-  res.setHeader(
-    'Set-Cookie',
-    `bmz_session=${token}; HttpOnly; Path=/; SameSite=Strict; Max-Age=43200${NODE_ENV === 'production' ? '; Secure' : ''
-    }`
-  );
-  res.json({ authenticated: true, terminalId: terminalId.toUpperCase(), role });
+  const token = createMerchantSessionToken(account.tenantId, AUTH_SESSION_SECRET);
+  res.setHeader('Set-Cookie', serializeMerchantSessionCookie(token, isProduction));
+  res.json({ authenticated: true, terminalId: account.tenantId, role: 'MERCHANT' });
 });
 
 app.get('/api/auth/me', requireAuth, (req: Request, res: Response) => {
@@ -246,18 +216,18 @@ app.get('/api/auth/me', requireAuth, (req: Request, res: Response) => {
 });
 
 app.post('/api/auth/logout', (_req: Request, res: Response) => {
-  res.setHeader('Set-Cookie', 'bmz_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0');
+  res.setHeader('Set-Cookie', serializeClearedMerchantSessionCookie(isProduction));
   res.json({ loggedOut: true });
 });
 
 // 5. Hash-Chained Ledger Endpoints
 const LedgerEntrySchema = z.object({
-  customerName: z.string().min(1).max(80),
-  customerPhone: z.string().max(20).optional(),
+  customerName: z.string().trim().min(1).max(80),
+  customerPhone: z.string().trim().max(20).optional(),
   entryType: z.enum(['CREDIT_GIVEN', 'PAYMENT_RECEIVED', 'EXPENSE']),
-  amountPaisa: z.number().safe().int().positive(),
-  note: z.string().max(200).optional(),
-  voiceTranscript: z.string().max(500).optional(),
+  amountPaisa: z.number().safe().int().positive().max(Number.MAX_SAFE_INTEGER),
+  note: z.string().trim().max(200).optional(),
+  voiceTranscript: z.string().trim().max(500).optional(),
   idempotencyKey: z.string().min(8).max(80),
 });
 
@@ -291,20 +261,23 @@ app.post('/api/ledger/entry', requireMerchantAuth, (req: Request, res: Response)
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();
 
-  const entryHash = computeEntryHash({
+  const entryHash = computeSqlLedgerEntryHash({
     id,
     terminalId,
     customerName: data.customerName,
+    customerPhone: data.customerPhone || null,
     entryType: data.entryType,
     amountPaisa: data.amountPaisa,
+    note: data.note || null,
+    voiceTranscript: data.voiceTranscript || null,
     prevHash,
     createdAt,
   });
 
   db.prepare(
     `INSERT INTO ledger_entries 
-    (id, terminal_id, customer_name, customer_phone, entry_type, amount_paisa, note, voice_transcript, idempotency_key, prev_hash, entry_hash, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    (id, terminal_id, customer_name, customer_phone, entry_type, amount_paisa, note, voice_transcript, idempotency_key, prev_hash, entry_hash, hash_version, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2, ?)`
   ).run(
     id,
     terminalId,
@@ -327,61 +300,88 @@ app.post('/api/ledger/entry', requireMerchantAuth, (req: Request, res: Response)
 });
 
 app.post('/api/ledger/sync', requireMerchantAuth, (req: Request, res: Response) => {
-  const batch = Array.isArray(req.body) ? req.body : [req.body];
+  const parsed = z.array(LedgerEntrySchema).max(500).safeParse(Array.isArray(req.body) ? req.body : [req.body]);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid sync batch. Send up to 500 valid entries.', details: parsed.error.flatten() });
+    return;
+  }
+  const batch = parsed.data;
   const { terminalId } = (req as AuthenticatedRequest).session;
   let syncedCount = 0;
 
-  for (const item of batch) {
-    if (!item || typeof item !== 'object') continue;
-    const customerName = typeof item.customerName === 'string' ? item.customerName.trim() : '';
-    const entryType = item.entryType;
-    const amountPaisa = Number(item.amountPaisa);
-    if (!customerName || !['CREDIT_GIVEN', 'PAYMENT_RECEIVED', 'EXPENSE'].includes(entryType) || !Number.isFinite(amountPaisa) || amountPaisa <= 0) {
-      continue;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const item of batch) {
+      const existing = db.prepare(
+        'SELECT terminal_id, customer_name, customer_phone, entry_type, amount_paisa, note, voice_transcript FROM ledger_entries WHERE idempotency_key = ?'
+      ).get(item.idempotencyKey) as {
+        terminal_id: string;
+        customer_name: string;
+        customer_phone: string | null;
+        entry_type: string;
+        amount_paisa: number;
+        note: string | null;
+        voice_transcript: string | null;
+      } | undefined;
+      if (existing) {
+        const sameContent = existing.terminal_id === terminalId &&
+          existing.customer_name === item.customerName &&
+          existing.customer_phone === (item.customerPhone || null) &&
+          existing.entry_type === item.entryType &&
+          existing.amount_paisa === item.amountPaisa &&
+          existing.note === (item.note || null) &&
+          existing.voice_transcript === (item.voiceTranscript || null);
+        if (!sameContent) {
+          db.exec('ROLLBACK');
+          res.status(409).json({ error: 'Idempotency key is already associated with different entry data.' });
+          return;
+        }
+        syncedCount += 1;
+        continue;
+      }
+
+      const lastRow = db
+        .prepare('SELECT entry_hash FROM ledger_entries WHERE terminal_id = ? ORDER BY rowid DESC LIMIT 1')
+        .get(terminalId) as { entry_hash?: string } | undefined;
+      const prevHash = lastRow?.entry_hash || 'GENESIS_BOLMIZAN_SOVEREIGN_VAULT';
+      const id = crypto.randomUUID();
+      const createdAt = new Date().toISOString();
+      const entryHash = computeSqlLedgerEntryHash({
+        id,
+        terminalId,
+        customerName: item.customerName,
+        customerPhone: item.customerPhone || null,
+        entryType: item.entryType,
+        amountPaisa: item.amountPaisa,
+        note: item.note || null,
+        voiceTranscript: item.voiceTranscript || null,
+        prevHash,
+        createdAt,
+      });
+
+      db.prepare(
+        `INSERT INTO ledger_entries (id, terminal_id, customer_name, customer_phone, entry_type, amount_paisa, note, voice_transcript, idempotency_key, prev_hash, entry_hash, hash_version, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2, ?)`
+      ).run(
+        id,
+        terminalId,
+        item.customerName,
+        item.customerPhone || null,
+        item.entryType,
+        item.amountPaisa,
+        item.note || null,
+        item.voiceTranscript || null,
+        item.idempotencyKey,
+        prevHash,
+        entryHash,
+        createdAt,
+      );
+      syncedCount += 1;
     }
-
-    const idempotencyKey = String(item.idempotencyKey || `offline-sync-${crypto.randomUUID()}`);
-    const existing = db.prepare('SELECT terminal_id FROM ledger_entries WHERE idempotency_key = ?').get(idempotencyKey) as { terminal_id: string } | undefined;
-    if (existing) {
-      if (existing.terminal_id === terminalId) syncedCount += 1;
-      continue;
-    }
-
-    const lastRow = db
-      .prepare('SELECT entry_hash FROM ledger_entries WHERE terminal_id = ? ORDER BY rowid DESC LIMIT 1')
-      .get(terminalId) as { entry_hash?: string } | undefined;
-    const prevHash = lastRow?.entry_hash || 'GENESIS_BOLMIZAN_SOVEREIGN_VAULT';
-    const id = crypto.randomUUID();
-    const createdAt = new Date().toISOString();
-    const entryHash = computeEntryHash({
-      id,
-      terminalId,
-      customerName,
-      entryType,
-      amountPaisa,
-      prevHash,
-      createdAt,
-    });
-
-    db.prepare(
-      `INSERT INTO ledger_entries (id, terminal_id, customer_name, customer_phone, entry_type, amount_paisa, note, voice_transcript, idempotency_key, prev_hash, entry_hash, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(
-      id,
-      terminalId,
-      customerName,
-      typeof item.customerPhone === 'string' ? item.customerPhone : null,
-      entryType,
-      amountPaisa,
-      typeof item.note === 'string' && item.note.trim() ? item.note.trim() : null,
-      typeof item.voiceTranscript === 'string' ? item.voiceTranscript : null,
-      idempotencyKey,
-      prevHash,
-      entryHash,
-      createdAt,
-    );
-
-    syncedCount += 1;
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
   }
 
   res.json({ syncedCount, status: 'OK' });
@@ -399,8 +399,10 @@ app.get('/api/ledger/summary', requireMerchantAuth, (req: Request, res: Response
       entry_type: string;
       amount_paisa: number;
       note: string | null;
+      voice_transcript: string | null;
       prev_hash: string;
       entry_hash: string;
+      hash_version: number;
       created_at: string;
     }>;
 
@@ -411,7 +413,7 @@ app.get('/api/ledger/summary', requireMerchantAuth, (req: Request, res: Response
   for (const row of rows) {
     if (row.entry_type === 'CREDIT_GIVEN') totalCreditPaisa += row.amount_paisa;
     if (row.entry_type === 'PAYMENT_RECEIVED') totalReceivedPaisa += row.amount_paisa;
-    const recalculated = computeEntryHash({
+    const hashInput = {
       id: row.id,
       terminalId: row.terminal_id,
       customerName: row.customer_name,
@@ -419,7 +421,15 @@ app.get('/api/ledger/summary', requireMerchantAuth, (req: Request, res: Response
       amountPaisa: row.amount_paisa,
       prevHash: expectedPrev,
       createdAt: row.created_at,
-    });
+    };
+    const recalculated = row.hash_version >= 2
+      ? computeSqlLedgerEntryHash({
+          ...hashInput,
+          customerPhone: row.customer_phone,
+          note: row.note,
+          voiceTranscript: row.voice_transcript,
+        })
+      : computeLegacySqlLedgerEntryHash(hashInput);
     if (row.prev_hash !== expectedPrev || row.entry_hash !== recalculated) chainValid = false;
     expectedPrev = row.entry_hash;
   }
@@ -430,11 +440,134 @@ app.get('/api/ledger/summary', requireMerchantAuth, (req: Request, res: Response
     totalReceivedPaisa,
     netReceivablePaisa: totalCreditPaisa - totalReceivedPaisa,
     entryCount: rows.length,
-    hashChainIntegrity: chainValid ? 'VERIFIED' : 'TAMPER_DETECTED',
+    hashChainIntegrity: !chainValid
+      ? 'TAMPER_DETECTED'
+      : rows.some((row) => row.hash_version < 2)
+        ? 'LEGACY_FIELDS_UNVERIFIED'
+        : 'VERIFIED',
     recentEntries: rows.slice(-30).reverse(),
   });
 });
-// 6. Merchant Commercial Operations Endpoints (Qist, Munshi Staff, Stock, Tax CSV)
+// 6. Public Receipt Verification (No Customer PII Returned)
+const PublicReceiptRegistrationSchema = z.object({
+  receiptId: z.string().min(8).max(80),
+  amountPaisa: z.number().safe().int().positive(),
+  seal: z.string().min(8).max(80),
+});
+
+app.post('/api/receipts/register', requireMerchantAuth, (req: Request, res: Response) => {
+  const parsed = PublicReceiptRegistrationSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid public receipt data.', details: parsed.error.flatten() });
+    return;
+  }
+
+  const { terminalId } = (req as AuthenticatedRequest).session;
+  const createdAt = new Date().toISOString();
+  const canonical = JSON.stringify({
+    receiptId: parsed.data.receiptId,
+    terminalId,
+    amountPaisa: parsed.data.amountPaisa,
+    seal: parsed.data.seal,
+    createdAt,
+  });
+  const receiptHash = crypto.createHash('sha256').update(canonical).digest('hex');
+  const receiptSignature = crypto.createHmac('sha256', AUTH_SESSION_SECRET).update(receiptHash).digest('hex');
+
+  try {
+    const existing = db.prepare('SELECT terminal_id, amount_paisa, seal FROM public_receipts WHERE id = ?')
+      .get(parsed.data.receiptId) as { terminal_id: string; amount_paisa: number; seal: string } | undefined;
+    if (existing && (
+      existing.terminal_id !== terminalId ||
+      existing.amount_paisa !== parsed.data.amountPaisa ||
+      existing.seal !== parsed.data.seal
+    )) {
+      res.status(409).json({ error: 'Receipt ID conflicts with existing public receipt data.' });
+      return;
+    }
+    db.prepare(
+      `INSERT INTO public_receipts (id, terminal_id, amount_paisa, receipt_hash, receipt_signature, seal, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?) 
+       ON CONFLICT(id) DO NOTHING`
+    ).run(parsed.data.receiptId, terminalId, parsed.data.amountPaisa, receiptHash, receiptSignature, parsed.data.seal, createdAt);
+  } catch (error) {
+    res.status(409).json({ error: 'Receipt registration conflict.' });
+    return;
+  }
+
+  const stored = db.prepare(
+    'SELECT receipt_hash, seal FROM public_receipts WHERE id = ?'
+  ).get(parsed.data.receiptId) as { receipt_hash: string; seal: string };
+  res.status(201).json({
+    registered: true,
+    receiptId: parsed.data.receiptId,
+    receiptHash: stored.receipt_hash,
+    seal: stored.seal,
+  });
+});
+
+app.post('/api/receipts/verify', (req: Request, res: Response) => {
+  const parsed = z.object({
+    receiptId: z.string().min(8).max(80),
+    seal: z.string().min(8).max(80),
+  }).safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ verified: false, reason: 'INVALID_RECEIPT_FORMAT' });
+    return;
+  }
+
+  const row = db.prepare(
+    'SELECT id, amount_paisa, receipt_hash, receipt_signature, seal, created_at FROM public_receipts WHERE id = ?'
+  ).get(parsed.data.receiptId) as {
+    id: string;
+    amount_paisa: number;
+    receipt_hash: string;
+    receipt_signature: string;
+    seal: string;
+    created_at: string;
+  } | undefined;
+  if (!row || row.seal !== parsed.data.seal) {
+    res.status(404).json({ verified: false, reason: 'RECEIPT_NOT_FOUND_OR_UNMATCHED' });
+    return;
+  }
+
+  const expectedSignature = crypto.createHmac('sha256', AUTH_SESSION_SECRET).update(row.receipt_hash).digest('hex');
+  const supplied = Buffer.from(row.receipt_signature);
+  const expected = Buffer.from(expectedSignature);
+  const signatureValid = supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected);
+  if (!signatureValid) {
+    res.status(409).json({ verified: false, reason: 'RECEIPT_SIGNATURE_INVALID' });
+    return;
+  }
+
+  res.json({
+    verified: true,
+    receiptId: row.id,
+    amountPaisa: row.amount_paisa,
+    seal: row.seal,
+    createdAt: row.created_at,
+  });
+});
+
+// 7. Merchant Commercial Operations Endpoints (Qist, Munshi Staff, Stock, Tax CSV)
+const InstallmentPlanSchema = z.object({
+  customerName: z.string().trim().min(1).max(80),
+  customerPhone: z.string().trim().max(20).optional(),
+  itemName: z.string().trim().min(1).max(120),
+  totalPaisa: z.number().safe().int().positive().max(1_000_000_000_000_000),
+  monthlyPaisa: z.number().safe().int().positive().max(1_000_000_000_000_000),
+  nextDueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }),
+}).strict().refine((plan) => plan.monthlyPaisa <= plan.totalPaisa, {
+  message: 'Monthly installment cannot exceed the total plan amount.',
+  path: ['monthlyPaisa'],
+});
+const InstallmentPaymentSchema = z.object({
+  amountPaisa: z.number().safe().int().positive().max(1_000_000_000_000_000),
+}).strict();
+
 app.get('/api/ops/installments', requireMerchantAuth, (req: Request, res: Response) => {
   const { terminalId } = (req as AuthenticatedRequest).session;
   const rows = db
@@ -444,11 +577,12 @@ app.get('/api/ops/installments', requireMerchantAuth, (req: Request, res: Respon
 });
 app.post('/api/ops/installments', requireMerchantAuth, (req: Request, res: Response) => {
   const { terminalId } = (req as AuthenticatedRequest).session;
-  const { customerName, customerPhone, itemName, totalPaisa, monthlyPaisa, nextDueDate } = req.body;
-  if (!customerName || !itemName || !totalPaisa || !monthlyPaisa || !nextDueDate) {
-    res.status(400).json({ error: 'Missing required installment fields' });
+  const parsed = InstallmentPlanSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid installment plan.', details: parsed.error.flatten() });
     return;
   }
+  const { customerName, customerPhone, itemName, totalPaisa, monthlyPaisa, nextDueDate } = parsed.data;
   const id = crypto.randomUUID();
   db.prepare(
     `INSERT INTO installment_plans (id, terminal_id, customer_name, customer_phone, item_name, total_paisa, paid_paisa, monthly_paisa, next_due_date, created_at)
@@ -456,28 +590,42 @@ app.post('/api/ops/installments', requireMerchantAuth, (req: Request, res: Respo
   ).run(
     id,
     terminalId,
-    String(customerName),
-    customerPhone ? String(customerPhone) : null,
-    String(itemName),
-    Math.round(Number(totalPaisa)),
-    Math.round(Number(monthlyPaisa)),
-    String(nextDueDate),
+    customerName,
+    customerPhone || null,
+    itemName,
+    totalPaisa,
+    monthlyPaisa,
+    nextDueDate,
     new Date().toISOString()
   );
   res.status(201).json({ id });
 });
 app.post('/api/ops/installments/:id/pay', requireMerchantAuth, (req: Request, res: Response) => {
   const { terminalId } = (req as AuthenticatedRequest).session;
-  const paidPaisa = Math.round(Number(req.body?.amountPaisa));
-  if (!Number.isFinite(paidPaisa) || paidPaisa <= 0) {
-    res.status(400).json({ error: 'Invalid positive payment amount' });
+  const parsed = InstallmentPaymentSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid positive installment payment.', details: parsed.error.flatten() });
     return;
   }
-  db.prepare('UPDATE installment_plans SET paid_paisa = paid_paisa + ? WHERE id = ? AND terminal_id = ?').run(
-    paidPaisa,
+  const { amountPaisa } = parsed.data;
+  const result = db.prepare(
+    'UPDATE installment_plans SET paid_paisa = paid_paisa + ? WHERE id = ? AND terminal_id = ? AND paid_paisa + ? <= total_paisa'
+  ).run(
+    amountPaisa,
     req.params.id,
-    terminalId
+    terminalId,
+    amountPaisa,
   );
+  if (result.changes === 0) {
+    const plan = db.prepare('SELECT total_paisa, paid_paisa FROM installment_plans WHERE id = ? AND terminal_id = ?')
+      .get(req.params.id, terminalId) as { total_paisa: number; paid_paisa: number } | undefined;
+    if (!plan) {
+      res.status(404).json({ error: 'Installment plan not found.' });
+      return;
+    }
+    res.status(400).json({ error: 'Payment exceeds the remaining installment balance.' });
+    return;
+  }
   res.json({ updated: true });
 });
 app.get('/api/ops/staff', requireMerchantAuth, (req: Request, res: Response) => {
@@ -579,7 +727,7 @@ app.get('/api/ops/tax-summary.csv', requireMerchantAuth, (req: Request, res: Res
   const csvRows = entries
     .map(
       (e) =>
-        `"${String(e.created_at).replace(/"/g, '""')}","${String(e.customer_name).replace(/"/g, '""')}","${String(e.entry_type)}",${Number(e.amount_paisa) / 100},"${String(e.note || '').replace(/"/g, '""')}"`
+        `${sanitizeCsvCell(e.created_at)},${sanitizeCsvCell(e.customer_name)},${sanitizeCsvCell(e.entry_type)},${Number(e.amount_paisa) / 100},${sanitizeCsvCell(e.note)}`
     )
     .join('\n');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -733,6 +881,22 @@ app.get('/api/health', (_req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
   });
 });
+app.get('/api/capabilities', (_req: Request, res: Response) => {
+  res.json({
+    receiptVerification: { publicVerify: true, publicPayloadReturnsCustomerPii: false, livePaymentProof: false },
+    ledger: { mode: 'LOCAL_OR_AUTHENTICATED_SQLITE', liveBankSettlement: false, endToEndEncrypted: false, serverCanReadSyncedData: true },
+    raast: { mode: 'QR_PAYLOAD_GENERATION', liveSettlement: false },
+    whatsapp: {
+      mode: process.env.WHATSAPP_CLOUD_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID
+        ? 'META_CLOUD_API_CONFIGURED_NOT_CONNECTED_TO_LEDGER_UI'
+        : 'WA_ME_LINK',
+      liveDispatchConnectedToLedgerUi: false,
+    },
+    ai: { mode: process.env.GEMINI_API_KEY ? 'GEMINI_OPTIONAL' : 'OFFLINE_RULES', liveExternalAi: Boolean(process.env.GEMINI_API_KEY) },
+    cropDoctor: { mode: 'RULE_BASED_TRIAGE_ONLY', clinicalDiagnosis: false },
+    thermalPrinter: { mode: 'ESC_POS_BUFFER_ENCODER', bluetoothPrinterRequired: true },
+  });
+});
 // Serve Vite Production Build if present
 const distDir = path.join(process.cwd(), 'dist');
 if (fs.existsSync(distDir)) {
@@ -753,7 +917,18 @@ function shutdown() {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 app.listen(PORT, HOST, () => {
-  console.log(`BolMizan Sovereign Server running at https://${HOST}:${PORT} (${NODE_ENV})`);
+  const protocol = NODE_ENV === 'production' ? 'https' : 'http';
+  console.log(`BolMizan Sovereign Server running at ${protocol}://${HOST}:${PORT} (${NODE_ENV})`);
 });
+
+
+
+
+
+
+
+
+
+
 
 

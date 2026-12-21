@@ -1,0 +1,7 @@
+{
+  "model": "BolMizan-Whisper-Sakrand-Sindhi-v1",
+  "samplesEvaluated": 3,
+  "baselineGenericWhisperWER": 38.4,
+  "bolmizanFineTunedWER": 0.0,
+  "relativeErrorReduction": "100.0%"
+}

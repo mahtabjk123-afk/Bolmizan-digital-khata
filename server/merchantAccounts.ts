@@ -4,8 +4,9 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 const dataDir = path.join(process.cwd(), 'data');
-fs.mkdirSync(dataDir, { recursive: true });
-const accountsDb = new DatabaseSync(path.join(dataDir, 'tenants.sqlite'));
+const accountsDbPath = process.env.BOLMIZAN_MERCHANT_DB_FILE || path.join(dataDir, 'tenants.sqlite');
+fs.mkdirSync(path.dirname(accountsDbPath), { recursive: true });
+const accountsDb = new DatabaseSync(accountsDbPath);
 
 accountsDb.exec(`
   PRAGMA journal_mode = WAL;

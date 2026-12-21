@@ -18,7 +18,7 @@ export function generateRaastSettlementPacket(tx: {
     svcLvl: 'RAAST-INSTANT',
     instdAmt: { ccy: 'PKR', value: tx.amountPkr.toFixed(2) },
     cdtr: { nm: tx.shopName, id: cleanId },
-    rmtInf: `BolMizan Verified Seal: ${tx.referenceHash.slice(0, 16)}`,
+    rmtInf: `BolMizan local seal (not bank verified): ${tx.referenceHash.slice(0, 16)}`,
   };
 
   // Standard EMVCo / Raast QR URI string ready for any Pakistani banking app

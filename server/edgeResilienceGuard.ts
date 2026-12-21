@@ -85,7 +85,7 @@ export function formatThermal58mmReceipt(tx: {
   return [
     '================================',
     `       ${tx.shopName.toUpperCase()}`,
-    '   BOLMIZAN VERIFIED PARCHI',
+    '   BOLMIZAN LOCAL PARCHI',
     '================================',
     `ID   : ${tx.txId}`,
     `CUST : ${tx.customer}`,

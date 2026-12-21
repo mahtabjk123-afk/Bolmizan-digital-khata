@@ -1,68 +1,86 @@
-﻿import { registerMerchantAccount, authenticateMerchantAccount } from './merchantAccounts';
+﻿import { ecosystemRouter } from './bolmizanEcosystemCore';
+import { registerMerchantAccount, authenticateMerchantAccount } from './merchantAccounts';
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import crypto from 'node:crypto';
 import { z } from 'zod';
+import {
+  createMerchantSessionToken,
+  readMerchantSessionCookie,
+  serializeMerchantSessionCookie,
+  validateSessionSecret,
+  verifyMerchantSessionToken,
+} from './tenantSession';
 import { solveMukasaCircularDebt, type DebtEdge } from './bolmizanFinalCore';
 import { analyzeMessageForScam } from './scamClassifier';
+import { merchantAuthLimiter } from './authRateLimit';
 
 export const unifiedBridgeRouter = Router();
 
 const isProd = () => process.env.NODE_ENV === 'production';
 const MAX_PILOT_ITEMS = 500;
+type BridgeRequest = Request & { session: { terminalId: string; role: 'MERCHANT'; exp: number } };
 
-function verifyControlPin(providedPin: unknown): boolean {
-  const expected = process.env.SOVEREIGN_CONTROL_PIN || '';
-  if (!expected || typeof providedPin !== 'string') return false;
-  const a = Buffer.from(providedPin);
-  const b = Buffer.from(expected);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+function setMerchantSessionCookie(res: Response, tenantId: string) {
+  const secret = validateSessionSecret(process.env.AUTH_SESSION_SECRET, isProd());
+  const token = createMerchantSessionToken(tenantId, secret);
+  res.setHeader('Set-Cookie', serializeMerchantSessionCookie(token, isProd()));
 }
 
-// Guard write routes: allow authenticated session cookie OR valid x-sovereign-pin header (and local loopback in non-prod)
 function requireBridgeAccess(req: Request, res: Response, next: NextFunction) {
-  const cookieHeader = req.headers.cookie || '';
-  const hasSessionCookie = /(?:^|;\s*)bmz_session=[^;]+/.test(cookieHeader);
-  const headerPin = req.headers['x-sovereign-pin'];
-
-  if (hasSessionCookie || verifyControlPin(headerPin)) {
-    return next();
+  const secret = validateSessionSecret(process.env.AUTH_SESSION_SECRET, isProd());
+  const token = readMerchantSessionCookie(req.headers.cookie);
+  const session = verifyMerchantSessionToken(token, secret);
+  if (!session || session.role !== 'MERCHANT') {
+    return res.status(401).json({ error: 'Unauthorized: Valid merchant session required.' });
   }
-
-  const remoteIp = req.ip || req.socket?.remoteAddress || '';
-  const isLoopback = remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1';
-  if (!isProd() && isLoopback) {
-    return next();
-  }
-
-  return res.status(401).json({ error: 'Unauthorized: Valid session or Sovereign PIN required.' });
+  (req as BridgeRequest).session = session;
+  return next();
 }
 
-let pilotDeals: Array<{ id: string; title: string; amountPkr: number; status: string; createdAt: string }> = [];
-let pilotMukasaEdges: DebtEdge[] = [];
-let pilotWages: Array<{ id: string; worker: string; amountPkr: number; paidAt: string }> = [];
+type PilotTenantState = {
+  deals: Array<{ id: string; title: string; amountPkr: number; status: string; createdAt: string }>;
+  mukasaEdges: DebtEdge[];
+  wages: Array<{ id: string; worker: string; amountPkr: number; paidAt: string }>;
+};
+
+const pilotStateByTenant = new Map<string, PilotTenantState>();
+
+function getPilotState(tenantId: string): PilotTenantState {
+  let state = pilotStateByTenant.get(tenantId);
+  if (!state) {
+    state = { deals: [], mukasaEdges: [], wages: [] };
+    pilotStateByTenant.set(tenantId, state);
+  }
+  return state;
+}
 
 unifiedBridgeRouter.get('/api/tenant/session', (req: Request, res: Response) => {
-  const cookieHeader = req.headers.cookie || '';
-  const authenticated = /(?:^|;\s*)bmz_session=[^;]+/.test(cookieHeader);
+  const secret = validateSessionSecret(process.env.AUTH_SESSION_SECRET, isProd());
+  const session = verifyMerchantSessionToken(readMerchantSessionCookie(req.headers.cookie), secret);
   res.json({
-    authenticated,
+    authenticated: Boolean(session),
+    tenantId: session?.terminalId,
+    role: session?.role,
     mode: isProd() ? 'PRODUCTION_PIN_GATED' : 'PILOT_WORKSPACE',
     enrollmentEnabled: !isProd(),
   });
 });
 
-unifiedBridgeRouter.post('/api/tenant/auth', (req: Request, res: Response) => {
+unifiedBridgeRouter.post('/api/tenant/auth', merchantAuthLimiter, (req: Request, res: Response) => {
   const parsed = z.object({
-    tenantId: z.string().min(2).max(64).regex(/^[a-zA-Z0-9_-]+$/),
-    pin: z.string().min(4).max(32),
+    phoneNumber: z.string().trim().min(10).max(16).regex(/^[+0-9]+$/),
+    pin: z.string().min(4).max(12).regex(/^[0-9]+$/),
   }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid tenant credentials.' });
-  if (!verifyControlPin(parsed.data.pin)) return res.status(401).json({ error: 'Invalid PIN.' });
-  return res.json({ ok: true, tenantId: parsed.data.tenantId, role: 'merchant_pilot' });
+  const account = authenticateMerchantAccount(parsed.data.phoneNumber, parsed.data.pin);
+  if (!account) return res.status(401).json({ error: 'Invalid phone number or PIN.' });
+  setMerchantSessionCookie(res, account.tenantId);
+  return res.json({ ok: true, tenantId: account.tenantId, role: 'MERCHANT' });
 });
 
-unifiedBridgeRouter.get('/api/sovereign/deals', (_req: Request, res: Response) => {
-  return res.json({ deals: isProd() ? [] : pilotDeals });
+unifiedBridgeRouter.get('/api/sovereign/deals', requireBridgeAccess, (req: Request, res: Response) => {
+  const state = getPilotState((req as BridgeRequest).session.terminalId);
+  return res.json({ deals: state.deals });
 });
 
 unifiedBridgeRouter.post('/api/sovereign/deals', requireBridgeAccess, (req: Request, res: Response) => {
@@ -72,7 +90,8 @@ unifiedBridgeRouter.post('/api/sovereign/deals', requireBridgeAccess, (req: Requ
   }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid deal payload.' });
   const deal = { id: crypto.randomUUID(), ...parsed.data, status: 'OPEN_ZERO_RIBA', createdAt: new Date().toISOString() };
-  pilotDeals = [deal, ...pilotDeals].slice(0, MAX_PILOT_ITEMS);
+  const state = getPilotState((req as BridgeRequest).session.terminalId);
+  state.deals = [deal, ...state.deals].slice(0, MAX_PILOT_ITEMS);
   return res.status(201).json({ ok: true, deal });
 });
 
@@ -92,11 +111,12 @@ unifiedBridgeRouter.post('/api/sovereign/mukasa/add', requireBridgeAccess, (req:
     to: parsed.data.to,
     amount: Math.round(parsed.data.amountPkr * 100),
   };
-  if (pilotMukasaEdges.length >= MAX_PILOT_ITEMS) {
-    pilotMukasaEdges.shift();
+  const state = getPilotState((req as BridgeRequest).session.terminalId);
+  if (state.mukasaEdges.length >= MAX_PILOT_ITEMS) {
+    state.mukasaEdges.shift();
   }
-  pilotMukasaEdges.push(edge);
-  return res.status(201).json({ ok: true, edgeCount: pilotMukasaEdges.length, edge });
+  state.mukasaEdges.push(edge);
+  return res.status(201).json({ ok: true, edgeCount: state.mukasaEdges.length, edge });
 });
 
 unifiedBridgeRouter.post('/api/sovereign/mukasa/clear', requireBridgeAccess, (req: Request, res: Response) => {
@@ -113,7 +133,8 @@ unifiedBridgeRouter.post('/api/sovereign/mukasa/clear', requireBridgeAccess, (re
     }
     return res.json({ ok: true, report: solveMukasaCircularDebt(validated.data) });
   }
-  return res.json({ ok: true, report: solveMukasaCircularDebt(pilotMukasaEdges) });
+  const state = getPilotState((req as BridgeRequest).session.terminalId);
+  return res.json({ ok: true, report: solveMukasaCircularDebt(state.mukasaEdges) });
 });
 
 unifiedBridgeRouter.post('/api/sovereign/wages/add', requireBridgeAccess, (req: Request, res: Response) => {
@@ -123,15 +144,14 @@ unifiedBridgeRouter.post('/api/sovereign/wages/add', requireBridgeAccess, (req: 
   }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid wage entry.' });
   const wage = { id: crypto.randomUUID(), worker: parsed.data.worker, amountPkr: parsed.data.amountPkr, paidAt: new Date().toISOString() };
-  pilotWages = [wage, ...pilotWages].slice(0, MAX_PILOT_ITEMS);
+  const state = getPilotState((req as BridgeRequest).session.terminalId);
+  state.wages = [wage, ...state.wages].slice(0, MAX_PILOT_ITEMS);
   return res.status(201).json({ ok: true, wage });
 });
 
-unifiedBridgeRouter.post('/api/sovereign/reset', (req: Request, res: Response) => {
-  if (!verifyControlPin(req.body?.pin)) return res.status(403).json({ error: 'Valid SOVEREIGN_CONTROL_PIN required.' });
-  pilotDeals = [];
-  pilotMukasaEdges = [];
-  pilotWages = [];
+unifiedBridgeRouter.post('/api/sovereign/reset', requireBridgeAccess, (req: Request, res: Response) => {
+  const tenantId = (req as BridgeRequest).session.terminalId;
+  pilotStateByTenant.delete(tenantId);
   return res.json({ ok: true, resetAt: new Date().toISOString() });
 });
 
@@ -170,7 +190,7 @@ unifiedBridgeRouter.post('/api/ai/mizan-advisor', requireBridgeAccess, (req: Req
 });
 
 // Individual Merchant Self-Registration & Login (SaaS Multi-Merchant)
-unifiedBridgeRouter.post('/api/merchants/register', (req: Request, res: Response) => {
+unifiedBridgeRouter.post('/api/merchants/register', merchantAuthLimiter, (req: Request, res: Response) => {
   const parsed = z.object({
     shopName: z.string().trim().min(2).max(80),
     phoneNumber: z.string().trim().min(10).max(16).regex(/^[+0-9]+$/),
@@ -187,7 +207,7 @@ unifiedBridgeRouter.post('/api/merchants/register', (req: Request, res: Response
   }
 });
 
-unifiedBridgeRouter.post('/api/merchants/login', (req: Request, res: Response) => {
+unifiedBridgeRouter.post('/api/merchants/login', merchantAuthLimiter, (req: Request, res: Response) => {
   const parsed = z.object({
     phoneNumber: z.string().trim().min(10).max(16).regex(/^[+0-9]+$/),
     pin: z.string().min(4).max(12).regex(/^[0-9]+$/),
@@ -195,5 +215,7 @@ unifiedBridgeRouter.post('/api/merchants/login', (req: Request, res: Response) =
   if (!parsed.success) return res.status(400).json({ error: 'Invalid phone number or PIN.' });
   const account = authenticateMerchantAccount(parsed.data.phoneNumber, parsed.data.pin);
   if (!account) return res.status(401).json({ error: 'Incorrect phone number or PIN.' });
-  return res.json({ ok: true, account });
+  setMerchantSessionCookie(res, account.tenantId);
+  return res.json({ ok: true, account, authenticated: true, role: 'MERCHANT' });
 });
+

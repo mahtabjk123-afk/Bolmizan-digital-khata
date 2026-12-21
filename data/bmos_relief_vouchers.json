@@ -1,0 +1,377 @@
+[
+  {
+    "voucherCode": "RELIEF-0082A4",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T06:40:02.878Z",
+    "hash": "d40ea8f9605fd36227330eb239fbcc4e1592d34c4b1af47a191e0326a4a4af9c"
+  },
+  {
+    "voucherCode": "RELIEF-4FD8EE",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T07:13:09.978Z",
+    "hash": "5831fd9a415c8e891822fed417bd7fcefa4696512b29ee119f86e806b6502d63"
+  },
+  {
+    "voucherCode": "RELIEF-8848A8",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T07:27:36.980Z",
+    "hash": "1764eb18a70b403775e7353d82918c54b6fb83eedd019888e512abf1605e6eb1"
+  },
+  {
+    "voucherCode": "RELIEF-E3420C",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T08:01:52.088Z",
+    "hash": "39fa61c349d64de4fb5910600493092198fbd3597027b06892715481d007476f"
+  },
+  {
+    "voucherCode": "RELIEF-6FD5C1",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T08:12:25.594Z",
+    "hash": "71559e0598ba4919be984c912b386e6d0219f3f94e188592af63216fb9ebd874"
+  },
+  {
+    "voucherCode": "RELIEF-CA0406",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T08:25:57.258Z",
+    "hash": "39f2e2e10cd37cef7929675d2a567ce6e6e227e1189500409057f36dbea9f3a9"
+  },
+  {
+    "voucherCode": "RELIEF-E4ABE5",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-02T10:19:35.874Z",
+    "hash": "75caa65fc2229574b60ef703b6fa4903f5e9a7125fc255822ec4bb22509d8cb6"
+  },
+  {
+    "voucherCode": "RELIEF-6354DB",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T10:25:47.020Z",
+    "hash": "8b9a04afac90acc803f73cb9394aa465b3de8fec9cbce050cc42be458a0f782c"
+  },
+  {
+    "voucherCode": "RELIEF-9D54B1",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T10:33:50.115Z",
+    "hash": "3faa101a64813026fe2420bf0f4c5d98aa7e7187ed056103047166f4afe07e3a"
+  },
+  {
+    "voucherCode": "RELIEF-491233",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T10:40:36.723Z",
+    "hash": "0fe9faaab5d7b37f73371078fd5621fcc1dfbbf941c566c2acd4acd889bcaac7"
+  },
+  {
+    "voucherCode": "RELIEF-175EA2",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T10:42:09.913Z",
+    "hash": "5192049f76edc230c6fb3e29f4295ef397596542ba7cbba173426364ea722c94"
+  },
+  {
+    "voucherCode": "RELIEF-03754B",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T10:53:34.397Z",
+    "hash": "6bc857a6ce12ba74fb2d952d1ba7a416ac83091a4dd32e3131d560c9cf95790c"
+  },
+  {
+    "voucherCode": "RELIEF-C4E73E",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T11:14:53.936Z",
+    "hash": "e0d71653ffe52021b9f91cf0e093145eadaaa3469f1b175094019814b5d66dd3"
+  },
+  {
+    "voucherCode": "RELIEF-1E2B88",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T11:32:20.180Z",
+    "hash": "2acce15f30580dc5c55b51d1ad1cebf081a64043e4f5433a8380f432562d63ab"
+  },
+  {
+    "voucherCode": "RELIEF-494B3E",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T11:37:21.312Z",
+    "hash": "dea4a3f8aeb733fc3dc3f0495aa522209f73d1df49aef53ad7b448829d211c89"
+  },
+  {
+    "voucherCode": "RELIEF-6263E1",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-06T11:42:27.112Z",
+    "hash": "baf1e844a58b01f10705da23a129ccfe9b9fdaba730ad0b0d25a0b5188555231"
+  },
+  {
+    "voucherCode": "RELIEF-F1B26E",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T10:08:19.302Z",
+    "hash": "96396bedaafee7cace4ecb4f2880463a9a16a0c276dcc13e92e065660ac2fd9d"
+  },
+  {
+    "voucherCode": "RELIEF-F1F688",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T10:12:15.334Z",
+    "hash": "12ffd5b7399cce33dccd23251ac850711ac30ff5ee1bf0692f200f432f58c9a2"
+  },
+  {
+    "voucherCode": "RELIEF-23F95E",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T10:29:51.305Z",
+    "hash": "b0ee040d363746a0b08d95884a7c5edfdce6afe9a183307b02185c094868989f"
+  },
+  {
+    "voucherCode": "RELIEF-EB15D7",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T10:46:08.728Z",
+    "hash": "f1cd95c7f48123d0ac40f0bfcc9ff151c968d44c61b7c24dbfc7454f657cb528"
+  },
+  {
+    "voucherCode": "RELIEF-82EBBB",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T11:00:27.490Z",
+    "hash": "7d9c1c71c3d187d562b30b823471789d30f3d02b0c376c9821a303e36ffe19a8"
+  },
+  {
+    "voucherCode": "RELIEF-FB3A6D",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-12T11:10:02.812Z",
+    "hash": "f5f88f35ffe5ee3aa465e096f898ac33a41e19bbc84dda4a636c95cad3a63b39"
+  },
+  {
+    "voucherCode": "RELIEF-A31ADD",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-14T07:35:17.136Z",
+    "hash": "fa55adc911a226448adf688ff1e3999e4ec646e2fe8f720629a6564b2c6397ee"
+  },
+  {
+    "voucherCode": "RELIEF-B2093F",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-14T08:23:03.145Z",
+    "hash": "e7edc64305222340c15890e992035a498f10b10c03c7b5c4a8367dfcccd79382"
+  },
+  {
+    "voucherCode": "RELIEF-FFCE2D",
+    "agency": "UN_WFP",
+    "beneficiaryId": "sakrand-01",
+    "amountPkr": 15000,
+    "disasterType": "INDUS_FLOOD_HEATWAVE_RELIEF",
+    "redeemableVia": [
+      "2G_KEYPAD_SMS",
+      "OFFLINE_MERCHANT_QR",
+      "RAAST_DIRECT"
+    ],
+    "zeroMiddlemanLeakage": true,
+    "timestamp": "2026-12-14T08:39:21.201Z",
+    "hash": "470f2bbeefef6ff4ae882f8ed2475f16a542c5e59763bc09f6d12c5eb382cf17"
+  }
+]
