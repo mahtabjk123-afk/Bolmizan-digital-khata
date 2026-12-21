@@ -128,3 +128,13 @@ img, svg, video, canvas {
     scroll-behavior: auto !important;
   }
 }
+
+/* === TABLET & DESKTOP SPLIT-SCREEN COUNTER POS MODE (768px+) === */
+@media (min-width: 768px) {
+  .bolmizan-pos-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 1fr) minmax(420px, 1.3fr);
+    gap: 20px;
+    align-items: start;
+  }
+}
