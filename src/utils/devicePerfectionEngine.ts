@@ -46,5 +46,5 @@ export function generateWhatsAppSelfBackupUri(merchantName: string, entries: Led
     `✅ *Zero-Cloud Backup:* Yeh message apne WhatsApp mein mehfooz rakhein.`
   ].join('\n');
 
-  return `https://wa.me{encodeURIComponent(backupMessage)}`;
+  return `https://wa.me${encodeURIComponent(backupMessage)}`;
 }
