@@ -1,4 +1,5 @@
-﻿import { registerExternalPlatformConnectors } from './server/externalPlatformConnectors';
+﻿import { registerBolMizanMcpServer } from './server/bolmizanMcpServer';
+import { registerExternalPlatformConnectors } from './server/externalPlatformConnectors';
 import { registerM2MAutonomousRoutes } from './server/m2mAutonomousProtocol';
 import { registerBolMizan2100HorizonRoutes } from './server/bolmizan2100HorizonProtocol';
 import { ecosystemRouter } from './server/bolmizanEcosystemCore';
@@ -922,10 +923,12 @@ process.on('SIGTERM', shutdown);
 registerM2MAutonomousRoutes(app);
 registerBolMizan2100HorizonRoutes(app);
 registerExternalPlatformConnectors(app);
+registerBolMizanMcpServer(app);
 app.listen(PORT, HOST, () => {
   const protocol = NODE_ENV === 'production' ? 'https' : 'http';
   console.log(`BolMizan Sovereign Server running at ${protocol}://${HOST}:${PORT} (${NODE_ENV})`);
 });
+
 
 
 
