@@ -208,5 +208,15 @@
     "offlineQrPayload": "bolmizan://lifepass?id=LIFE-95930B&bg=B+&em=+923001122334",
     "timestamp": "2026-12-14T08:39:21.849Z",
     "hash": "61202ef8d7860457207711c3ff2c517f914d337e129d77de7106d6a3d67f37c5"
+  },
+  {
+    "passId": "LIFE-57ADEF",
+    "citizenId": "sakrand-01",
+    "bloodGroup": "B+",
+    "criticalNotes": "No drug allergies; maternal checkup active",
+    "emergencyPhone": "+923001122334",
+    "offlineQrPayload": "bolmizan://lifepass?id=LIFE-57ADEF&bg=B+&em=+923001122334",
+    "timestamp": "2026-12-21T06:33:34.400Z",
+    "hash": "73179530d04a12d0a3cbffaab2dc37860de18503d07e8b5e2c976cf9678bd4a5"
   }
 ]

@@ -334,5 +334,21 @@
     "werPercent": 0,
     "timestamp": "2026-12-14T08:39:41.180Z",
     "seal": "65b777a3422efebd0d745496b61c9d24d55d53db6cd3d1f8bb941b84bbe2826d"
+  },
+  {
+    "recordId": "SAKRAND-REAL-022",
+    "participantName": "Ustad Muhammad Urs",
+    "role": "Kirana Merchant",
+    "location": "Main Bazaar Sakrand",
+    "dialect": "Sakrand Sindhi",
+    "consentSigned": true,
+    "manualSeconds": 50,
+    "bolmizanSeconds": 5,
+    "speedupFactor": 10,
+    "groundTruthTranscript": "Aslam je khate mein 4500 rupiya likho",
+    "modelTranscript": "Aslam je khate mein 4500 rupiya likho",
+    "werPercent": 0,
+    "timestamp": "2026-12-21T06:35:55.636Z",
+    "seal": "f5fee0a0512e5b059900af25280f3956af4d3b56e8f19a564e72f99e9a1defd3"
   }
 ]
