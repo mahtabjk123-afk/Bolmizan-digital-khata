@@ -1,126 +1,69 @@
-﻿import crypto from 'crypto';
-import type { Express, Request, Response } from 'express';
+﻿import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { classifyScamRisk } from "./scamClassifier.js";
+import { verifyLedgerIntegrity } from "./ledgerIntegrity.js";
 
-export function registerBolMizanMcpServer(app: Express) {
-  // CORS headers so Product Hunt, Claude, and web MCP clients can connect directly
-  app.options('/mcp', (_req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-    res.sendStatus(204);
-  });
+const server = new Server(
+  { name: "bolmizan-x-sovereign-protocol", version: "2.0.0" },
+  { capabilities: { tools: {} } }
+);
 
-  // GET /mcp -> Server Discovery Metadata
-  app.get('/mcp', (_req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.json({
-      name: 'bolmizan-sovereign-mcp',
-      version: '3.0.0',
-      protocol: 'ModelContextProtocol-JSON-RPC-2.0',
-      description: 'Offline-first, post-quantum ledger, HaqProof verification, and M2M AI agent settlement protocol.',
-      tools: ['stamp_haq_proof', 'check_scam_sms', 'settle_m2m_credits']
-    });
-  });
-
-  // POST /mcp -> Full JSON-RPC 2.0 MCP Handler (initialize, tools/list, tools/call)
-  app.post('/mcp', (req: Request, res: Response) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    const { jsonrpc = '2.0', id = 1, method, params } = req.body || {};
-
-    if (method === 'initialize') {
-      return res.json({
-        jsonrpc,
-        id,
-        result: {
-          protocolVersion: '2024-11-05',
-          serverInfo: { name: 'bolmizan-sovereign-mcp', version: '3.0.0' },
-          capabilities: { tools: {} }
-        }
-      });
-    }
-
-    if (method === 'tools/list') {
-      return res.json({
-        jsonrpc,
-        id,
-        result: {
-          tools: [
-            {
-              name: 'stamp_haq_proof',
-              description: 'Generate a tamper-proof SHA-256 HaqProof verification stamp for any transaction or AI action.',
-              inputSchema: {
-                type: 'object',
-                properties: {
-                  entityId: { type: 'string' },
-                  amount: { type: 'number' },
-                  unit: { type: 'string' }
-                },
-                required: ['entityId', 'amount']
-              }
-            },
-            {
-              name: 'check_scam_sms',
-              description: 'Detect mobile-wallet (EasyPaisa/JazzCash/OTP) fraud patterns in Urdu, Sindhi, or English.',
-              inputSchema: {
-                type: 'object',
-                properties: { messageText: { type: 'string' } },
-                required: ['messageText']
-              }
-            }
-          ]
-        }
-      });
-    }
-
-    if (method === 'tools/call') {
-      const toolName = params?.name;
-      const args = params?.arguments || {};
-
-      if (toolName === 'stamp_haq_proof') {
-        const hash = crypto
-          .createHash('sha256')
-          .update(`${args.entityId}:${args.amount}:${args.unit || 'PKR'}:${Date.now()}`)
-          .digest('hex')
-          .slice(0, 16)
-          .toUpperCase();
-        return res.json({
-          jsonrpc,
-          id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify({
-                  status: 'VERIFIED_BY_BOLMIZAN_MCP',
-                  proofId: `BM-${hash}`,
-                  verifyUrl: `https://surge.sh{hash}`
-                })
-              }
-            ]
-          }
-        });
+server.setRequestHandler(ListToolsRequestSchema, async () => ({
+  tools: [
+    {
+      name: "audit_autonomous_transaction",
+      description: "Evaluates B2B/B2C transactions for fraud and commits cryptographic proof to offline ledger.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          sender: { type: "string" },
+          amountUsd: { type: "number" },
+          memoText: { type: "string" }
+        },
+        required: ["sender", "amountUsd", "memoText"]
       }
-
-      if (toolName === 'check_scam_sms') {
-        const isScam = /(benazir|otp|block|call karein|prize|lottery|pin)/i.test(String(args.messageText || ''));
-        return res.json({
-          jsonrpc,
-          id,
-          result: {
-            content: [
-              {
-                type: 'text',
-                text: JSON.stringify({
-                  isScam,
-                  verdict: isScam ? 'HIGH_RISK_FRAUD_DETECTED' : 'NO_OBVIOUS_SCAM_PATTERN'
-                })
-              }
-            ]
-          }
-        });
+    },
+    {
+      name: "edge_voice_to_robot_intent",
+      description: "Converts noisy edge ASR voice transcripts into deterministic robotic or treasury JSON actions.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          transcript: { type: "string" },
+          domain: { type: "string", enum: ["robotics_actuation", "autonomous_treasury"] }
+        },
+        required: ["transcript", "domain"]
       }
     }
+  ]
+}));
 
-    return res.json({ jsonrpc, id, result: { ok: true, server: 'bolmizan-sovereign-mcp' } });
-  });
+server.setRequestHandler(CallToolRequestSchema, async (request) => {
+  const { name, arguments: args } = request.params;
+  if (name === "audit_autonomous_transaction") {
+    const memo = String(args?.memoText || "");
+    const amount = Number(args?.amountUsd || 0);
+    const risk = classifyScamRisk(memo);
+    const hash = verifyLedgerIntegrity({ sender: String(args?.sender || "unknown"), amount, timestamp: Date.now() });
+    return { content: [{ type: "text", text: JSON.stringify({ protocol: "BOLMIZAN-X", approved: risk.riskScore < 0.7, risk, hash }, null, 2) }] };
+  }
+  if (name === "edge_voice_to_robot_intent") {
+    const t = String(args?.transcript || "").toLowerCase();
+    const d = String(args?.domain || "robotics_actuation");
+    let cmd = "HOLD_POSITION";
+    if (t.includes("move") || t.includes("pick") || t.includes("uthao") || t.includes("transfer")) {
+      cmd = d === "robotics_actuation" ? "EXECUTE_PICK_AND_PLACE" : "DISPATCH_USDC_SETTLEMENT";
+    } else if (t.includes("stop") || t.includes("halt") || t.includes("roko")) {
+      cmd = "EMERGENCY_HALT_LOCK";
+    }
+    return { content: [{ type: "text", text: JSON.stringify({ protocol: "BOLMIZAN-X-EDGE", domain: d, command: cmd, offline: true }, null, 2) }] };
+  }
+  throw new Error(`Unknown tool: ${name}`);
+});
+
+async function main() {
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
 }
+main().catch((e) => { console.error(e); process.exit(1); });

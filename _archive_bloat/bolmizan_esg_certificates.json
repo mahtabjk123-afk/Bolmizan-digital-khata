@@ -310,5 +310,18 @@
     "estimatedCarbonBonusUsd": 392,
     "timestamp": "2026-12-21T07:56:29.981Z",
     "hash": "0d1ade81851dfffd0578462a7f960d7726a5a084b702aebec30b5aaae461cf9c"
+  },
+  {
+    "certId": "ESG-MZN-E41012",
+    "farmerId": "sakrand-farmer-01",
+    "crop": "Cotton",
+    "region": "Sakrand, Sindh, PK",
+    "euCsdddCompliant": true,
+    "zeroChildLaborVerified": true,
+    "zeroDeforestationVerified": true,
+    "carbonCreditsTons": 14,
+    "estimatedCarbonBonusUsd": 392,
+    "timestamp": "2026-12-21T10:12:41.748Z",
+    "hash": "df751d6cbb7e942c051671404a8a3cfa1e03ccda3e808449f99c7f544e27a931"
   }
 ]

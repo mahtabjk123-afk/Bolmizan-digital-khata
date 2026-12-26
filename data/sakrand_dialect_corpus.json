@@ -166,5 +166,12 @@
     "utterance": "Aslam je khate mein panj hazar rupiya likho",
     "parsedAmount": 5000,
     "timestamp": "2026-12-21T07:56:28.042Z"
+  },
+  {
+    "id": "DIALECT-25",
+    "tenantId": "sakrand-01",
+    "utterance": "Aslam je khate mein panj hazar rupiya likho",
+    "parsedAmount": 5000,
+    "timestamp": "2026-12-21T10:12:41.291Z"
   }
 ]

@@ -205,5 +205,14 @@
     "horizon": "2026-2126",
     "timestamp": "2026-12-21T07:56:24.002Z",
     "hash": "b1c7bf6bc1b607c0a35c867394be63f4f582982a4d6e2a9acadc8564b38f3003"
+  },
+  {
+    "entryId": "HERITAGE-24",
+    "language": "Sindhi",
+    "phrase": "سچ وڏو ڏوهه ناهي پر طاقت آهي",
+    "meaning": "Core Sindhi ethical principle of fair trade",
+    "horizon": "2026-2126",
+    "timestamp": "2026-12-21T10:12:40.270Z",
+    "hash": "58fdbc65abaaa5eb269946aa72dc8164bc74edef5f927dda9b3163636e3a67ce"
   }
 ]
