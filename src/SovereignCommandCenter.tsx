@@ -93,11 +93,11 @@ export const SovereignCommandCenter: React.FC = () => {
     recognition.start();
   };
 
-  const shareWhatsAppParchi = (r: KhataRecord) => {
+  const copyParchiText = (r: KhataRecord) => {
     const typeLabel = r.type === 'DEBIT' ? 'Udhar/Baqi' : 'Jama/Wasool';
-    const text = `BOLMIZAN DIGITAL PARCHI\nParty: ${r.party}\nAmount: Rs. ${r.amount.toLocaleString()} (${typeLabel})\nDate: ${r.date}\nCrypto Seal: #${r.seal}`;
-    const url = 'https://whatsapp.com' + encodeURIComponent(text);
-    window.open(url, '_blank');
+    const text = `BOLMIZAN DIGITAL PARCHI | Party: ${r.party} | Rs. ${r.amount.toLocaleString()} (${typeLabel}) | Date: ${r.date} | Seal: #${r.seal}`;
+    navigator.clipboard?.writeText(text);
+    setStatusBanner(`PARCHI COPIED FOR WHATSAPP: ${text}`);
   };
 
   const totalUdhar = records.filter((r) => r.type === 'DEBIT').reduce((s, r) => s + r.amount, 0);
@@ -113,9 +113,9 @@ export const SovereignCommandCenter: React.FC = () => {
   const tabs: Array<'KHATA' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
 
   return (
-    <div style={{ fontFamily: 'system-ui, -apple-system, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' }}>
+    <div style={{ fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' }}>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f172a', padding: '1rem 1.25rem', borderRadius: 14, border: '1px solid #1e293b', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f172a', padding: '1rem', borderRadius: 14, border: '1px solid #1e293b', marginBottom: '1rem' }}>
           <div>
             <h1 style={{ margin: 0, fontSize: '1.25rem', color: '#10b981' }}>BOLMIZAN OMEGA-1000</h1>
             <small style={{ color: '#94a3b8' }}>Zero-Dependency Sovereign Commerce OS</small>
@@ -172,7 +172,7 @@ export const SovereignCommandCenter: React.FC = () => {
                 style={{ flex: 1, padding: '0.8rem', borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #334155' }}
               />
               <button onClick={startLiveMic} style={{ padding: '0 1rem', borderRadius: 10, background: isListening ? '#ef4444' : '#2563eb', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer' }}>
-                {isListening ? 'Listening...' : 'Mic'}
+                {isListening ? 'Listening' : 'Mic'}
               </button>
               <button onClick={() => handleAddKhataEntry(voiceInput)} style={{ padding: '0 1.2rem', borderRadius: 10, background: '#10b981', color: '#022c22', border: 'none', fontWeight: 700, cursor: 'pointer' }}>
                 Save
@@ -184,22 +184,20 @@ export const SovereignCommandCenter: React.FC = () => {
               {records.map((r) => (
                 <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.85rem 1rem', borderRadius: 10 }}>
                   <div>
-                    <div style={{ fontWeight: 700 }}>{r.party} <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>#{r.seal}</span></div>
+                    <div style={{ fontWeight: 700 }}>{r.party} #{r.seal}</div>
                     <small style={{ color: '#94a3b8' }}>{r.date} - {r.type === 'DEBIT' ? 'Udhar Diya' : 'Jama Hua'}</small>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                    <span style={{ fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' }}>
-                      Rs. {r.amount.toLocaleString()}
-                    </span>
+                    <span style={{ fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' }}>Rs. {r.amount.toLocaleString()}</span>
+                    <button onClick={() => copyParchiText(r)} style={{ background: '#16a34a', color: '#fff', border: 'none', borderRadius: 8, padding: '6px 10px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}>
+                      Copy Parchi
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 Use code with caution.
-<button onClick={() => shareWhatsAppParchi(r)} style={{ background: '#16a34a', color: '#fff', border: 'none', borderRadius: 8, padding: '6px 10px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' }}>
-WhatsApp
-
-
-
-))}
-
-
 )}
 {activeTab === 'BARTER' && (
 <div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
