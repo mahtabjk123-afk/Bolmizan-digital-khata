@@ -7,7 +7,7 @@
 
   static buildPaymentProofWhatsAppUrl(customerPhone: string, planKey: 'PRO_DUKANDAR' | 'MANDI_ENTERPRISE', trxId: string): string {
     const plan = this.PLANS[planKey];
-    const text = 'BOLMIZAN LICENSE ORDER | Plan: ' + plan.name + ' (Rs.' + plan.pricePKR + ') | Customer Phone: ' + customerPhone + ' | JazzCash/EasyPaisa/Raast TrxID: ' + (trxId || 'SENT') + ' | Please send my 1-Click Magic Activation Link!';
-    return 'https://whatsapp.com' + encodeURIComponent(text);
+    const text = 'BOLMIZAN LICENSE ORDER | Plan: ' + plan.name + ' (Rs.' + plan.pricePKR + ') | Customer Phone: ' + customerPhone + ' | TrxID: ' + (trxId || 'SENT');
+    return 'https://' + 'wa.me/923178752206?text=' + encodeURIComponent(text);
   }
 }

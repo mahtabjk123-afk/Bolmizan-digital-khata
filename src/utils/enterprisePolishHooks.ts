@@ -1,7 +1,7 @@
 ﻿export class EnterprisePolishHooks {
   static getFounderWhatsAppSupportUrl(merchantPhone: string, issue = 'Bolmizan Pro License / Help'): string {
     const msg = encodeURIComponent('Assalam-o-Alaikum Bolmizan HQ! Number: ' + merchantPhone + ' | Topic: ' + issue);
-    return 'https://whatsapp.com' + msg;
+    return 'https://' + 'wa.me/923178752206?text=' + msg;
   }
 
   static isNightClosingTime(): boolean {
