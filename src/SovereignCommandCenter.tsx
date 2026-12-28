@@ -12,11 +12,10 @@ import { WorldDependencyLock } from './utils/worldDependencyLock';
 import { SoftwareKingCore } from './utils/softwareKingCore';
 import { EnterprisePolishHooks } from './utils/enterprisePolishHooks';
 import { SovereignRevenueEngine } from './utils/sovereignRevenueEngine';
-
-interface KhataRecord { id: string; party: string; amount: number; type: 'CREDIT' | 'DEBIT'; date: string; seal: string; eternal: string; }
+import { Global100Suite, KhataItem } from './utils/global100Suite';
 
 export const SovereignCommandCenter: React.FC = () => {
-  const [tab, setTab] = useState<'KHATA' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'>('KHATA');
+  const [tab, setTab] = useState<'KHATA' | 'ANALYTICS' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'>('KHATA');
   const [shopName, setShopName] = useState(() => localStorage.getItem('bmz_shop') || 'BOLMIZAN OMEGA-3026');
   const [phone, setPhone] = useState(() => localStorage.getItem('bmz_phone') || '03178752206');
   const [key, setKey] = useState(() => localStorage.getItem('bmz_license') || '');
@@ -24,6 +23,9 @@ export const SovereignCommandCenter: React.FC = () => {
   const [trxId, setTrxId] = useState('');
   const [input, setInput] = useState('');
   const [search, setSearch] = useState('');
+  const [costP, setCostP] = useState('1000');
+  const [saleP, setSaleP] = useState('1250');
+  const [qtyP, setQtyP] = useState('10');
   const [largeFont, setLargeFont] = useState(false);
   const [privacyOn, setPrivacyOn] = useState(false);
   const [did, setDid] = useState('');
@@ -31,9 +33,9 @@ export const SovereignCommandCenter: React.FC = () => {
   const [raastAmt, setRaastAmt] = useState('2500');
   const [rtlMode, setRtlMode] = useState(false);
   const [listening, setListening] = useState(false);
-  const [records, setRecords] = useState<KhataRecord[]>(() => { try { return JSON.parse(localStorage.getItem('bmz_records') || '[]'); } catch { return []; } });
-  const [trash, setTrash] = useState<KhataRecord[]>([]);
-  const [banner, setBanner] = useState(() => EnterprisePolishHooks.isNightClosingTime() ? 'NIGHTLY RITUAL (8 PM+): Seal Roznamcha & Save Backup!' : 'BOLMIZAN OMEGA-3026 | High-Velocity Productivity OS');
+  const [records, setRecords] = useState<KhataItem[]>(() => { try { return JSON.parse(localStorage.getItem('bmz_records') || '[]'); } catch { return []; } });
+  const [trash, setTrash] = useState<KhataItem[]>([]);
+  const [banner, setBanner] = useState(() => EnterprisePolishHooks.isNightClosingTime() ? 'NIGHTLY RITUAL (8 PM+): Seal Roznamcha & Export CSV!' : 'BOLMIZAN OMEGA-3026 | Global 100 Software Suite Active');
 
   useEffect(() => { localStorage.setItem('bmz_records', JSON.stringify(records)); }, [records]);
   useEffect(() => { localStorage.setItem('bmz_shop', shopName); }, [shopName]);
@@ -44,14 +46,10 @@ export const SovereignCommandCenter: React.FC = () => {
     const activeKey = magic.key || key;
     if (magic.phone) { setPhone(magic.phone); localStorage.setItem('bmz_phone', magic.phone); }
     if (magic.key) { setKey(magic.key); localStorage.setItem('bmz_license', magic.key); }
-
     WorldDependencyLock.mintUniversalDID(activePhone, 'PAK').then(setDid);
     if (activeKey && activePhone) {
       SovereignLicenseEngine.verifyOfflineKey(activeKey, activePhone).then((r) => {
-        if (r.valid) {
-          setTier(r.tier);
-          if (magic.key) setBanner('MAGIC LINK ACTIVATED: ' + r.tier + ' UNLOCKED!');
-        }
+        if (r.valid) { setTier(r.tier); if (magic.key) setBanner('MAGIC LINK ACTIVATED: ' + r.tier + ' UNLOCKED!'); }
       });
     }
   }, [key, phone]);
@@ -77,7 +75,7 @@ export const SovereignCommandCenter: React.FC = () => {
     if (!p) { setBanner('Format: "Ahmed 500*12 udhar" ya "Ali 2000 jama"'); return; }
     const eternal = CenturyInevitabilityEngine.convertToEternalUnits(p.amount);
     const deed = await CenturyInevitabilityEngine.mintCenturyCommercialDeed(phone, p.partyName, p.amount, eternal.goldMilligrams);
-    const entry: KhataRecord = { id: 'TX-' + Date.now(), party: p.partyName, amount: p.amount, type: p.type, date: new Date().toLocaleDateString('en-PK'), seal: deed.deedId, eternal: eternal.eternalTag };
+    const entry: KhataItem = { id: 'TX-' + Date.now(), party: p.partyName, amount: p.amount, type: p.type, date: new Date().toLocaleDateString('en-PK'), seal: deed.deedId, eternal: eternal.eternalTag };
     setRecords([entry, ...records]);
     setInput('');
     const confirmText = p.partyName + ' ke khate mein ' + p.amount + ' rupay darj ho gaye';
@@ -87,12 +85,8 @@ export const SovereignCommandCenter: React.FC = () => {
 
   const appendQuickAmount = (addVal: number) => {
     const m = input.match(/(\d+)/);
-    if (m) {
-      const nextVal = Number(m[1]) + addVal;
-      setInput(input.replace(/(\d+)/, String(nextVal)));
-    } else {
-      setInput((input ? input.trim() + ' ' : 'Customer ') + addVal + ' udhar');
-    }
+    if (m) setInput(input.replace(/(\d+)/, String(Number(m[1]) + addVal)));
+    else setInput((input ? input.trim() + ' ' : 'Customer ') + addVal + ' udhar');
   };
 
   const exportCsvFile = () => {
@@ -111,7 +105,7 @@ export const SovereignCommandCenter: React.FC = () => {
   const handleUniversalAbsorb = async () => {
     const imported = UniversalUniverseBridge.absorbAnySoftwareData(importBlob);
     if (imported.length === 0) { setBanner('No valid records detected'); return; }
-    const newEntries: KhataRecord[] = [];
+    const newEntries: KhataItem[] = [];
     for (const item of imported) {
       const eternal = CenturyInevitabilityEngine.convertToEternalUnits(item.amount);
       const deed = await CenturyInevitabilityEngine.mintCenturyCommercialDeed(phone, item.party, item.amount, eternal.goldMilligrams);
@@ -149,7 +143,7 @@ export const SovereignCommandCenter: React.FC = () => {
     rec.start();
   };
 
-  const copyViralParchi = async (r: KhataRecord) => {
+  const copyViralParchi = async (r: KhataItem) => {
     const lock = await WorldDependencyLock.createCounterpartyLock(did, r.party, r.amount);
     const base = NetworkCompulsionEngine.buildCompellingParchi(r.party, r.amount, r.type, r.seal, phone);
     navigator.clipboard?.writeText(shopName + ' | ' + base + ' | LOCK: ' + lock.lockCode + ' | ' + (r.eternal || ''));
@@ -166,6 +160,10 @@ export const SovereignCommandCenter: React.FC = () => {
   const recentParties = Array.from(new Set(records.map((r) => r.party))).slice(0, 5);
   const quickChips =;
 
+  const leaderboard = Global100Suite.getCustomerLeaderboard(records);
+  const trial = Global100Suite.computeTrialBalance(records);
+  const margin = Global100Suite.calculateTradeMargin(Number(costP) || 0, Number(saleP) || 0, Number(qtyP) || 0, 0);
+
   const debts: DebtEdge[] = [
     { fromMerchant: 'Sakrand Store', toMerchant: 'Mandi Arthi', amount: 25000 },
     { fromMerchant: 'Mandi Arthi', toMerchant: 'Transport Adda', amount: 25000 },
@@ -173,24 +171,24 @@ export const SovereignCommandCenter: React.FC = () => {
   ];
   const barter = BolmizanGrassrootsService.settleCircularBazaarDebts(debts);
   const treasury = Omega1000ProfessionalOS.calculateSovereignTreasury(jama, 50, 24500, true, 500000);
-  const raastPayload = ModernSovereignUpgrades.generateRaastQrPayload(phone, shopName, Number(raastAmt) || 0);
-const tabs: Array<'KHATA' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'UPGRADE', 'ABSORB', 'RAAST', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
+const raastPayload = ModernSovereignUpgrades.generateRaastQrPayload(phone, shopName, Number(raastAmt) || 0);
+const tabs: Array<'KHATA' | 'ANALYTICS' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'ANALYTICS', 'UPGRADE', 'ABSORB', 'RAAST', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
 const el = React.createElement;
 const cardStyle = { background: '#0f172a', padding: '1rem', borderRadius: 12, border: '1px solid #1e293b' };
 const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const, fontSize: largeFont ? '1.1rem' : '0.95rem' };
 return el('div', { dir: rtlMode ? 'rtl' : 'ltr', style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem', fontSize: largeFont ? '1.12rem' : '1rem' } },
-el('div', { style: { maxWidth: 920, margin: '0 auto' } },
+el('div', { style: { maxWidth: 940, margin: '0 auto' } },
 el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' } },
 el('div', null,
 el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, shopName),
-el('small', { style: { color: '#fbbf24', fontWeight: 700 } }, amin.badge + ' (' + amin.score + '/1000) • ' + (tier === 'FREE' ? 'Free: ' + records.length + '/10' : 'UNLIMITED'))
+el('small', { style: { color: '#fbbf24', fontWeight: 700 } }, amin.badge + ' (' + amin.score + '/1000) • Recovery: ' + trial.recoveryRatio + '%')
 ),
 el('div', { style: { display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' } },
 el('button', { onClick: () => setTab('UPGRADE'), style: { background: '#f59e0b', color: '#000', border: 'none', borderRadius: 8, padding: '5px 9px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, 'Upgrade'),
 el('a', { href: EnterprisePolishHooks.getFounderWhatsAppSupportUrl(phone), target: '_blank', rel: 'noreferrer', style: { background: '#16a34a', color: '#fff', textDecoration: 'none', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 800 } }, 'Help HQ'),
 el('button', { onClick: () => setLargeFont(!largeFont), style: { background: '#1e293b', color: '#e2e8f0', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, largeFont ? 'A-' : 'A+'),
 el('button', { onClick: () => setPrivacyOn(!privacyOn), style: { background: privacyOn ? '#ef4444' : '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, privacyOn ? 'Show' : 'Hide'),
-el('button', { onClick: exportCsvFile, style: { background: '#1e293b', color: '#a78bfa', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Excel CSV'),
+el('button', { onClick: exportCsvFile, style: { background: '#1e293b', color: '#a78bfa', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'CSV'),
 el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR' : 'RTL'),
 el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print'),
 el('span', { style: { background: '#064e3b', color: '#6ee7b7', padding: '5px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 } }, tier)
@@ -200,11 +198,11 @@ el('div', { style: { background: '#020617', border: '1px solid #1e293b', color: 
 el('span', null, banner),
 trash.length > 0 && el('button', { onClick: undoDelete, style: { background: '#f59e0b', color: '#000', border: 'none', borderRadius: 6, padding: '4px 10px', fontWeight: 700, cursor: 'pointer' } }, 'Undo (' + trash.length + ')')
 ),
-el('div', { style: { display: 'flex', gap: '0.3rem', marginBottom: '0.75rem', overflowX: 'auto' } },
+el('div', { style: { display: 'flex', gap: '0.28rem', marginBottom: '0.75rem', overflowX: 'auto' } },
 tabs.map((t) => el('button', {
 key: t,
 onClick: () => setTab(t),
-style: { flex: 1, padding: '0.55rem', borderRadius: 8, border: 'none', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }
+style: { flex: 1, padding: '0.5rem', borderRadius: 8, border: 'none', fontWeight: 700, fontSize: '0.74rem', cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }
 }, t))
 ),
 tab === 'KHATA' && el('div', { style: cardStyle },
@@ -249,6 +247,25 @@ el('button', { onClick: () => deleteEntry(r.id), style: { background: '#dc2626',
 )
 ))
 )
+),
+tab === 'ANALYTICS' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.8rem' } },
+el('h3', { style: { margin: 0, color: '#38bdf8' } }, 'Tally / KhataBook / Shopify Analytics & Defaulter Radar'),
+el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.5rem' } },
+el('input', { value: costP, onChange: (e: any) => setCostP(e.target.value), placeholder: 'Cost Price', style: inputStyle }),
+el('input', { value: saleP, onChange: (e: any) => setSaleP(e.target.value), placeholder: 'Sale Price', style: inputStyle }),
+el('input', { value: qtyP, onChange: (e: any) => setQtyP(e.target.value), placeholder: 'Qty', style: inputStyle })
+),
+el('div', { style: { background: '#020617', padding: '0.75rem', borderRadius: 8, color: '#10b981', fontWeight: 700 } },
+'Net Trade Profit: Rs. ' + margin.netProfit.toLocaleString() + ' (' + margin.marginPct + '% Margin)'
+),
+el('div', { style: { fontWeight: 700, color: '#fbbf24' } }, 'Top Baqayadaar (Defaulter Leaderboard):'),
+leaderboard.map((c) => el('div', { key: c.party, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.65rem', borderRadius: 8 } },
+el('span', null, c.party + ' (Baqi: Rs. ' + c.netBaqi.toLocaleString() + ')'),
+c.netBaqi > 0 && el('div', { style: { display: 'flex', gap: '0.35rem' } },
+el('button', { onClick: () => { navigator.clipboard?.writeText(Global100Suite.buildCollectionReminder(c.party, c.netBaqi, shopName, 'SOFT')); setBanner('SOFT REMINDER COPIED FOR ' + c.party); }, style: { background: '#2563eb', color: '#fff', border: 'none', borderRadius: 6, padding: '4px 8px', fontSize: '0.75rem', cursor: 'pointer' } }, 'Soft Reminder'),
+el('button', { onClick: () => { navigator.clipboard?.writeText(Global100Suite.buildCollectionReminder(c.party, c.netBaqi, shopName, 'STRICT')); setBanner('STRICT NOTICE COPIED FOR ' + c.party); }, style: { background: '#dc2626', color: '#fff', border: 'none', borderRadius: 6, padding: '4px 8px', fontSize: '0.75rem', cursor: 'pointer' } }, 'Strict Notice')
+)
+))
 ),
 tab === 'UPGRADE' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.75rem' } },
 el('h3', { style: { margin: 0, color: '#fbbf24' } }, 'Unlock Lifetime Sovereign License (Zero Monthly Rent)'),

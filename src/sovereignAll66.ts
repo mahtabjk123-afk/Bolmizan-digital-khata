@@ -24,3 +24,5 @@ export * from './utils/modernSovereignUpgrades';
 export * from './utils/softwareKingCore';
 
 export * from './utils/sovereignRevenueEngine';
+
+export * from './utils/universalDomainAdapter';
