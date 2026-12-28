@@ -14,3 +14,9 @@ export const SOVEREIGN_ECOSYSTEM_META = {
   architecture: 'Clean Production / Zero-Bloat / Offline-First / 195 Countries',
   horizon: '2026 - 3026 AD',
 };
+
+export * from './utils/worldDependencyLock';
+export * from './utils/universalUniverseBridge';
+export * from './utils/centuryInevitabilityEngine';
+export * from './utils/networkCompulsionEngine';
+export * from './utils/modernSovereignUpgrades';
