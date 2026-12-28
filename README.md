@@ -1,15 +1,15 @@
-﻿# BOLMIZAN-X: Offline-First Autonomous AI & Edge Robotics Protocol
+﻿# BOLMIZAN OMEGA-1000 SOVEREIGN OS
 
-**An edge-resilient Model Context Protocol (MCP) server, post-quantum cryptographic ledger, and low-resource voice-to-action engine built for autonomous B2B workflows and offline humanoid robotics.**
+**Zero-Dependency, Offline-First Global Commerce, Multilateral Clearing, Post-Quantum Cryptography & Edge AI Operating System (195 Countries Ready).**
 
-### Architecture (Phase 1 -> Phase 3 Scale)
-- **Sovereign MCP Server (`server/bolmizanMcpServer.ts`):** Exposes real-time fraud detection (`scamClassifier.ts`) and cryptographic verification to autonomous agent swarms.
-- **Voice-to-Action Edge Brain (`ml/bolmizan_x_agent.py` & `ml/mujoco_edge_bridge.py`):** Converts noisy, offline speech into deterministic JSON trajectories for **MuJoCo / NVIDIA Isaac Lab** robotics and B2B treasury execution.
-- **Zero-Trust Offline Mesh (`src/utils/postQuantumVault.ts` & `offlineMeshSync.ts`):** Guarantees tamper-proof execution without cloud dependency.
+### Core Architecture
+- **76 Sovereign Engines (`src/sovereignAll66.ts`):** Unified zero-server engines covering offline dialect voice-to-khata, circular barter debt clearing, Islamic Zakat/Wirasat math, and 0.01% global protocol clearing.
+- **Offline Cryptographic Licensing (`scripts/mint-license.mjs`):** Zero-touch, server-free SHA-256 license minting and offline device verification.
+- **Native Android & PWA (`android/`):** Runs 100% offline on local SQLite/IndexedDB with zero cloud hosting cost.
 
-### Terminal Quickstart
+### Quickstart
 ```bash
-npm install && npm test
-pip install pydantic-ai mujoco
-python ml/mujoco_edge_bridge.py
+npm install
+npm run build
+npx cap sync android
 ```
