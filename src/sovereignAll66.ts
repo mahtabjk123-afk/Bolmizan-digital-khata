@@ -20,3 +20,5 @@ export * from './utils/universalUniverseBridge';
 export * from './utils/centuryInevitabilityEngine';
 export * from './utils/networkCompulsionEngine';
 export * from './utils/modernSovereignUpgrades';
+
+export * from './utils/softwareKingCore';
