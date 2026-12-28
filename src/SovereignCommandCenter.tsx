@@ -65,77 +65,84 @@ export const SovereignCommandCenter: React.FC = () => {
   const treasury = Omega1000ProfessionalOS.calculateSovereignTreasury(jama, 50, 24500, true, 500000);
   const tabs: Array<'KHATA' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
 
-  return (
-    <div style={{ fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' }}>
-      <div style={{ maxWidth: 800, margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f172a', padding: '1rem', borderRadius: 12, marginBottom: '1rem' }}>
-          <div><h1 style={{ margin: 0, fontSize: '1.2rem', color: '#10b981' }}>BOLMIZAN OMEGA-1000</h1><small style={{ color: '#94a3b8' }}>Zero-Dependency Commerce OS</small></div>
-          <span style={{ background: '#064e3b', color: '#6ee7b7', padding: '4px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 }}>{tier}</span>
-        </div>
-        <div style={{ background: '#020617', border: '1px solid #1e293b', color: '#38bdf8', padding: '0.75rem', borderRadius: 8, fontSize: '0.85rem', marginBottom: '1rem' }}>{banner}</div>
-        <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '1rem' }}>
-          {tabs.map((t) => (
-            <button key={t} onClick={() => setTab(t)} style={{ flex: 1, padding: '0.6rem', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }}>{t}</button>
-          ))}
-        </div>
-        {tab === 'KHATA' && (
-          <div style={{ background: '#0f172a', padding: '1rem', borderRadius: 12 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-              <div style={{ background: '#1e1b4b', padding: '0.8rem', borderRadius: 8 }}><div style={{ fontSize: '0.75rem', color: '#a5b4fc' }}>UDHAR</div><div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#f87171' }}>Rs. {udhar.toLocaleString()}</div></div>
-              <div style={{ background: '#064e3b', padding: '0.8rem', borderRadius: 8 }}><div style={{ fontSize: '0.75rem', color: '#6ee7b7' }}>JAMA</div><div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#34d399' }}>Rs. {jama.toLocaleString()}</div></div>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-              <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addEntry(input)} placeholder="Ahmed 5000 udhar" style={{ flex: 1, padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155' }} />
-              <button onClick={startMic} style={{ padding: '0 0.9rem', borderRadius: 8, background: listening ? '#ef4444' : '#2563eb', color: '#fff', border: 'none', fontWeight: 700 }}>{listening ? '...' : 'Mic'}</button>
-              <button onClick={() => addEntry(input)} style={{ padding: '0 1rem', borderRadius: 8, background: '#10b981', color: '#022c22', border: 'none', fontWeight: 700 }}>Save</button>
-            </div>
-            <div style={{ display: 'grid', gap: '0.5rem' }}>
-              {records.map((r) => (
-                <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.75rem', borderRadius: 8 }}>
-                  <div><div style={{ fontWeight: 700 }}>{r.party} #{r.seal}</div><small style={{ color: '#94a3b8' }}>{r.date} - {r.type}</small></div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' }}>Rs. {r.amount.toLocaleString()}</span>
-                    <button onClick={() => copyParchi(r)} style={{ background: '#16a34a', color: '#fff', border: 'none', borderRadius: 6, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700 }}>Copy</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        {tab === 'BARTER' && (
-          <div style={{ background: '#0f172a', padding: '1rem', borderRadius: 12 }}>
-            <h3 style={{ marginTop: 0, color: '#38bdf8' }}>Circular-Debt Barter Clearer</h3>
-            <div style={{ color: '#10b981', fontWeight: 800 }}>Cash Saved: Rs. {barter.cashSaved.toLocaleString()}</div>
-          </div>
-        )}
-        {tab === 'TREASURY' && (
-          <div style={{ background: '#0f172a', padding: '1rem', borderRadius: 12 }}>
-            <h3 style={{ marginTop: 0, color: '#fbbf24' }}>Sharia Zakat & Ushr</h3>
-            <div>Zakat Due: Rs. {treasury.zakatDue.toLocaleString()} | Ushr Due: Rs. {treasury.ushrDue.toLocaleString()}</div>
-          </div>
-        )}
-        {tab === 'GLOBAL' && (
-          <div style={{ background: '#0f172a', padding: '1rem', borderRadius: 12 }}>
-            <h3 style={{ marginTop: 0, color: '#a78bfa' }}>195-Country Protocol Clearing</h3>
-            <button onClick={async () => {
-              const e1 = await MizanGlobalControlKernel.registerGlobalEntity('Sakrand', 'PAK', 'DUKANDAR');
-              const e2 = await MizanGlobalControlKernel.registerGlobalEntity('Global', 'UAE', 'ENTERPRISE');
-              const res = await MizanGlobalControlKernel.clearGlobalTransaction({ txId: 'G-' + Date.now(), fromEntityId: e1.entityId, toEntityId: e2.entityId, amountUSD: 500000, currency: 'USD', timestamp: Date.now() });
-              setBanner('CLEARED ,000 | Fee: $' + res.sovereignProtocolFeeUSD);
-            }} style={{ padding: '0.75rem 1rem', borderRadius: 8, background: '#8b5cf6', color: '#fff', border: 'none', fontWeight: 700 }}>Run  Clearing</button>
-          </div>
-        )}
-        {tab === 'LICENSE' && (
-          <div style={{ background: '#0f172a', padding: '1rem', borderRadius: 12, display: 'grid', gap: '0.5rem' }}>
-            <h3 style={{ marginTop: 0, color: '#10b981' }}>Offline License Activation</h3>
+  const el = React.createElement;
+  const cardStyle = { background: '#0f172a', padding: '1.1rem', borderRadius: 12, border: '1px solid #1e293b' };
+  const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const };
+
+  return el('div', { style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' } },
+    el('div', { style: { maxWidth: 800, margin: '0 auto' } },
+      el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' } },
+        el('div', null,
+          el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, 'BOLMIZAN OMEGA-1000'),
+          el('small', { style: { color: '#94a3b8' } }, 'Zero-Dependency Sovereign Commerce OS')
+        ),
+        el('span', { style: { background: '#064e3b', color: '#6ee7b7', padding: '4px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 } }, tier)
+      ),
+      el('div', { style: { background: '#020617', border: '1px solid #1e293b', color: '#38bdf8', padding: '0.75rem', borderRadius: 8, fontSize: '0.85rem', marginBottom: '1rem' } }, banner),
+      el('div', { style: { display: 'flex', gap: '0.4rem', marginBottom: '1rem' } },
+        tabs.map((t) => el('button', {
+          key: t,
+          onClick: () => setTab(t),
+          style: { flex: 1, padding: '0.65rem', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }
+        }, t))
+      ),
+      tab === 'KHATA' && el('div', { style: cardStyle },
+        el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' } },
+          el('div', { style: { background: '#1e1b4b', padding: '0.8rem', borderRadius: 8 } },
+            el('div', { style: { fontSize: '0.75rem', color: '#a5b4fc' } }, 'UDHAR (BAQI)'),
+            el('div', { style: { fontSize: '1.3rem', fontWeight: 800, color: '#f87171' } }, 'Rs. ' + udhar.toLocaleString())
+          ),
+          el('div', { style: { background: '#064e3b', padding: '0.8rem', borderRadius: 8 } },
+            el('div', { style: { fontSize: '0.75rem', color: '#6ee7b7' } }, 'JAMA (WASOOL)'),
+            el('div', { style: { fontSize: '1.3rem', fontWeight: 800, color: '#34d399' } }, 'Rs. ' + jama.toLocaleString())
+          )
+        ),
+        el('div', { style: { display: 'flex', gap: '0.5rem', marginBottom: '1rem' } },
+          el('input', { value: input, onChange: (e: any) => setInput(e.target.value), onKeyDown: (e: any) => e.key === 'Enter' && addEntry(input), placeholder: 'Ahmed 5000 udhar', style: { ...inputStyle, flex: 1 } }),
+          el('button', { onClick: startMic, style: { padding: '0 0.9rem', borderRadius: 8, background: listening ? '#ef4444' : '#2563eb', color: '#fff', border: 'none', fontWeight: 700 } }, listening ? '...' : 'Mic'),
+          el('button', { onClick: () => addEntry(input), style: { padding: '0 1rem', borderRadius: 8, background: '#10b981', color: '#022c22', border: 'none', fontWeight: 700 } }, 'Save')
+        ),
+        el('div', { style: { display: 'grid', gap: '0.5rem' } },
+          records.map((r) => el('div', { key: r.id, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.75rem', borderRadius: 8 } },
+            el('div', null,
+              el('div', { style: { fontWeight: 700 } }, r.party + ' #' + r.seal),
+              el('small', { style: { color: '#94a3b8' } }, r.date + ' - ' + r.type)
+            ),
+            el('div', { style: { display: 'flex', alignItems: 'center', gap: '0.5rem' } },
+              el('span', { style: { fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' } }, 'Rs. ' + r.amount.toLocaleString()),
+              el('button', { onClick: () => copyParchi(r), style: { background: '#16a34a', color: '#fff', border: 'none', borderRadius: 6, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700 } }, 'Copy')
+            )
+          ))
+        )
+      ),
+      tab === 'BARTER' && el('div', { style: cardStyle },
+        el('h3', { style: { marginTop: 0, color: '#38bdf8' } }, 'Circular-Debt Barter Clearer'),
+        el('div', { style: { color: '#10b981', fontWeight: 800 } }, 'Cash Saved: Rs. ' + barter.cashSaved.toLocaleString())
+      ),
+      tab === 'TREASURY' && el('div', { style: cardStyle },
+        el('h3', { style: { marginTop: 0, color: '#fbbf24' } }, 'Sharia Zakat & Ushr'),
+        el('div', null, 'Zakat Due: Rs. ' + treasury.zakatDue.toLocaleString() + ' | Ushr Due: Rs. ' + treasury.ushrDue.toLocaleString())
+      ),
+      tab === 'GLOBAL' && el('div', { style: cardStyle },
+        el('h3', { style: { marginTop: 0, color: '#a78bfa' } }, '195-Country Protocol Clearing'),
+        el('button', {
+          onClick: async () => {
+            const e1 = await MizanGlobalControlKernel.registerGlobalEntity('Sakrand', 'PAK', 'DUKANDAR');
+            const e2 = await MizanGlobalControlKernel.registerGlobalEntity('Global', 'UAE', 'ENTERPRISE');
+            const res = await MizanGlobalControlKernel.clearGlobalTransaction({ txId: 'G-' + Date.now(), fromEntityId: e1.entityId, toEntityId: e2.entityId, amountUSD: 500000, currency: 'USD', timestamp: Date.now() });
+            setBanner('CLEARED $500,000 | Fee: $' + res.sovereignProtocolFeeUSD);
+          },
+          style: { padding: '0.75rem 1rem', borderRadius: 8, background: '#8b5cf6', color: '#fff', border: 'none', fontWeight: 700 }
+        }, 'Run $500k Clearing')
+      ),
+      tab === 'LICENSE' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.6rem' } },
+        el('h3', { style: { marginTop: 0, color: '#10b981' } }, 'Offline License Activation'),
 Use code with caution.
-<input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="03178752206" style={{ padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155' }} />
-<input value={key} onChange={(e) => setKey(e.target.value)} placeholder="PRO_DUKANDAR..." style={{ padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155' }} />
-<button onClick={verifyKey} style={{ padding: '0.75rem', borderRadius: 8, background: '#10b981', color: '#022c22', fontWeight: 800, border: 'none' }}>Verify License
-
-)}
-
-
+el('input', { value: phone, onChange: (e: any) => setPhone(e.target.value), placeholder: '03178752206', style: inputStyle }),
+el('input', { value: key, onChange: (e: any) => setKey(e.target.value), placeholder: 'PRO_DUKANDAR...', style: inputStyle }),
+el('button', { onClick: verifyKey, style: { padding: '0.75rem', borderRadius: 8, background: '#10b981', color: '#022c22', fontWeight: 800, border: 'none' } }, 'Verify License')
+)
+)
 );
 };
 export default SovereignCommandCenter;
