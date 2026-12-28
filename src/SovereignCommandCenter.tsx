@@ -28,7 +28,7 @@ export const SovereignCommandCenter: React.FC = () => {
       return [];
     }
   });
-  const [statusBanner, setStatusBanner] = useState('Bolmizan Sovereign OS • 100% Offline & Tamper-Proof');
+  const [statusBanner, setStatusBanner] = useState('Bolmizan Sovereign OS - 100% Offline & Tamper-Proof');
 
   useEffect(() => {
     localStorage.setItem('bmz_records', JSON.stringify(records));
@@ -48,17 +48,17 @@ export const SovereignCommandCenter: React.FC = () => {
     const res = await SovereignLicenseEngine.verifyOfflineKey(licenseKey, phone);
     if (res.valid) {
       setTier(res.tier);
-      setStatusBanner(`✅ SOVEREIGN LICENSE ACTIVE: ${res.tier}`);
+      setStatusBanner(`SOVEREIGN LICENSE ACTIVE: ${res.tier}`);
     } else {
       setTier('FREE');
-      setStatusBanner(`❌ LICENSE ERROR: ${res.reason}`);
+      setStatusBanner(`LICENSE ERROR: ${res.reason}`);
     }
   };
 
   const handleAddKhataEntry = (rawText: string) => {
     const parsed = OfflineDialectParser.parseVoiceTranscript(rawText);
     if (!parsed) {
-      setStatusBanner('⚠️ Format: "Ahmed 5000 udhar" ya "Ali 2000 jama" likhein ya bolein');
+      setStatusBanner('Format: "Ahmed 5000 udhar" ya "Ali 2000 jama" likhein ya bolein');
       return;
     }
     const seal = Math.random().toString(36).substring(2, 8).toUpperCase();
@@ -72,13 +72,13 @@ export const SovereignCommandCenter: React.FC = () => {
     };
     setRecords([newEntry, ...records]);
     setVoiceInput('');
-    setStatusBanner(`✅ SEAL #${seal}: ${parsed.partyName} — Rs.${parsed.amount.toLocaleString()} (${parsed.type})`);
+    setStatusBanner(`SEAL #${seal}: ${parsed.partyName} - Rs.${parsed.amount.toLocaleString()} (${parsed.type})`);
   };
 
   const startLiveMic = () => {
     const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      setStatusBanner('⚠️ Is browser mein direct mic support nahi, neeche type karein');
+      setStatusBanner('Is browser mein direct mic support nahi, neeche type karein');
       return;
     }
     const recognition = new SpeechRecognition();
@@ -95,8 +95,9 @@ export const SovereignCommandCenter: React.FC = () => {
 
   const shareWhatsAppParchi = (r: KhataRecord) => {
     const typeLabel = r.type === 'DEBIT' ? 'Udhar/Baqi' : 'Jama/Wasool';
-    const msg = encodeURIComponent(`BOLMIZAN DIGITAL PARCHI\nParty: ${r.party}\nAmount: Rs. ${r.amount.toLocaleString()} (${typeLabel})\nDate: ${r.date}\nCrypto Seal: #${r.seal}`);
-    window.open(`https://wa.me{msg}`, '_blank');
+    const text = `BOLMIZAN DIGITAL PARCHI\nParty: ${r.party}\nAmount: Rs. ${r.amount.toLocaleString()} (${typeLabel})\nDate: ${r.date}\nCrypto Seal: #${r.seal}`;
+    const url = 'https://whatsapp.com' + encodeURIComponent(text);
+    window.open(url, '_blank');
   };
 
   const totalUdhar = records.filter((r) => r.type === 'DEBIT').reduce((s, r) => s + r.amount, 0);
@@ -109,27 +110,26 @@ export const SovereignCommandCenter: React.FC = () => {
   ];
   const barterResult = BolmizanGrassrootsService.settleCircularBazaarDebts(sampleDebts);
   const treasuryResult = Omega1000ProfessionalOS.calculateSovereignTreasury(totalJama, 50, 24500, true, 500000);
-
   const tabs: Array<'KHATA' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
 
   return (
     <div style={{ fontFamily: 'system-ui, -apple-system, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' }}>
       <div style={{ maxWidth: 800, margin: '0 auto' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f172a', padding: '1rem 1.25rem', borderRadius: 14, border: '1px solid #1e293b', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#0f172a', padding: '1rem 1.25rem', borderRadius: 14, border: '1px solid #1e293b', marginBottom: '1rem' }}>
           <div>
-            <h1 style={{ margin: 0, fontSize: '1.25rem', color: '#10b981', letterSpacing: '0.5px' }}>BOLMIZAN OMEGA-1000</h1>
+            <h1 style={{ margin: 0, fontSize: '1.25rem', color: '#10b981' }}>BOLMIZAN OMEGA-1000</h1>
             <small style={{ color: '#94a3b8' }}>Zero-Dependency Sovereign Commerce OS</small>
           </div>
           <span style={{ background: tier === 'FREE' ? '#1e293b' : '#064e3b', color: tier === 'FREE' ? '#94a3b8' : '#6ee7b7', padding: '6px 12px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 }}>
             {tier}
           </span>
-        </header>
+        </div>
 
         <div style={{ background: '#020617', border: '1px solid #1e293b', color: '#38bdf8', padding: '0.75rem 1rem', borderRadius: 10, fontSize: '0.85rem', marginBottom: '1rem' }}>
           {statusBanner}
         </div>
 
-        <nav style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', overflowX: 'auto' }}>
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -148,10 +148,10 @@ export const SovereignCommandCenter: React.FC = () => {
               {tab}
             </button>
           ))}
-        </nav>
+        </div>
 
         {activeTab === 'KHATA' && (
-          <section style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
+          <div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
               <div style={{ background: '#1e1b4b', padding: '1rem', borderRadius: 10 }}>
                 <div style={{ fontSize: '0.8rem', color: '#a5b4fc' }}>TOTAL UDHAR (BAQI)</div>
@@ -185,7 +185,7 @@ export const SovereignCommandCenter: React.FC = () => {
                 <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.85rem 1rem', borderRadius: 10 }}>
                   <div>
                     <div style={{ fontWeight: 700 }}>{r.party} <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>#{r.seal}</span></div>
-                    <small style={{ color: '#94a3b8' }}>{r.date} • {r.type === 'DEBIT' ? 'Udhar Diya' : 'Jama Hua'}</small>
+                    <small style={{ color: '#94a3b8' }}>{r.date} - {r.type === 'DEBIT' ? 'Udhar Diya' : 'Jama Hua'}</small>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{ fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' }}>
@@ -199,26 +199,32 @@ WhatsApp
 
 ))}
 
+
 )}
 {activeTab === 'BARTER' && (
+<div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
 <h3 style={{ marginTop: 0, color: '#38bdf8' }}>Bazaar Circular-Debt Offset Engine
 Bina cash ke dukandaron aur mandiyon ke darmiyan phansay hue udhar ko clear karein:
 <div style={{ background: '#020617', padding: '1rem', borderRadius: 10 }}>
 <div style={{ color: '#10b981', fontWeight: 800, fontSize: '1.2rem' }}>Cash Saved: Rs. {barterResult.cashSaved.toLocaleString()}
 <div style={{ color: '#cbd5e1', fontSize: '0.85rem', marginTop: 6 }}>
-Final Net Settlement Needed: {barterResult.optimizedSettlements.map((s) => ${s.fromMerchant} -> ${s.toMerchant} (Rs.${s.amount})).join(', ')}
+Final Net Settlement Needed: {barterResult.optimizedSettlements.map((s) => ${s.fromMerchant} to ${s.toMerchant} (Rs.${s.amount})).join(', ')}
+
 
 
 )}
 {activeTab === 'TREASURY' && (
+<div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
 <h3 style={{ marginTop: 0, color: '#fbbf24' }}>Sovereign Zakat, Ushr & Wirasat Engine
 <div style={{ display: 'grid', gap: '0.75rem', background: '#020617', padding: '1rem', borderRadius: 10 }}>
 Total Zakatable Assets: Rs. {treasuryResult.totalZakatableWealth.toLocaleString()}
 <div style={{ color: '#34d399' }}>Annual Zakat Due (2.5%): Rs. {treasuryResult.zakatDue.toLocaleString()}
 <div style={{ color: '#38bdf8' }}>Agricultural Ushr Due (5% Nehri): Rs. {treasuryResult.ushrDue.toLocaleString()}
 
+
 )}
 {activeTab === 'GLOBAL' && (
+<div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
 <h3 style={{ marginTop: 0, color: '#a78bfa' }}>Mizan-ul-Alam 195-Country Protocol
 Autonomous M2M & Cross-Border Clearing with 0.01% Sovereign Protocol Toll.
 <button
@@ -232,14 +238,17 @@ style={{ padding: '0.8rem 1.2rem', borderRadius: 10, background: '#8b5cf6', colo
 >
 Execute Live $500,000 Clearing Simulation
 
+
 )}
 {activeTab === 'LICENSE' && (
+<div style={{ background: '#0f172a', padding: '1.25rem', borderRadius: 14, border: '1px solid #1e293b' }}>
 <h3 style={{ marginTop: 0, color: '#10b981' }}>Offline Cryptographic License Activation
 <div style={{ display: 'grid', gap: '0.75rem' }}>
 <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Merchant Phone (03178752206)" style={{ padding: '0.8rem', borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #334155' }} />
 <input value={licenseKey} onChange={(e) => setLicenseKey(e.target.value)} placeholder="PRO_DUKANDAR.0.1798..." style={{ padding: '0.8rem', borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #334155' }} />
 <button onClick={handleVerifyLicense} style={{ padding: '0.85rem', borderRadius: 10, background: '#10b981', color: '#022c22', fontWeight: 800, border: 'none', cursor: 'pointer' }}>
 Verify & Unlock Lifetime License
+
 
 
 )}
