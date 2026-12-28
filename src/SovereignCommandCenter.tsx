@@ -19,7 +19,7 @@ export const SovereignCommandCenter: React.FC = () => {
   const [listening, setListening] = useState(false);
   const [records, setRecords] = useState<KhataRecord[]>(() => { try { return JSON.parse(localStorage.getItem('bmz_records') || '[]'); } catch { return []; } });
   const [trash, setTrash] = useState<KhataRecord[]>([]);
-  const [banner, setBanner] = useState('Bolmizan Omega-1000 - Raast QR, Voice TTS, Math & Offline Ledger Ready');
+  const [banner, setBanner] = useState('Bolmizan Omega-1000 - 1 Trillion-X Sovereign Commerce OS Active');
 
   useEffect(() => { localStorage.setItem('bmz_records', JSON.stringify(records)); }, [records]);
   useEffect(() => { if (key && phone) SovereignLicenseEngine.verifyOfflineKey(key, phone).then((r) => { if (r.valid) setTier(r.tier); }); }, [key, phone]);
@@ -74,14 +74,21 @@ export const SovereignCommandCenter: React.FC = () => {
     rec.start();
   };
 
-  const copyParchi = (r: KhataRecord) => {
-    const msg = 'BOLMIZAN PARCHI | ' + r.party + ' | Rs.' + r.amount.toLocaleString() + ' (' + r.type + ') | Seal #' + r.seal;
+  const copyViralParchi = (r: KhataRecord) => {
+    const msg = 'BOLMIZAN DIGITAL PARCHI | ' + r.party + ' | Rs.' + r.amount.toLocaleString() + ' (' + r.type + ') | Seal #' + r.seal + ' | Free Offline Khata: bolmizan-sakrand.surge.sh';
     navigator.clipboard?.writeText(msg);
-    setBanner('COPIED FOR WHATSAPP: ' + msg);
+    setBanner('VIRAL PARCHI COPIED: ' + msg);
+  };
+
+  const copyFullVaultBackup = () => {
+    const snap = ModernSovereignUpgrades.exportEncryptedSnapshot(records, phone);
+    navigator.clipboard?.writeText(snap);
+    setBanner('FULL ENCRYPTED LEDGER BACKUP COPIED (' + records.length + ' entries)');
   };
 
   const udhar = records.filter((r) => r.type === 'DEBIT').reduce((s, r) => s + r.amount, 0);
   const jama = records.filter((r) => r.type === 'CREDIT').reduce((s, r) => s + r.amount, 0);
+  const netCash = jama - udhar;
   const debts: DebtEdge[] = [
     { fromMerchant: 'Sakrand Store', toMerchant: 'Mandi Arthi', amount: 25000 },
     { fromMerchant: 'Mandi Arthi', toMerchant: 'Transport Adda', amount: 25000 },
@@ -97,15 +104,16 @@ export const SovereignCommandCenter: React.FC = () => {
   const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const };
 
   return el('div', { dir: rtlMode ? 'rtl' : 'ltr', style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' } },
-    el('div', { style: { maxWidth: 820, margin: '0 auto' } },
+    el('div', { style: { maxWidth: 840, margin: '0 auto' } },
       el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' } },
         el('div', null,
           el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, 'BOLMIZAN OMEGA-1000'),
-          el('small', { style: { color: '#94a3b8' } }, 'Offline AI + Raast QR + Sovereign OS')
+          el('small', { style: { color: '#94a3b8' } }, '1 Trillion-X Sovereign Commerce & Clearing OS')
         ),
-        el('div', { style: { display: 'flex', gap: '0.4rem', alignItems: 'center' } },
-          el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 10px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR (EN)' : 'RTL (اردو/سنڌي)'),
-          el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 10px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print PDF'),
+        el('div', { style: { display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' } },
+          el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR' : 'RTL'),
+          el('button', { onClick: copyFullVaultBackup, style: { background: '#1e293b', color: '#a78bfa', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Backup'),
+          el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print'),
           el('span', { style: { background: '#064e3b', color: '#6ee7b7', padding: '5px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 } }, tier)
         )
       ),
@@ -114,21 +122,25 @@ export const SovereignCommandCenter: React.FC = () => {
         trash.length > 0 && el('button', { onClick: undoDelete, style: { background: '#f59e0b', color: '#000', border: 'none', borderRadius: 6, padding: '4px 10px', fontWeight: 700, cursor: 'pointer' } }, 'Undo (' + trash.length + ')')
       ),
       el('div', { style: { display: 'flex', gap: '0.35rem', marginBottom: '0.75rem', overflowX: 'auto' } },
-        tabs.map((t) => el('button', {
-          key: t,
-          onClick: () => setTab(t),
-          style: { flex: 1, padding: '0.6rem', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }
-        }, t))
-      ),
-      tab === 'KHATA' && el('div', { style: cardStyle },
-        el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.75rem' } },
-el('div', { style: { background: '#1e1b4b', padding: '0.8rem', borderRadius: 8 } },
-el('div', { style: { fontSize: '0.75rem', color: '#a5b4fc' } }, 'UDHAR (BAQI)'),
-el('div', { style: { fontSize: '1.3rem', fontWeight: 800, color: '#f87171' } }, 'Rs. ' + udhar.toLocaleString())
+tabs.map((t) => el('button', {
+key: t,
+onClick: () => setTab(t),
+style: { flex: 1, padding: '0.6rem', borderRadius: 8, border: 'none', fontWeight: 700, cursor: 'pointer', background: tab === t ? '#10b981' : '#0f172a', color: tab === t ? '#022c22' : '#cbd5e1' }
+}, t))
 ),
-el('div', { style: { background: '#064e3b', padding: '0.8rem', borderRadius: 8 } },
-el('div', { style: { fontSize: '0.75rem', color: '#6ee7b7' } }, 'JAMA (WASOOL)'),
-el('div', { style: { fontSize: '1.3rem', fontWeight: 800, color: '#34d399' } }, 'Rs. ' + jama.toLocaleString())
+tab === 'KHATA' && el('div', { style: cardStyle },
+el('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.6rem', marginBottom: '0.75rem' } },
+el('div', { style: { background: '#1e1b4b', padding: '0.75rem', borderRadius: 8 } },
+el('div', { style: { fontSize: '0.7rem', color: '#a5b4fc' } }, 'UDHAR (BAQI)'),
+el('div', { style: { fontSize: '1.15rem', fontWeight: 800, color: '#f87171' } }, 'Rs. ' + udhar.toLocaleString())
+),
+el('div', { style: { background: '#064e3b', padding: '0.75rem', borderRadius: 8 } },
+el('div', { style: { fontSize: '0.7rem', color: '#6ee7b7' } }, 'JAMA (WASOOL)'),
+el('div', { style: { fontSize: '1.15rem', fontWeight: 800, color: '#34d399' } }, 'Rs. ' + jama.toLocaleString())
+),
+el('div', { style: { background: '#172554', padding: '0.75rem', borderRadius: 8 } },
+el('div', { style: { fontSize: '0.7rem', color: '#93c5fd' } }, 'NET ROZNAMCHA'),
+el('div', { style: { fontSize: '1.15rem', fontWeight: 800, color: netCash >= 0 ? '#38bdf8' : '#fbbf24' } }, 'Rs. ' + netCash.toLocaleString())
 )
 ),
 el('div', { style: { display: 'flex', gap: '0.4rem', marginBottom: '0.75rem' } },
@@ -144,7 +156,7 @@ el('small', { style: { color: '#94a3b8' } }, r.date + ' - ' + r.type)
 ),
 el('div', { style: { display: 'flex', alignItems: 'center', gap: '0.4rem' } },
 el('span', { style: { fontWeight: 800, color: r.type === 'DEBIT' ? '#f87171' : '#34d399' } }, 'Rs. ' + r.amount.toLocaleString()),
-el('button', { onClick: () => copyParchi(r), style: { background: '#16a34a', color: '#fff', border: 'none', borderRadius: 6, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Copy'),
+el('button', { onClick: () => copyViralParchi(r), style: { background: '#16a34a', color: '#fff', border: 'none', borderRadius: 6, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Share'),
 el('button', { onClick: () => deleteEntry(r.id), style: { background: '#dc2626', color: '#fff', border: 'none', borderRadius: 6, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'X')
 )
 ))
