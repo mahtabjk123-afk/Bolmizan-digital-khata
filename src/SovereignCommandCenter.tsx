@@ -10,6 +10,7 @@ import { CenturyInevitabilityEngine } from './utils/centuryInevitabilityEngine';
 import { UniversalUniverseBridge } from './utils/universalUniverseBridge';
 import { WorldDependencyLock } from './utils/worldDependencyLock';
 import { SoftwareKingCore } from './utils/softwareKingCore';
+import { EnterprisePolishHooks } from './utils/enterprisePolishHooks';
 
 interface KhataRecord { id: string; party: string; amount: number; type: 'CREDIT' | 'DEBIT'; date: string; seal: string; eternal: string; }
 
@@ -28,12 +29,26 @@ export const SovereignCommandCenter: React.FC = () => {
   const [listening, setListening] = useState(false);
   const [records, setRecords] = useState<KhataRecord[]>(() => { try { return JSON.parse(localStorage.getItem('bmz_records') || '[]'); } catch { return []; } });
   const [trash, setTrash] = useState<KhataRecord[]>([]);
-  const [banner, setBanner] = useState('BOLMIZAN OMEGA-3026 | Software King Architecture Active');
+  const [banner, setBanner] = useState(() => EnterprisePolishHooks.isNightClosingTime() ? 'NIGHTLY RITUAL (8 PM+): Seal your Roznamcha & Backup Vault!' : 'BOLMIZAN OMEGA-3026 | 100 Enterprise Standards Active');
 
   useEffect(() => { localStorage.setItem('bmz_records', JSON.stringify(records)); }, [records]);
+
   useEffect(() => {
-    WorldDependencyLock.mintUniversalDID(phone, 'PAK').then(setDid);
-    if (key && phone) SovereignLicenseEngine.verifyOfflineKey(key, phone).then((r) => { if (r.valid) setTier(r.tier); });
+    const magic = EnterprisePolishHooks.parseMagicUrlParams();
+    const activePhone = magic.phone || phone;
+    const activeKey = magic.key || key;
+    if (magic.phone) { setPhone(magic.phone); localStorage.setItem('bmz_phone', magic.phone); }
+    if (magic.key) { setKey(magic.key); localStorage.setItem('bmz_license', magic.key); }
+
+    WorldDependencyLock.mintUniversalDID(activePhone, 'PAK').then(setDid);
+    if (activeKey && activePhone) {
+      SovereignLicenseEngine.verifyOfflineKey(activeKey, activePhone).then((r) => {
+        if (r.valid) {
+          setTier(r.tier);
+          if (magic.key) setBanner('MAGIC LINK ACTIVATED: ' + r.tier + ' UNLOCKED!');
+        }
+      });
+    }
   }, [key, phone]);
 
   const verifyKey = async () => {
@@ -130,17 +145,18 @@ export const SovereignCommandCenter: React.FC = () => {
   const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const };
 
   return el('div', { dir: rtlMode ? 'rtl' : 'ltr', style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' } },
-    el('div', { style: { maxWidth: 880, margin: '0 auto' } },
-      el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' } },
-        el('div', null,
-          el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, 'BOLMIZAN OMEGA-3026'),
-          el('small', { style: { color: '#fbbf24', fontWeight: 700 } }, amin.badge + ' (' + amin.score + '/1000) • ' + SoftwareKingCore.getGenesisStatus(records.length))
-        ),
-        el('div', { style: { display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' } },
-          el('button', { onClick: () => setPrivacyOn(!privacyOn), style: { background: privacyOn ? '#ef4444' : '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, privacyOn ? 'Show Rs.' : 'Hide Rs.'),
-          el('button', { onClick: () => { navigator.clipboard?.writeText(NetworkCompulsionEngine.buildBazaarInviteMessage(phone)); setBanner('INVITE COPIED!'); }, style: { background: '#10b981', color: '#022c22', border: 'none', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, '+ Invite'),
-          el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR' : 'RTL'),
-          el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print'),
+el('div', { style: { maxWidth: 880, margin: '0 auto' } },
+el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' } },
+el('div', null,
+el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, 'BOLMIZAN OMEGA-3026'),
+el('small', { style: { color: '#fbbf24', fontWeight: 700 } }, amin.badge + ' (' + amin.score + '/1000) • ' + SoftwareKingCore.getGenesisStatus(records.length))
+),
+el('div', { style: { display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' } },
+el('a', { href: EnterprisePolishHooks.getFounderWhatsAppSupportUrl(phone), target: '_blank', rel: 'noreferrer', style: { background: '#16a34a', color: '#fff', textDecoration: 'none', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 800 } }, 'Help HQ'),
+el('button', { onClick: () => setPrivacyOn(!privacyOn), style: { background: privacyOn ? '#ef4444' : '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, privacyOn ? 'Show Rs.' : 'Hide Rs.'),
+el('button', { onClick: () => { navigator.clipboard?.writeText(NetworkCompulsionEngine.buildBazaarInviteMessage(phone)); setBanner('INVITE COPIED!'); }, style: { background: '#10b981', color: '#022c22', border: 'none', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, '+ Invite'),
+el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR' : 'RTL'),
+el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print'),
 el('span', { style: { background: '#064e3b', color: '#6ee7b7', padding: '5px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 } }, tier)
 )
 ),
