@@ -137,7 +137,6 @@ export const SovereignCommandCenter: React.FC = () => {
       ),
       tab === 'LICENSE' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.6rem' } },
         el('h3', { style: { marginTop: 0, color: '#10b981' } }, 'Offline License Activation'),
-Use code with caution.
 el('input', { value: phone, onChange: (e: any) => setPhone(e.target.value), placeholder: '03178752206', style: inputStyle }),
 el('input', { value: key, onChange: (e: any) => setKey(e.target.value), placeholder: 'PRO_DUKANDAR...', style: inputStyle }),
 el('button', { onClick: verifyKey, style: { padding: '0.75rem', borderRadius: 8, background: '#10b981', color: '#022c22', fontWeight: 800, border: 'none' } }, 'Verify License')
