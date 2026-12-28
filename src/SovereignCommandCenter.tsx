@@ -17,12 +17,14 @@ interface KhataRecord { id: string; party: string; amount: number; type: 'CREDIT
 
 export const SovereignCommandCenter: React.FC = () => {
   const [tab, setTab] = useState<'KHATA' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'>('KHATA');
+  const [shopName, setShopName] = useState(() => localStorage.getItem('bmz_shop') || 'BOLMIZAN OMEGA-3026');
   const [phone, setPhone] = useState(() => localStorage.getItem('bmz_phone') || '03178752206');
   const [key, setKey] = useState(() => localStorage.getItem('bmz_license') || '');
   const [tier, setTier] = useState<'FREE' | 'PRO_DUKANDAR' | 'MANDI_ENTERPRISE'>('FREE');
   const [trxId, setTrxId] = useState('');
   const [input, setInput] = useState('');
   const [search, setSearch] = useState('');
+  const [largeFont, setLargeFont] = useState(false);
   const [privacyOn, setPrivacyOn] = useState(false);
   const [did, setDid] = useState('');
   const [importBlob, setImportBlob] = useState('Ahmed Kiryana, 15000, Udhar\nSakrand Rice Mill, 45000, Jama');
@@ -31,9 +33,10 @@ export const SovereignCommandCenter: React.FC = () => {
   const [listening, setListening] = useState(false);
   const [records, setRecords] = useState<KhataRecord[]>(() => { try { return JSON.parse(localStorage.getItem('bmz_records') || '[]'); } catch { return []; } });
   const [trash, setTrash] = useState<KhataRecord[]>([]);
-  const [banner, setBanner] = useState(() => EnterprisePolishHooks.isNightClosingTime() ? 'NIGHTLY RITUAL (8 PM+): Seal your Roznamcha & Backup Vault!' : 'BOLMIZAN OMEGA-3026 | Zero-Fee Direct Revenue & Sovereign OS');
+  const [banner, setBanner] = useState(() => EnterprisePolishHooks.isNightClosingTime() ? 'NIGHTLY RITUAL (8 PM+): Seal Roznamcha & Save Backup!' : 'BOLMIZAN OMEGA-3026 | High-Velocity Productivity OS');
 
   useEffect(() => { localStorage.setItem('bmz_records', JSON.stringify(records)); }, [records]);
+  useEffect(() => { localStorage.setItem('bmz_shop', shopName); }, [shopName]);
 
   useEffect(() => {
     const magic = EnterprisePolishHooks.parseMagicUrlParams();
@@ -66,7 +69,7 @@ export const SovereignCommandCenter: React.FC = () => {
   const addEntry = async (raw: string) => {
     if (tier === 'FREE' && records.length >= 10) {
       setTab('UPGRADE');
-      setBanner('FREE TRIAL (10 ENTRIES) COMPLETE! Upgrade to PRO DUKANDAR (Rs. 2,500 Lifetime) to continue.');
+      setBanner('FREE TRIAL (10 ENTRIES) COMPLETE! Upgrade to PRO DUKANDAR (Rs. 2,500 Lifetime).');
       return;
     }
     const mathEvaluated = ModernSovereignUpgrades.evaluateInlineMath(raw);
@@ -82,6 +85,29 @@ export const SovereignCommandCenter: React.FC = () => {
     ModernSovereignUpgrades.speakConfirmation(confirmText);
   };
 
+  const appendQuickAmount = (addVal: number) => {
+    const m = input.match(/(\d+)/);
+    if (m) {
+      const nextVal = Number(m[1]) + addVal;
+      setInput(input.replace(/(\d+)/, String(nextVal)));
+    } else {
+      setInput((input ? input.trim() + ' ' : 'Customer ') + addVal + ' udhar');
+    }
+  };
+
+  const exportCsvFile = () => {
+    const header = 'Party,Amount,Type,Date,Seal,EternalValue\n';
+    const rows = records.map((r) => "",,,"","","").join('\n');
+    const dataStr = 'data:text/csv;charset=utf-8,' + encodeURIComponent(header + rows);
+    const a = document.createElement('a');
+    a.setAttribute('href', dataStr);
+    a.setAttribute('download', 'bolmizan-khata-' + new Date().toISOString().slice(0, 10) + '.csv');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setBanner('EXCEL CSV FILE EXPORTED!');
+  };
+
   const handleUniversalAbsorb = async () => {
     const imported = UniversalUniverseBridge.absorbAnySoftwareData(importBlob);
     if (imported.length === 0) { setBanner('No valid records detected'); return; }
@@ -93,7 +119,7 @@ export const SovereignCommandCenter: React.FC = () => {
     }
     setRecords([...newEntries, ...records]);
     setTab('KHATA');
-    setBanner('ABSORBED ' + newEntries.length + ' EXTERNAL RECORDS INTO BOLMIZAN!');
+    setBanner('ABSORBED ' + newEntries.length + ' RECORDS INTO ' + shopName + '!');
   };
 
   const deleteEntry = (id: string) => {
@@ -126,7 +152,7 @@ export const SovereignCommandCenter: React.FC = () => {
   const copyViralParchi = async (r: KhataRecord) => {
     const lock = await WorldDependencyLock.createCounterpartyLock(did, r.party, r.amount);
     const base = NetworkCompulsionEngine.buildCompellingParchi(r.party, r.amount, r.type, r.seal, phone);
-    navigator.clipboard?.writeText(base + ' | LOCK: ' + lock.lockCode + ' | ' + (r.eternal || ''));
+    navigator.clipboard?.writeText(shopName + ' | ' + base + ' | LOCK: ' + lock.lockCode + ' | ' + (r.eternal || ''));
     setBanner('2-SIDED COUNTERPARTY LOCK PARCHI COPIED (' + lock.lockCode + ')');
   };
 
@@ -136,6 +162,9 @@ export const SovereignCommandCenter: React.FC = () => {
   const amin = NetworkCompulsionEngine.calculateAminTrustScore(jama, udhar, records.length);
   const recoverySeed = SoftwareKingCore.generateRecoveryPhrase(phone);
   const filteredRecords = records.filter((r) => r.party.toLowerCase().includes(search.toLowerCase()));
+  const searchPartyNet = search.trim() ? filteredRecords.reduce((s, r) => SoftwareKingCore.addExactPKR(s, r.type === 'DEBIT' ? r.amount : -r.amount), 0) : 0;
+  const recentParties = Array.from(new Set(records.map((r) => r.party))).slice(0, 5);
+  const quickChips =;
 
   const debts: DebtEdge[] = [
     { fromMerchant: 'Sakrand Store', toMerchant: 'Mandi Arthi', amount: 25000 },
@@ -144,23 +173,24 @@ export const SovereignCommandCenter: React.FC = () => {
   ];
   const barter = BolmizanGrassrootsService.settleCircularBazaarDebts(debts);
   const treasury = Omega1000ProfessionalOS.calculateSovereignTreasury(jama, 50, 24500, true, 500000);
-  const raastPayload = ModernSovereignUpgrades.generateRaastQrPayload(phone, 'BOLMIZAN GLOBAL', Number(raastAmt) || 0);
-  const tabs: Array<'KHATA' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'UPGRADE', 'ABSORB', 'RAAST', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
-
-  const el = React.createElement;
+  const raastPayload = ModernSovereignUpgrades.generateRaastQrPayload(phone, shopName, Number(raastAmt) || 0);
+const tabs: Array<'KHATA' | 'UPGRADE' | 'ABSORB' | 'RAAST' | 'BARTER' | 'TREASURY' | 'GLOBAL' | 'LICENSE'> = ['KHATA', 'UPGRADE', 'ABSORB', 'RAAST', 'BARTER', 'TREASURY', 'GLOBAL', 'LICENSE'];
+const el = React.createElement;
 const cardStyle = { background: '#0f172a', padding: '1rem', borderRadius: 12, border: '1px solid #1e293b' };
-const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const };
-return el('div', { dir: rtlMode ? 'rtl' : 'ltr', style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem' } },
-el('div', { style: { maxWidth: 900, margin: '0 auto' } },
+const inputStyle = { padding: '0.75rem', borderRadius: 8, background: '#1e293b', color: '#fff', border: '1px solid #334155', width: '100%', boxSizing: 'border-box' as const, fontSize: largeFont ? '1.1rem' : '0.95rem' };
+return el('div', { dir: rtlMode ? 'rtl' : 'ltr', style: { fontFamily: 'system-ui, sans-serif', background: '#060911', color: '#f1f5f9', minHeight: '100vh', padding: '1rem', fontSize: largeFont ? '1.12rem' : '1rem' } },
+el('div', { style: { maxWidth: 920, margin: '0 auto' } },
 el('div', { style: { ...cardStyle, display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' } },
 el('div', null,
-el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, 'BOLMIZAN OMEGA-3026'),
+el('h1', { style: { margin: 0, fontSize: '1.2rem', color: '#10b981' } }, shopName),
 el('small', { style: { color: '#fbbf24', fontWeight: 700 } }, amin.badge + ' (' + amin.score + '/1000) • ' + (tier === 'FREE' ? 'Free: ' + records.length + '/10' : 'UNLIMITED'))
 ),
 el('div', { style: { display: 'flex', gap: '0.35rem', alignItems: 'center', flexWrap: 'wrap' } },
-el('button', { onClick: () => setTab('UPGRADE'), style: { background: '#f59e0b', color: '#000', border: 'none', borderRadius: 8, padding: '5px 9px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, 'Upgrade Pro'),
+el('button', { onClick: () => setTab('UPGRADE'), style: { background: '#f59e0b', color: '#000', border: 'none', borderRadius: 8, padding: '5px 9px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, 'Upgrade'),
 el('a', { href: EnterprisePolishHooks.getFounderWhatsAppSupportUrl(phone), target: '_blank', rel: 'noreferrer', style: { background: '#16a34a', color: '#fff', textDecoration: 'none', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 800 } }, 'Help HQ'),
+el('button', { onClick: () => setLargeFont(!largeFont), style: { background: '#1e293b', color: '#e2e8f0', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, largeFont ? 'A-' : 'A+'),
 el('button', { onClick: () => setPrivacyOn(!privacyOn), style: { background: privacyOn ? '#ef4444' : '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, privacyOn ? 'Show' : 'Hide'),
+el('button', { onClick: exportCsvFile, style: { background: '#1e293b', color: '#a78bfa', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Excel CSV'),
 el('button', { onClick: () => setRtlMode(!rtlMode), style: { background: '#1e293b', color: '#38bdf8', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, rtlMode ? 'LTR' : 'RTL'),
 el('button', { onClick: () => window.print(), style: { background: '#1e293b', color: '#fbbf24', border: '1px solid #334155', borderRadius: 8, padding: '5px 8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, 'Print'),
 el('span', { style: { background: '#064e3b', color: '#6ee7b7', padding: '5px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700 } }, tier)
@@ -192,12 +222,20 @@ el('div', { style: { fontSize: '0.7rem', color: '#93c5fd' } }, 'NET ROZNAMCHA'),
 el('div', { style: { fontSize: '1.15rem', fontWeight: 800, color: netCash >= 0 ? '#38bdf8' : '#fbbf24' } }, SoftwareKingCore.formatAmount(netCash, privacyOn))
 )
 ),
-el('div', { style: { display: 'flex', gap: '0.4rem', marginBottom: '0.6rem' } },
+el('div', { style: { display: 'flex', gap: '0.4rem', marginBottom: '0.5rem' } },
 el('input', { value: input, onChange: (e: any) => setInput(e.target.value), onKeyDown: (e: any) => e.key === 'Enter' && addEntry(input), placeholder: 'Ahmed 500*12 udhar (Voice + Math)', style: { ...inputStyle, flex: 1 } }),
 el('button', { onClick: startMic, style: { padding: '0 0.9rem', borderRadius: 8, background: listening ? '#ef4444' : '#2563eb', color: '#fff', border: 'none', fontWeight: 700, cursor: 'pointer' } }, listening ? '...' : 'Mic'),
 el('button', { onClick: () => addEntry(input), style: { padding: '0 1rem', borderRadius: 8, background: '#10b981', color: '#022c22', border: 'none', fontWeight: 700, cursor: 'pointer' } }, 'Seal')
 ),
-records.length > 0 && el('input', { value: search, onChange: (e: any) => setSearch(e.target.value), placeholder: 'Instant Search (<10ms) party name...', style: { ...inputStyle, marginBottom: '0.6rem', padding: '0.55rem' } }),
+el('div', { style: { display: 'flex', gap: '0.4rem', marginBottom: '0.6rem', flexWrap: 'wrap' } },
+quickChips.map((amt) => el('button', { key: amt, onClick: () => appendQuickAmount(amt), style: { background: '#1e293b', color: '#34d399', border: '1px solid #334155', borderRadius: 6, padding: '4px 10px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer' } }, '+Rs.' + amt.toLocaleString())),
+recentParties.map((name) => el('button', { key: name, onClick: () => setInput(name + ' 1000 udhar'), style: { background: '#0f172a', color: '#38bdf8', border: '1px solid #1e293b', borderRadius: 6, padding: '4px 10px', fontSize: '0.75rem', cursor: 'pointer' } }, '@' + name))
+),
+records.length > 0 && el('input', { value: search, onChange: (e: any) => setSearch(e.target.value), placeholder: 'Search customer name for net balance...', style: { ...inputStyle, marginBottom: '0.6rem', padding: '0.55rem' } }),
+search.trim() && el('div', { style: { background: '#1e1b4b', padding: '0.6rem 0.9rem', borderRadius: 8, marginBottom: '0.6rem', fontWeight: 700, color: '#fbbf24', display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+el('span', null, 'Customer "' + search + '" Net Baqi: ' + SoftwareKingCore.formatAmount(searchPartyNet, privacyOn)),
+searchPartyNet !== 0 && el('button', { onClick: () => addEntry(search + ' ' + Math.abs(searchPartyNet) + (searchPartyNet > 0 ? ' jama' : ' udhar')), style: { background: '#10b981', color: '#022c22', border: 'none', borderRadius: 6, padding: '4px 10px', fontSize: '0.75rem', fontWeight: 800, cursor: 'pointer' } }, 'Settle Zero')
+),
 el('div', { style: { display: 'grid', gap: '0.5rem' } },
 filteredRecords.map((r) => el('div', { key: r.id, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#1e293b', padding: '0.75rem', borderRadius: 8, flexWrap: 'wrap', gap: '0.5rem' } },
 el('div', null,
@@ -215,7 +253,7 @@ el('button', { onClick: () => deleteEntry(r.id), style: { background: '#dc2626',
 tab === 'UPGRADE' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.75rem' } },
 el('h3', { style: { margin: 0, color: '#fbbf24' } }, 'Unlock Lifetime Sovereign License (Zero Monthly Rent)'),
 el('div', { style: { background: '#020617', padding: '0.8rem', borderRadius: 8, fontSize: '0.85rem', color: '#cbd5e1' } },
-'Step 1: Send JazzCash / EasyPaisa / Raast to Founder Official Account: ',
+'Step 1: Send JazzCash / EasyPaisa / Raast to Official Account: ',
 el('strong', { style: { color: '#10b981' } }, SovereignRevenueEngine.FOUNDER_ACCOUNT)
 ),
 el('input', { value: phone, onChange: (e: any) => setPhone(e.target.value), placeholder: 'Your Mobile Number', style: inputStyle }),
@@ -267,7 +305,8 @@ style: { padding: '0.75rem 1rem', borderRadius: 8, background: '#8b5cf6', color:
 }, 'Execute  Global Clearing')
 ),
 tab === 'LICENSE' && el('div', { style: { ...cardStyle, display: 'grid', gap: '0.6rem' } },
-el('h3', { style: { marginTop: 0, color: '#10b981' } }, 'Sovereign License & 12-Word Seed Phrase'),
+el('h3', { style: { marginTop: 0, color: '#10b981' } }, 'Shop Identity, License & 12-Word Seed Phrase'),
+el('input', { value: shopName, onChange: (e: any) => setShopName(e.target.value), placeholder: 'Your Shop / Business Name', style: inputStyle }),
 el('div', { style: { background: '#020617', padding: '0.75rem', borderRadius: 8, fontSize: '0.8rem', color: '#fbbf24' } }, '12-Word Sindhi/Urdu Recovery Phrase: ' + recoverySeed),
 el('input', { value: phone, onChange: (e: any) => setPhone(e.target.value), placeholder: '03178752206', style: inputStyle }),
 el('input', { value: key, onChange: (e: any) => setKey(e.target.value), placeholder: 'PRO_DUKANDAR...', style: inputStyle }),
