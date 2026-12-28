@@ -1,0 +1,9 @@
+﻿{
+  "name": "@bolmizan/sovereign-protocol",
+  "version": "1.0.0",
+  "description": "Zero-Dependency Offline-First Commerce, Cryptography, Clearing & AI Protocol for 195 Countries",
+  "main": "../dist/assets/index.js",
+  "types": "../src/sovereignAll66.ts",
+  "keywords": ["offline-first", "cryptography", "clearing", "micro-saas", "zero-knowledge", "fintech"],
+  "license": "MIT"
+}

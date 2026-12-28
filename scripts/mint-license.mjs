@@ -1,0 +1,17 @@
+﻿import crypto from 'node:crypto';
+const phone = (process.argv[2] || '03001234567').replace(/\D/g, '');
+const tier = process.argv[3] || 'PRO_DUKANDAR';
+const days = Number(process.argv[4] || 0);
+const issuedAt = Date.now();
+const expiresAt = days === 0 ? 0 : issuedAt + days * 86400000;
+const licenseId = 'BMZ-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+const seed = 'BOLMIZAN-SAKRAND-2026-SOVEREIGN-ROOT';
+const raw = `${licenseId}|${phone}|${tier}|${issuedAt}|${expiresAt}|${seed}`;
+const sig = crypto.createHash('sha256').update(raw).digest('hex').slice(0, 24).toUpperCase();
+console.log('\n=========================================');
+console.log('🔑 BOLMIZAN SOVEREIGN LICENSE GENERATED');
+console.log('=========================================');
+console.log('Merchant Phone :', phone);
+console.log('Tier           :', tier);
+console.log('License Key    :', `${tier}.${expiresAt}.${issuedAt}.${licenseId}.${sig}`);
+console.log('=========================================\n');

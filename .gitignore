@@ -44,3 +44,6 @@ test-results/
 data/sovereign-founder-control.json
 data/sovereign-ledger.json
 test-results/
+
+_vault_backups/
+_archive_bloat/

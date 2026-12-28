@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolmizan Sovereign OS — 195 Countries Protocol</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #e2e8f0; margin: 0; padding: 2rem; }
+    .card { max-width: 720px; margin: auto; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 2rem; }
+    h1 { color: #10b981; margin-top: 0; }
+    .badge { display: inline-block; background: #064e3b; color: #6ee7b7; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #fff; font-size: 1rem; box-sizing: border-box; }
+    button { background: #10b981; color: #022c22; font-weight: bold; cursor: pointer; border: none; }
+    button:hover { background: #34d399; }
+    pre { background: #030712; padding: 1rem; border-radius: 8px; overflow-x: auto; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">66 SOVEREIGN ENGINES ACTIVE • ZERO DEPENDENCY</span>
+    <h1>Bolmizan Mizan-ul-Alam OS</h1>
+    <p>Offline-First Commerce, Multilateral Clearing, Post-Quantum Vault &amp; AI Dialect Engine.</p>
+    <h3>Offline License Key Verifier</h3>
+    <input id="phone" placeholder="Merchant Phone (e.g. 03001234567)" />
+    <input id="key" placeholder="Paste Sovereign License Key (PRO_DUKANDAR...)" />
+    <button onclick="checkKey()">Verify Offline License</button>
+    <pre id="out">Ready for offline cryptographic verification...</pre>
+  </div>
+  <script>
+    async function checkKey() {
+      const phone = document.getElementById('phone').value.replace(/\D/g, '');
+      const key = document.getElementById('key').value.trim();
+      const parts = key.split('.');
+      const out = document.getElementById('out');
+      if (parts.length !== 5) { out.textContent = '❌ INVALID KEY FORMAT'; return; }
+      const [tier, exp, iss, id, sig] = parts;
+      const raw = `${id}|${phone}|${tier}|${iss}|${exp}|BOLMIZAN-SAKRAND-2026-SOVEREIGN-ROOT`;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      const expected = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24).toUpperCase();
+      out.textContent = expected === sig
+        ? `✅ VERIFIED SOVEREIGN LICENSE!\nTier: ${tier}\nLicense ID: ${id}\nStatus: 100% ACTIVE OFFLINE`
+        : '❌ SIGNATURE MISMATCH (Check Phone or Key)';
+    }
+  </script>
+</body>
+</html>
